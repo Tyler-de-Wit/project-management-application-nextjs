@@ -26,6 +26,27 @@ header {
   color: var(--colour-black);
 }
 
+/* Mobile Sidebar Menu Toggler */
+.navigation-toggler-button {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: auto;
+  z-index: 2000;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.navigation-toggler-button .hamburger-button-line {
+  background-color: var(--colour-black);
+  width: 35px;
+  height: 5px;
+  margin: 8px 0;
+  border-radius: 8px;
+}
+
 /* Sidebar */
 .sidebar {
   position: sticky;

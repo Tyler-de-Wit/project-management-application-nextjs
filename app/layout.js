@@ -27,7 +27,7 @@ export default function RootLayout({ children }) {
       <body>
         {/* Header */}
         <header className="d-flex align-items-center px-4 sticky-top">
-          <p className="m-0 fs-1">Project Management Application</p>
+          <p className="m-0 fs-3">Project Management App</p>
         </header>
 
         {/* Bootstrap Layout */}
