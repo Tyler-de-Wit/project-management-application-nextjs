@@ -6,7 +6,7 @@ export default function LoadingSkeletonCard() {
         <h3 className="card-subtitle mb-2 fs-6">Card Subtitle</h3>
         <p className="card-text">
           Some quick example text to build on the card title and make up the
-          bulk of the card's content.
+          bulk of the card&apos;s content.
         </p>
         <a href="#" className="card-link">
           Card Link
