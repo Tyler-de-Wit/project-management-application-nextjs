@@ -33,10 +33,9 @@ header {
   right: 10px;
   width: auto;
   z-index: 2000;
-
-  &:hover {
-    cursor: pointer;
-  }
+}
+.navigation-toggler-button:hover {
+  cursor: pointer;
 }
 
 .navigation-toggler-button .hamburger-button-line {
@@ -83,4 +82,14 @@ main .main-children {
 footer {
   background-color: var(--colour-gray);
   padding: 1rem;
+}
+
+/* Loading Skeleton Card */
+.skeleton-card .card-body .card-title,
+.skeleton-card .card-body .card-subtitle,
+.skeleton-card .card-body .card-text,
+.skeleton-card .card-body .card-link {
+  background-color: var(--colour-dark-gray);
+  color: var(--colour-dark-gray);
+  width: fit-content;
 }
