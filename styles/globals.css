@@ -1,7 +1,65 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 
+:root {
+  --colour-primary: #7c9cf5;
+  --colour-secondary: #b79ced;
+  --colour-accent: #7ed6c1;
+  --colour-success: #72c78f;
+  --colour-warning: #f2c97d;
+  --colour-danger: #ef8f8f;
+  --colour-white: #ffffff;
+  --colour-black: #000000;
+  --colour-gray: #eef2f7;
+  --colour-dark-gray: #dee2e6;
+}
+
 body {
   font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
+}
+
+/* Header */
+header {
+  height: 70px;
+  background: var(--colour-primary);
+  color: var(--colour-black);
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  background: var(--colour-gray);
+  border-right: 2px solid var(--colour-dark-gray);
+}
+
+.sidebar .nav-link {
+  color: var(--colour-black);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: var(--colour-accent);
+  color: var(--colour-black);
+}
+
+/* Main */
+main {
+  padding: 0 !important;
+}
+
+main .main-children {
+  min-height: 95vh;
+  padding: 2rem;
+}
+
+/* Footer */
+footer {
+  background-color: var(--colour-gray);
+  padding: 1rem;
 }

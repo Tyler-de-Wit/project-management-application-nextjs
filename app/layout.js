@@ -1,10 +1,11 @@
-import Link from "next/link";
-
 import "../styles/globals.css";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 export const metadata = {
-  title: "AT3 Next.js App",
-  description: "A modern application built with Next.js and Bulma",
+  title: "Home | Project Management App AT3",
+  description:
+    "A modern project management application built with Next.js and Bootstrap",
   openGraph: {
     title: "My Next.js App",
     description: "A modern web application built with Next.js",
@@ -22,50 +23,29 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en-au">
       <body>
-        {/* Navbar */}
-        <nav
-          className="navbar is-primary"
-          role="navigation"
-          aria-label="main navigation"
-        >
-          <div className="navbar-brand">
-            <Link className="navbar-item" href="/">
-              <span className="title has-text-white">AT3 Next.js App</span>
-            </Link>
-          </div>
+        {/* Header */}
+        <header className="d-flex align-items-center px-4 sticky-top">
+          <p className="m-0 fs-1">Project Management Application</p>
+        </header>
 
-          <div className="navbar-menu">
-            <div className="navbar-start">
-              <Link className="navbar-item" href="/">
-                Home
-              </Link>
-              <Link className="navbar-item" href="/nasa-api">
-                NASA API
-              </Link>
-              <Link className="navbar-item" href="/about">
-                About
-              </Link>
-            </div>
-          </div>
-        </nav>
+        {/* Bootstrap Layout */}
+        <div className="container-fluid">
+          <div className="row">
+            {/* Navbar */}
+            <Navbar />
 
-        {/* Main content section */}
-        <section className="section">
-          <div className="container">
-            {children} {/* This will render the children (pages) */}
-          </div>
-        </section>
+            {/* Main */}
+            <main className="col-md-9 col-lg-10">
+              {/* page.js */}
+              <div className="main-children">{children}</div>
 
-        {/* Footer */}
-        <footer className="footer">
-          <div className="content has-text-centered">
-            <p>
-              © 2025 <strong>AT3 Next.js App</strong>. Built with Next.js
-            </p>
+              {/* Footer */}
+              <Footer />
+            </main>
           </div>
-        </footer>
+        </div>
       </body>
     </html>
   );
