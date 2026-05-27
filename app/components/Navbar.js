@@ -34,7 +34,7 @@ export default function Navbar() {
               href="/"
               onClick={handleNavigationToggler}
             >
-              Home
+              <i className="bi bi-house me-2"></i>Home
             </Link>
           </li>
           <li className="nav-item mb-2">
@@ -43,7 +43,7 @@ export default function Navbar() {
               href="/about"
               onClick={handleNavigationToggler}
             >
-              About
+              <i className="bi bi-file-person me-2"></i>About
             </Link>
           </li>
           <li className="nav-item mb-2">
@@ -52,7 +52,7 @@ export default function Navbar() {
               href="/users"
               onClick={handleNavigationToggler}
             >
-              Users
+              <i className="bi bi-people me-2"></i>Users
             </Link>
           </li>
           <li className="nav-item mb-2">
@@ -61,7 +61,7 @@ export default function Navbar() {
               href="/projects"
               onClick={handleNavigationToggler}
             >
-              Projects
+              <i className="bi bi-card-checklist me-2"></i>Projects
             </Link>
           </li>
           <li className="nav-item mb-2">
@@ -70,7 +70,7 @@ export default function Navbar() {
               href="/milestones"
               onClick={handleNavigationToggler}
             >
-              Milestones
+              <i className="bi bi-signpost-2 me-2"></i>Milestones
             </Link>
           </li>
           <li className="nav-item mb-2">
@@ -79,7 +79,7 @@ export default function Navbar() {
               href="/tasks"
               onClick={handleNavigationToggler}
             >
-              Tasks
+              <i className="bi bi-list-task me-2"></i>Tasks
             </Link>
           </li>
           <li className="nav-item mb-2">
@@ -88,7 +88,7 @@ export default function Navbar() {
               href="/nasa-api"
               onClick={handleNavigationToggler}
             >
-              NASA APOD
+              <i className="bi bi-moon me-2"></i>NASA APOD
             </Link>
           </li>
         </ul>
