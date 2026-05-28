@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import api from "@/lib/api";
 import LoadingComponent from "@/app/components/LoadingComponent";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
@@ -10,6 +10,10 @@ export default function UsersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState("");
+  const [page, setPage] = useState(1);
+
+  // Amount of users shown on each pagination
+  const PAGE_SIZE = 6;
 
   // API Call
   useEffect(() => {
@@ -27,6 +31,17 @@ export default function UsersPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Pagination
+  const totalPages = Math.max(1, Math.ceil(users.length / PAGE_SIZE));
+  const paginatedUsers = useMemo(() => {
+    const start = (page - 1) * PAGE_SIZE;
+    return users.slice(start, start + PAGE_SIZE);
+  }, [page, users]);
+
+  const goToPage = (page) => {
+    setPage(Math.min(Math.max(page, 1), totalPages));
+  };
+
   // Loading Screen While Waiting For API
   if (loading) {
     return <LoadingComponent message="Loading users..." />;
@@ -42,6 +57,7 @@ export default function UsersPage() {
         <LoadStatusComponent error={false} message={success} />
       )}
 
+      {/* Users Table */}
       <div className="data-table">
         <table className="table">
           <thead>
@@ -54,12 +70,12 @@ export default function UsersPage() {
             </tr>
           </thead>
           <tbody>
-            {users.map((data, i) => (
+            {paginatedUsers.map((data, index) => (
               <tr key={data.id}>
-                <th scope="row">{i + 1}</th>
+                <th scope="row">{(page - 1) * PAGE_SIZE + index + 1}</th>
                 <td>
                   <i
-                    class={`bi ${data.email.verified ? "bi-check" : "bi-x"}`}
+                    className={`bi ${data.email.verified ? "bi-check" : "bi-x"}`}
                   ></i>
                 </td>
                 <td>{data.name}</td>
@@ -69,6 +85,35 @@ export default function UsersPage() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Pagination Buttons */}
+      <div className="mt-3">
+        <p>
+          Page {page} of {totalPages}
+        </p>
+        <nav aria-label="Users table pagination buttons">
+          <ul className="pagination">
+            <li className="page-item">
+              <button
+                className="page-link"
+                onClick={() => goToPage(page - 1)}
+                disabled={page === 1}
+              >
+                Previous
+              </button>
+            </li>
+            <li className="page-item">
+              <button
+                className="page-link"
+                onClick={() => goToPage(page + 1)}
+                disabled={page === totalPages}
+              >
+                Next
+              </button>
+            </li>
+          </ul>
+        </nav>
       </div>
     </>
   );
