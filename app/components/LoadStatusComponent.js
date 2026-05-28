@@ -1,7 +1,22 @@
+"use client";
+
+import { useState, useEffect } from "react";
+
 export default function LoadStatusComponent({ error, message }) {
+  const [visible, setVisible] = useState(true);
+
+  // Once component is rendered wait 3 seconds then change state to unrender it
+  useEffect(() => {
+    setTimeout(() => {
+      setVisible(false);
+    }, 3000);
+  }, []);
+
   return (
-    <div className={`alert ${error ? "alert-danger" : "alert-success"}`}>
-      <p className="m-0 text-center">{message}</p>
-    </div>
+    visible && (
+      <div className={`alert ${error ? "alert-danger" : "alert-success"}`}>
+        <p className="m-0 text-center">{message}</p>
+      </div>
+    )
   );
 }
