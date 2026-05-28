@@ -94,3 +94,17 @@ footer {
   color: var(--colour-dark-gray);
   width: fit-content;
 }
+
+/* Tables */
+.data-table {
+  border-radius: 0.5rem;
+  overflow: hidden; /* Fix borders being cut off */
+}
+.table thead th {
+  background-color: var(--colour-secondary);
+  padding: 1rem;
+}
+.table tbody td,
+.table tbody th {
+  padding: 1rem;
+}
