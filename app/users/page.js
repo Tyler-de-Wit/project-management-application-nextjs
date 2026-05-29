@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import api from "@/lib/api";
 import LoadingComponent from "@/app/components/LoadingComponent";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import Link from "next/link";
 
 export default function UsersPage() {
   const [users, setUsers] = useState([]);
@@ -78,7 +79,9 @@ export default function UsersPage() {
                     className={`bi ${data.email.verified ? "bi-check" : "bi-x"}`}
                   ></i>
                 </td>
-                <td>{data.name}</td>
+                <td>
+                  <Link href={`/users/${data.id}`}>{data.name}</Link>
+                </td>
                 <td>{data.email.address}</td>
                 <td>{data.created.human}</td>
               </tr>

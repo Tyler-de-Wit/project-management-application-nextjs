@@ -12,6 +12,7 @@
   --colour-black: #000000;
   --colour-gray: #eef2f7;
   --colour-dark-gray: #dee2e6;
+  --colour-blue: #0000ff;
 }
 
 body {
@@ -107,4 +108,15 @@ footer {
 .table tbody td,
 .table tbody th {
   padding: 1rem;
+}
+
+/* Buttons */
+.primary-button {
+  border: 1px solid var(--colour-black);
+  background-color: var(--colour-accent);
+}
+.primary-button:hover {
+  border: 1px solid var(--colour-black);
+  background-color: var(--colour-accent);
+  opacity: 80%;
 }
