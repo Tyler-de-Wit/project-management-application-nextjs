@@ -48,7 +48,7 @@ export default function Navbar() {
           </li>
           <li className="nav-item mb-2">
             <Link
-              className={`nav-link ${pathname === "/users/" ? "active" : ""}`}
+              className={`nav-link ${pathname.includes("/users/") ? "active" : ""}`}
               href="/users"
               onClick={handleNavigationToggler}
             >
@@ -57,7 +57,7 @@ export default function Navbar() {
           </li>
           <li className="nav-item mb-2">
             <Link
-              className={`nav-link ${pathname === "/projects/" ? "active" : ""}`}
+              className={`nav-link ${pathname.includes("/projects/") ? "active" : ""}`}
               href="/projects"
               onClick={handleNavigationToggler}
             >
@@ -66,7 +66,7 @@ export default function Navbar() {
           </li>
           <li className="nav-item mb-2">
             <Link
-              className={`nav-link ${pathname === "/milestones/" ? "active" : ""}`}
+              className={`nav-link ${pathname.includes("/milestones/") ? "active" : ""}`}
               href="/milestones"
               onClick={handleNavigationToggler}
             >
@@ -75,7 +75,7 @@ export default function Navbar() {
           </li>
           <li className="nav-item mb-2">
             <Link
-              className={`nav-link ${pathname === "/tasks/" ? "active" : ""}`}
+              className={`nav-link ${pathname.includes("/tasks/") ? "active" : ""}`}
               href="/tasks"
               onClick={handleNavigationToggler}
             >
