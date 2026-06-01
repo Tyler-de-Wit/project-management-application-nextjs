@@ -86,7 +86,7 @@ export default function IndividualProject({
             <div className="mb-4">
               <h5 className="fw-semibold mb-1">Edit Current Project</h5>
               <p className="text-muted mb-0">
-                Change the project's name and description.
+                Change the project&apos;s name and description.
               </p>
             </div>
 
