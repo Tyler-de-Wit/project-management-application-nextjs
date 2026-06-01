@@ -120,3 +120,8 @@ footer {
   background-color: var(--colour-accent);
   opacity: 80%;
 }
+
+/* Cards */
+.card-title-link:hover {
+  text-decoration: underline !important;
+}
