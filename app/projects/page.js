@@ -147,7 +147,7 @@ export default function ProjectsPage() {
             <div className="card-body">
               <h5 className="fw-semibold mb-1">Current Projects</h5>
               <p className="text-muted mb-0">
-                Click on a project to view it's details or edit it.
+                Click on a project to view it&apos;s details or edit it.
               </p>
             </div>
             <button
@@ -164,8 +164,8 @@ export default function ProjectsPage() {
                 <div className="border border-secondary-subtle border-dashed rounded p-5 text-center bg-light">
                   <p className="fw-medium mb-1">No projects yet.</p>
                   <p className="text-muted mb-0">
-                    Create a project by clicking on the "Add A New Project"
-                    button and then using the form on the left.
+                    Create a project by clicking on the &quot;Add A New
+                    Project&quot; button and then using the form on the left.
                   </p>
                 </div>
               </div>
