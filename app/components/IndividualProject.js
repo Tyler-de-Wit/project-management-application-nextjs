@@ -152,19 +152,14 @@ export default function IndividualProject({
                           {projectTasks.map((task) => (
                             <div className="col-12 col-md-6 mb-4" key={task.id}>
                               <div className="card p-2 h-100">
-                                <p className="text-muted mt-2 mb-4">
-                                  NAME: {task.name}
+                                <p
+                                  className={`card-title fw-semibold ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                                >
+                                  {task.name}
                                 </p>
-                                <p className="text-muted mt-2 mb-4">
-                                  DESCRIPTION: {task.description}
-                                </p>
-                                <p className="text-muted mt-2 mb-4">
-                                  STATUS: {task.status}
-                                </p>
-                                {/* <p className="text-muted mt-2 mb-4">DUE_DATE: {task.due_date}</p> */}
-                                <p className="text-muted mt-2 mb-4">
-                                  CREATED_HUMAN: {task.created.human}
-                                </p>
+                                <p className="m-0">Status: {task.status}</p>
+                                <p>Created: {task.created.human}</p>
+                                <p className="text-muted">{task.description}</p>
                               </div>
                             </div>
                           ))}
@@ -183,14 +178,14 @@ export default function IndividualProject({
                               key={milestone.id}
                             >
                               <div className="card p-2 h-100">
-                                <p className="text-muted mt-2 mb-4">
-                                  TITLE: {milestone.title}
+                                <p className="card-title fw-semibold">
+                                  {milestone.title}
                                 </p>
-                                <p className="text-muted mt-2 mb-4">
-                                  DESCRIPTION: {milestone.description}
+                                <p className="m-0">
+                                  Due Date: {milestone.due_date}
                                 </p>
-                                <p className="text-muted mt-2 mb-4">
-                                  DUE_DATE: {milestone.due_date}
+                                <p className="text-muted mt-2">
+                                  {milestone.description}
                                 </p>
                                 {/* <p className="text-muted mt-2 mb-4">COMPLETED_AT: {milestone.completed_at}</p> */}
                               </div>
@@ -211,11 +206,11 @@ export default function IndividualProject({
                               key={comment.id}
                             >
                               <div className="card p-2 h-100">
-                                <p className="text-muted mt-2 mb-4">
-                                  CONTENT: {comment.content}
+                                <p className="card-title fw-semibold">
+                                  User: {comment.user.name}
                                 </p>
-                                <p className="text-muted mt-2 mb-4">
-                                  USER_NAME: {comment.user.name}
+                                <p className="text-muted mt-2">
+                                  {comment.content}
                                 </p>
                               </div>
                             </div>
