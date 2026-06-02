@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import api from "@/lib/api";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import Accordion from "react-bootstrap/Accordion";
 
 export default function IndividualProject({
   projectId,
@@ -133,66 +134,97 @@ export default function IndividualProject({
           <div className="row g-3">
             <div className="card shadow-sm h-100" key={project.id}>
               <div className="card-body d-flex flex-column">
-                <div className="h5 text-decoration-none">{project.name}</div>
-                <div>
-                  <p className="text-muted mt-2 mb-4">{project.description}</p>
-                  <p className="text-muted mt-2 mb-4">
-                    {/* {project.created.human} */}
-                  </p>
-                </div>
-                <hr />
-                <div>
-                  <h6>Tasks</h6>
-                  {projectTasks.map((task) => (
-                    <div key={task.id}>
-                      <p className="text-muted mt-2 mb-4">NAME: {task.name}</p>
-                      <p className="text-muted mt-2 mb-4">
-                        DESCRIPTION: {task.description}
-                      </p>
-                      <p className="text-muted mt-2 mb-4">
-                        STATUS: {task.status}
-                      </p>
-                      {/* <p className="text-muted mt-2 mb-4">DUE_DATE: {task.due_date}</p> */}
-                      <p className="text-muted mt-2 mb-4">
-                        CREATED_HUMAN: {task.created.human}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-                <hr />
-                <div>
-                  <h6>Milestones</h6>
-                  {projectMilestones.map((milestone) => (
-                    <div key={milestone.id}>
-                      <p className="text-muted mt-2 mb-4">
-                        TITLE: {milestone.title}
-                      </p>
-                      <p className="text-muted mt-2 mb-4">
-                        DESCRIPTION: {milestone.description}
-                      </p>
-                      <p className="text-muted mt-2 mb-4">
-                        DUE_DATE: {milestone.due_date}
-                      </p>
-                      {/* <p className="text-muted mt-2 mb-4">
-                        COMPLETED_AT: {milestone.completed_at}
-                      </p> */}
-                    </div>
-                  ))}
-                </div>
-                <hr />
-                <div>
-                  <h6>Comments</h6>
-                  {projectComments.map((comment) => (
-                    <div key={comment.id}>
-                      <p className="text-muted mt-2 mb-4">
-                        CONTENT: {comment.content}
-                      </p>
-                      <p className="text-muted mt-2 mb-4">
-                        USER_NAME: {comment.user.name}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                <h5 className="fw-semibold text-decoration-none mb-0">
+                  {project.name}
+                </h5>
+                <p className="text-muted">
+                  {/* <i class="bi bi-alarm me-2"></i> */}
+                  {/* {project.created.human} */}
+                </p>
+                <p className="text-muted">{project.description}</p>
+
+                <Accordion flush alwaysOpen>
+                  <Accordion.Item eventKey="0">
+                    <Accordion.Header>Tasks</Accordion.Header>
+                    <Accordion.Body>
+                      <div className="container-fluid">
+                        <div className="row">
+                          {projectTasks.map((task) => (
+                            <div className="col-12 col-md-6 mb-4" key={task.id}>
+                              <div className="card p-2 h-100">
+                                <p className="text-muted mt-2 mb-4">
+                                  NAME: {task.name}
+                                </p>
+                                <p className="text-muted mt-2 mb-4">
+                                  DESCRIPTION: {task.description}
+                                </p>
+                                <p className="text-muted mt-2 mb-4">
+                                  STATUS: {task.status}
+                                </p>
+                                {/* <p className="text-muted mt-2 mb-4">DUE_DATE: {task.due_date}</p> */}
+                                <p className="text-muted mt-2 mb-4">
+                                  CREATED_HUMAN: {task.created.human}
+                                </p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </Accordion.Body>
+                  </Accordion.Item>
+                  <Accordion.Item eventKey="1">
+                    <Accordion.Header>Milestones</Accordion.Header>
+                    <Accordion.Body>
+                      <div className="container-fluid">
+                        <div className="row">
+                          {projectMilestones.map((milestone) => (
+                            <div
+                              className="col-12 col-md-6 mb-4"
+                              key={milestone.id}
+                            >
+                              <div className="card p-2 h-100">
+                                <p className="text-muted mt-2 mb-4">
+                                  TITLE: {milestone.title}
+                                </p>
+                                <p className="text-muted mt-2 mb-4">
+                                  DESCRIPTION: {milestone.description}
+                                </p>
+                                <p className="text-muted mt-2 mb-4">
+                                  DUE_DATE: {milestone.due_date}
+                                </p>
+                                {/* <p className="text-muted mt-2 mb-4">COMPLETED_AT: {milestone.completed_at}</p> */}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </Accordion.Body>
+                  </Accordion.Item>
+                  <Accordion.Item eventKey="2">
+                    <Accordion.Header>Comments</Accordion.Header>
+                    <Accordion.Body>
+                      <div className="container-fluid">
+                        <div className="row">
+                          {projectComments.map((comment) => (
+                            <div
+                              className="col-12 col-md-6 mb-4"
+                              key={comment.id}
+                            >
+                              <div className="card p-2 h-100">
+                                <p className="text-muted mt-2 mb-4">
+                                  CONTENT: {comment.content}
+                                </p>
+                                <p className="text-muted mt-2 mb-4">
+                                  USER_NAME: {comment.user.name}
+                                </p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </Accordion.Body>
+                  </Accordion.Item>
+                </Accordion>
               </div>
             </div>
           </div>
