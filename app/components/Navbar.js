@@ -39,15 +39,6 @@ export default function Navbar() {
           </li>
           <li className="nav-item mb-2">
             <Link
-              className={`nav-link ${pathname === "/about/" ? "active" : ""}`}
-              href="/about"
-              onClick={handleNavigationToggler}
-            >
-              <i className="bi bi-file-person me-2"></i>About
-            </Link>
-          </li>
-          <li className="nav-item mb-2">
-            <Link
               className={`nav-link ${pathname.includes("/users/") ? "active" : ""}`}
               href="/users"
               onClick={handleNavigationToggler}
