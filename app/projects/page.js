@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import api from "@/lib/api";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
@@ -13,6 +13,10 @@ export default function ProjectsPage() {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+
+  // Amount of users shown on each pagination
+  const PAGE_SIZE = 6;
 
   // API call get all projects
   const fetchProjects = (message = "") => {
@@ -72,6 +76,17 @@ export default function ProjectsPage() {
   // Toggle create a new project form visability
   const handleFormVisible = () => {
     setFormVisible(!formVisible);
+  };
+
+  // Pagination
+  const totalPages = Math.max(1, Math.ceil(projects.length / PAGE_SIZE));
+  const paginatedProjects = useMemo(() => {
+    const start = (page - 1) * PAGE_SIZE;
+    return projects.slice(start, start + PAGE_SIZE);
+  }, [page, projects]);
+
+  const goToPage = (page) => {
+    setPage(Math.min(Math.max(page, 1), totalPages));
   };
 
   // Loading Screen While Waiting For API
@@ -159,7 +174,7 @@ export default function ProjectsPage() {
           </div>
 
           <div className="row g-3">
-            {projects.length === 0 ? (
+            {paginatedProjects.length === 0 ? (
               <div className="col-12">
                 <div className="border border-secondary-subtle border-dashed rounded p-5 text-center bg-light">
                   <p className="fw-medium mb-1">No projects yet.</p>
@@ -170,7 +185,7 @@ export default function ProjectsPage() {
                 </div>
               </div>
             ) : (
-              projects.map((project) => (
+              paginatedProjects.map((project) => (
                 <div
                   key={project.id}
                   className={`${formVisible ? "col-md-6" : "col-lg-4 col-md-6"}`}
@@ -210,6 +225,35 @@ export default function ProjectsPage() {
             )}
           </div>
         </div>
+      </div>
+
+      {/* Pagination Buttons */}
+      <div className="mt-3">
+        <p>
+          Page {page} of {totalPages}
+        </p>
+        <nav aria-label="Users table pagination buttons">
+          <ul className="pagination">
+            <li className="page-item">
+              <button
+                className="page-link"
+                onClick={() => goToPage(page - 1)}
+                disabled={page === 1}
+              >
+                Previous
+              </button>
+            </li>
+            <li className="page-item">
+              <button
+                className="page-link"
+                onClick={() => goToPage(page + 1)}
+                disabled={page === totalPages}
+              >
+                Next
+              </button>
+            </li>
+          </ul>
+        </nav>
       </div>
     </section>
   );
