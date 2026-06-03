@@ -73,15 +73,6 @@ export default function Navbar() {
               <i className="bi bi-list-task me-2"></i>Tasks
             </Link>
           </li>
-          <li className="nav-item mb-2">
-            <Link
-              className={`nav-link ${pathname === "/nasa-api/" ? "active" : ""}`}
-              href="/nasa-api"
-              onClick={handleNavigationToggler}
-            >
-              <i className="bi bi-moon me-2"></i>NASA APOD
-            </Link>
-          </li>
         </ul>
       </nav>
     </>
