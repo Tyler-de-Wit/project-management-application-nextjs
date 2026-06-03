@@ -37,31 +37,14 @@ export default function Navbar() {
               <i className="bi bi-house me-2"></i>Home
             </Link>
           </li>
-          <li className="nav-item mb-2">
-            <Link
-              className={`nav-link ${pathname.includes("/users/") ? "active" : ""}`}
-              href="/users"
-              onClick={handleNavigationToggler}
-            >
-              <i className="bi bi-people me-2"></i>Users
-            </Link>
-          </li>
+
           <li className="nav-item mb-2">
             <Link
               className={`nav-link ${pathname.includes("/projects/") ? "active" : ""}`}
               href="/projects"
               onClick={handleNavigationToggler}
             >
-              <i className="bi bi-card-checklist me-2"></i>Projects
-            </Link>
-          </li>
-          <li className="nav-item mb-2">
-            <Link
-              className={`nav-link ${pathname.includes("/milestones/") ? "active" : ""}`}
-              href="/milestones"
-              onClick={handleNavigationToggler}
-            >
-              <i className="bi bi-signpost-2 me-2"></i>Milestones
+              <i className="bi bi-folder me-2"></i>Projects
             </Link>
           </li>
           <li className="nav-item mb-2">
@@ -70,7 +53,26 @@ export default function Navbar() {
               href="/tasks"
               onClick={handleNavigationToggler}
             >
-              <i className="bi bi-list-task me-2"></i>Tasks
+              <i className="bi bi-list-check me-2"></i>Tasks
+            </Link>
+          </li>
+          <li className="nav-item mb-2">
+            <Link
+              className={`nav-link ${pathname.includes("/milestones/") ? "active" : ""}`}
+              href="/milestones"
+              onClick={handleNavigationToggler}
+            >
+              <i className="bi bi-flag me-2"></i>Milestones
+            </Link>
+          </li>
+
+          <li className="nav-item mb-2">
+            <Link
+              className={`nav-link ${pathname.includes("/users/") ? "active" : ""}`}
+              href="/users"
+              onClick={handleNavigationToggler}
+            >
+              <i className="bi bi-people me-2"></i>Users
             </Link>
           </li>
         </ul>
