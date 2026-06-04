@@ -58,36 +58,48 @@ export default function UsersPage() {
         <LoadStatusComponent error={false} message={success} />
       )}
 
-      {/* Users Table */}
-      <div className="data-table">
-        <table className="table">
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Verified</th>
-              <th scope="col">Name</th>
-              <th scope="col">Email</th>
-              <th scope="col">Date Created</th>
-            </tr>
-          </thead>
-          <tbody>
-            {paginatedUsers.map((data, index) => (
-              <tr key={data.id}>
-                <th scope="row">{(page - 1) * PAGE_SIZE + index + 1}</th>
-                <td>
+      {/* Heading */}
+      <div className="card shadow-sm mb-4">
+        <div className="card-body">
+          <h5 className="fw-semibold mb-1">All Users</h5>
+          <p className="text-muted mb-0">
+            Click on a user to view their tasks and comments.
+          </p>
+        </div>
+      </div>
+
+      {/* User Cards */}
+      <div className="row g-3">
+        {paginatedUsers.map((data) => (
+          <div className="col-lg-6 col-md-12">
+            <div className="card shadow-sm h-100">
+              <div className="card-body d-flex flex-column">
+                <Link
+                  href={`/users/${data.id}`}
+                  className="h5 text-decoration-none card-title-link"
+                >
+                  {data.name}
+                </Link>
+
+                <p className="text-muted">
+                  Email: {data.email.address}
+                  <br />
+                  Verified:
                   <i
-                    className={`bi ${data.email.verified ? "bi-check" : "bi-x"}`}
+                    className={`ms-1 bi ${data.email.verified ? "bi-check" : "bi-x"}`}
                   ></i>
-                </td>
-                <td>
-                  <Link href={`/users/${data.id}`}>{data.name}</Link>
-                </td>
-                <td>{data.email.address}</td>
-                <td>{data.created.human}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </p>
+                <p className="text-muted">Date created: {data.created.human}</p>
+
+                <div className="d-flex gap-2 mt-auto">
+                  <Link href={`/users/${data.id}`} className="btn btn-primary">
+                    View User
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Pagination Buttons */}

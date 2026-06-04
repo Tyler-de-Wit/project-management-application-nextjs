@@ -102,7 +102,7 @@ footer {
   overflow: hidden; /* Fix borders being cut off */
 }
 .table thead th {
-  background-color: var(--colour-secondary);
+  background-color: var(--colour-accent);
   padding: 1rem;
 }
 .table tbody td,

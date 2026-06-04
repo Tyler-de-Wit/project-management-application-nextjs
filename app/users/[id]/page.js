@@ -52,7 +52,7 @@ export default async function UserPage({ params }) {
         </table>
       </div>
 
-      <Link href="/users" className="btn primary-button">
+      <Link href="/users" className="btn btn-primary">
         Go Back
       </Link>
     </>
