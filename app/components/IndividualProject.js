@@ -157,6 +157,12 @@ export default function IndividualProject({
                                 >
                                   {task.name}
                                 </p>
+                                <p>
+                                  Assigned To:{" "}
+                                  {task?.assigned_to?.name
+                                    ? task?.assigned_to?.name
+                                    : "No one"}
+                                </p>
                                 <p className="m-0">Status: {task.status}</p>
                                 <p>Created: {task.created.human}</p>
                                 <p className="text-muted">{task.description}</p>
