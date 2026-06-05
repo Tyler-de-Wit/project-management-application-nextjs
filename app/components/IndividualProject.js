@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import api from "@/lib/api";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import Accordion from "react-bootstrap/Accordion";
@@ -159,9 +160,16 @@ export default function IndividualProject({
                                 </p>
                                 <p>
                                   Assigned To:{" "}
-                                  {task?.assigned_to?.name
-                                    ? task?.assigned_to?.name
-                                    : "No one"}
+                                  {task?.assigned_to?.name ? (
+                                    <Link
+                                      href={`/users/${task?.assigned_to?.id}`}
+                                      className="text-decoration-none card-title-link"
+                                    >
+                                      {task?.assigned_to?.name}
+                                    </Link>
+                                  ) : (
+                                    "No one"
+                                  )}
                                 </p>
                                 <p className="m-0">Status: {task.status}</p>
                                 <p>Created: {task.created.human}</p>
