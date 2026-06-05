@@ -12,7 +12,7 @@ export default function LoadStatusComponent({ error, message }) {
         setVisible(false);
       }, 3000);
     }
-  }, []);
+  }, [visible]);
 
   return (
     visible && (
