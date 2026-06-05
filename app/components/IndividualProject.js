@@ -138,8 +138,8 @@ export default function IndividualProject({
                   {project.name}
                 </h5>
                 <p className="text-muted">
-                  {/* <i class="bi bi-alarm me-2"></i> */}
-                  {/* {project.created.human} */}
+                  <i className="bi bi-calendar me-2"></i>
+                  {project?.created?.human}
                 </p>
                 <p className="text-muted">{project.description}</p>
 

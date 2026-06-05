@@ -198,6 +198,10 @@ export default function ProjectsPage() {
                       >
                         {project.name}
                       </Link>
+                      <p className="text-muted">
+                        <i className="bi bi-calendar me-2"></i>
+                        {project?.created?.human}
+                      </p>
 
                       <p className="text-muted mt-2 mb-4">
                         {project.description}
