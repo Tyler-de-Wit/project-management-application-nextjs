@@ -76,7 +76,7 @@ export default function UsersPage() {
               <div className="card-body d-flex flex-column">
                 <Link
                   href={`/users/${data.id}`}
-                  className="h5 text-decoration-none card-title-link"
+                  className="h5 text-decoration-none card-title-link fw-semibold"
                 >
                   {data.name}
                 </Link>
@@ -89,7 +89,6 @@ export default function UsersPage() {
                     className={`ms-1 bi ${data.email.verified ? "bi-check" : "bi-x"}`}
                   ></i>
                 </p>
-                <p className="text-muted">Date created: {data.created.human}</p>
 
                 <div className="d-flex gap-2 mt-auto">
                   <Link href={`/users/${data.id}`} className="btn btn-primary">
