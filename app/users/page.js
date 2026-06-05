@@ -71,7 +71,7 @@ export default function UsersPage() {
       {/* User Cards */}
       <div className="row g-3">
         {paginatedUsers.map((data) => (
-          <div className="col-lg-6 col-md-12">
+          <div className="col-lg-6 col-md-12" key={data.id}>
             <div className="card shadow-sm h-100">
               <div className="card-body d-flex flex-column">
                 <Link
