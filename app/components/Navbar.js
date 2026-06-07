@@ -40,7 +40,7 @@ export default function Navbar() {
 
           <li className="nav-item mb-2">
             <Link
-              className={`nav-link ${pathname.includes("/projects/") ? "active" : ""}`}
+              className={`nav-link ${pathname.includes("/projects/") && !pathname.includes("/milestones") ? "active" : ""}`}
               href="/projects"
               onClick={handleNavigationToggler}
             >
@@ -59,7 +59,7 @@ export default function Navbar() {
           <li className="nav-item mb-2">
             <Link
               className={`nav-link ${pathname.includes("/milestones/") ? "active" : ""}`}
-              href="/milestones"
+              href="/projects/milestones"
               onClick={handleNavigationToggler}
             >
               <i className="bi bi-flag me-2"></i>Milestones
