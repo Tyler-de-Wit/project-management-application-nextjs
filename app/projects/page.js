@@ -57,7 +57,6 @@ export default function ProjectsPage() {
         setError(err.message);
         setSuccess("");
       });
-    console.log(success);
   };
 
   // Delete a project from API
