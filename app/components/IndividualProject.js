@@ -86,7 +86,7 @@ export default function IndividualProject({
         <div className="col-lg-4">
           <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
             <div className="mb-4">
-              <h5 className="fw-semibold mb-1">Edit Current Project</h5>
+              <h5 className="fw-semibold mb-1">Edit ({project.name})</h5>
               <p className="text-muted mb-0">
                 Change the project&apos;s name and description.
               </p>
