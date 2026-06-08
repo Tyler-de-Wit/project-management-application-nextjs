@@ -251,7 +251,7 @@ export default function MilestonesPage() {
         <div className={`${formVisible ? "col-lg-8" : "col-lg-12"}`}>
           <div className="card shadow-sm mb-4">
             <div className="card-body">
-              <h5 className="fw-semibold mb-1">Current milestones</h5>
+              <h5 className="fw-semibold mb-1">Current Milestones</h5>
               <p className="text-muted mb-0">
                 Click on a milestone to view it&apos;s details or edit it.
               </p>
