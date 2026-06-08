@@ -2,7 +2,7 @@ import Link from "next/link";
 import api from "@/lib/api";
 import IndividualMilestone from "@/app/components/IndividualMilestone";
 
-export default async function ProjectPage({ params }) {
+export default async function MilestonePage({ params }) {
   const { id } = await params;
 
   return (
