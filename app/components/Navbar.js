@@ -37,7 +37,6 @@ export default function Navbar() {
               <i className="bi bi-house me-2"></i>Home
             </Link>
           </li>
-
           <li className="nav-item mb-2">
             <Link
               className={`nav-link ${pathname.includes("/projects/") && !pathname.includes("/milestones") ? "active" : ""}`}
@@ -49,15 +48,6 @@ export default function Navbar() {
           </li>
           <li className="nav-item mb-2">
             <Link
-              className={`nav-link ${pathname.includes("/tasks/") ? "active" : ""}`}
-              href="/tasks"
-              onClick={handleNavigationToggler}
-            >
-              <i className="bi bi-list-check me-2"></i>Tasks
-            </Link>
-          </li>
-          <li className="nav-item mb-2">
-            <Link
               className={`nav-link ${pathname.includes("/milestones/") ? "active" : ""}`}
               href="/projects/milestones"
               onClick={handleNavigationToggler}
@@ -65,7 +55,15 @@ export default function Navbar() {
               <i className="bi bi-flag me-2"></i>Milestones
             </Link>
           </li>
-
+          <li className="nav-item mb-2">
+            <Link
+              className={`nav-link ${pathname.includes("/tasks/") ? "active" : ""}`}
+              href="/tasks"
+              onClick={handleNavigationToggler}
+            >
+              <i className="bi bi-list-check me-2"></i>Tasks
+            </Link>
+          </li>
           <li className="nav-item mb-2">
             <Link
               className={`nav-link ${pathname.includes("/users/") ? "active" : ""}`}
