@@ -1,8 +1,406 @@
+"use client";
+
+import { useEffect, useState, useMemo } from "react";
+import api from "@/lib/api";
+import Link from "next/link";
+import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import LoadingComponent from "@/app/components/LoadingComponent";
+
 export default function TasksPage() {
+  const [tasks, setTasks] = useState([]);
+  const [projects, setProjects] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [form, setForm] = useState({
+    project_id: "",
+    name: "",
+    description: "",
+    status: "",
+    due_date: "",
+    assigned_to: "",
+  });
+  const [formVisible, setFormVisible] = useState(false);
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+
+  // Amount of users shown on each pagination
+  const PAGE_SIZE = 6;
+
+  // API call get all tasks
+  const fetchTasks = (message = "") => {
+    return api
+      .get("/tasks")
+      .then((res) => {
+        setTasks(res.data.data || res.data);
+        if (message) {
+          setSuccess(message);
+        }
+        setError(null);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setSuccess("");
+      })
+      .finally(() => setLoading(false));
+  };
+
+  // Fetch tasks on page load
+  useEffect(() => {
+    fetchTasks("Tasks loaded successfully.");
+  }, []);
+
+  // API call get all projects
+  const fetchProjects = (message = "") => {
+    return api
+      .get("/projects")
+      .then((res) => {
+        setProjects(res.data.data || res.data);
+        if (message) {
+          setSuccess(message);
+        }
+        setError(null);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setSuccess("");
+      })
+      .finally(() => setLoading(false));
+  };
+
+  // Fetch projects on page load
+  useEffect(() => {
+    fetchProjects("Projects loaded successfully.");
+  }, []);
+
+  // API call get all users
+  const fetchUsers = (message = "") => {
+    return api
+      .get("/users")
+      .then((res) => {
+        setUsers(res.data.data || res.data);
+        if (message) {
+          setSuccess(message);
+        }
+        setError(null);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setSuccess("");
+      })
+      .finally(() => setLoading(false));
+  };
+
+  // Fetch users on page load
+  useEffect(() => {
+    fetchUsers("Users loaded successfully.");
+  }, []);
+
+  // Handle the add task form submission to post to API
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    api
+      .post("/tasks", form)
+      .then(() => {
+        return fetchTasks(`Task created successfully.`);
+      })
+      .then(() => {
+        setForm({
+          project_id: "",
+          name: "",
+          description: "",
+          status: "",
+          due_date: "",
+          assigned_to: "",
+        });
+      })
+      .catch((err) => {
+        setError(err.message);
+        setSuccess("");
+      });
+  };
+
+  // Delete a task from API
+  const handleDelete = async (id) => {
+    if (!confirm("Are you sure you want to delete this task?")) return;
+    try {
+      await api.delete(`/tasks/${id}`);
+      setTasks((prev) => prev.filter((task) => task.id !== id));
+      await fetchTasks("Task deleted successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // Toggle create a new task form visability
+  const handleFormVisible = () => {
+    setFormVisible(!formVisible);
+  };
+
+  // Pagination
+  const totalPages = Math.max(1, Math.ceil(tasks.length / PAGE_SIZE));
+  const paginatedTasks = useMemo(() => {
+    const start = (page - 1) * PAGE_SIZE;
+    return tasks.slice(start, start + PAGE_SIZE);
+  }, [page, tasks]);
+
+  const goToPage = (page) => {
+    setPage(Math.min(Math.max(page, 1), totalPages));
+  };
+
+  // Loading Screen While Waiting For API
+  if (loading) {
+    return <LoadingComponent message="Loading tasks..." />;
+  }
+
   return (
     <section>
-      <h1>Tasks Page</h1>
-      <p>Building modern applications with Next.js and Bootstrap</p>
+      {/* Error Message */}
+      {error && (
+        <LoadStatusComponent key={error} error={true} message={error} />
+      )}
+
+      {/* Success Message */}
+      {!error && success && (
+        <LoadStatusComponent key={success} error={false} message={success} />
+      )}
+
+      <div className="row g-4">
+        {/* Create A New Task Form */}
+        {formVisible && (
+          <div className="col-lg-4">
+            <form
+              onSubmit={handleSubmit}
+              className="card shadow border-0 p-4 h-100"
+            >
+              <div className="mb-4">
+                <h5 className="fw-semibold mb-1">Create A New Task</h5>
+                <p className="text-muted mb-0">
+                  Choose the project and user that the task is assigned to, then
+                  give it a name, description, status and a due date.
+                </p>
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-semibold">
+                  Select The Task&apos;s Project
+                </label>
+                <select
+                  className="form-select text-muted"
+                  value={form.project_id}
+                  onChange={(e) =>
+                    setForm({ ...form, project_id: e.target.value })
+                  }
+                  required
+                >
+                  <option value="" disabled>
+                    Select A Project
+                  </option>
+                  {projects.map((project) => (
+                    <option
+                      value={project.id}
+                      key={project.id}
+                      className="text-dark"
+                    >
+                      {project.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-semibold">
+                  Select The Task&apos;s User
+                </label>
+                <select
+                  className="form-select text-muted"
+                  value={form.assigned_to}
+                  onChange={(e) =>
+                    setForm({ ...form, assigned_to: e.target.value })
+                  }
+                  required
+                >
+                  <option value="" disabled>
+                    Select A User
+                  </option>
+                  {users.map((user) => (
+                    <option value={user.id} key={user.id} className="text-dark">
+                      {user.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label fw-medium">Task Name</label>
+                <input
+                  type="text"
+                  placeholder="Enter a project name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="form-control"
+                  required
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-medium">Description</label>
+                <textarea
+                  placeholder="Describe the project"
+                  value={form.description}
+                  onChange={(e) =>
+                    setForm({ ...form, description: e.target.value })
+                  }
+                  className="form-control"
+                  rows={5}
+                  required
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-medium">
+                  Select The Task&apos;s Status
+                </label>
+                <select
+                  className="form-select text-muted"
+                  value={form.status}
+                  onChange={(e) => setForm({ ...form, status: e.target.value })}
+                  required
+                >
+                  <option value="" disabled>
+                    Select A Project
+                  </option>
+                  <option value="todo">todo</option>
+                  <option value="in_progress">in_progress</option>
+                  <option value="done">done</option>
+                </select>
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-medium">Due Date</label>
+                <input
+                  type="date"
+                  value={form.due_date}
+                  onChange={(e) =>
+                    setForm({ ...form, due_date: e.target.value })
+                  }
+                  className="form-control"
+                  required
+                />
+              </div>
+
+              <div className="d-flex flex-wrap gap-2">
+                <button type="submit" className="btn btn-primary">
+                  Add Task
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+
+        {/* Current tasks */}
+        <div className={`${formVisible ? "col-lg-8" : "col-lg-12"}`}>
+          <div className="card shadow-sm mb-4">
+            <div className="card-body">
+              <h5 className="fw-semibold mb-1">Current Tasks</h5>
+              <p className="text-muted mb-0">
+                Click on a task to view it&apos;s details or edit it.
+              </p>
+            </div>
+            <button
+              className="btn btn-primary ms-3 me-3 mb-3"
+              onClick={handleFormVisible}
+            >
+              {formVisible ? "Hide New Task Form" : "Add A New Task"}
+            </button>
+          </div>
+
+          <div className="row g-3">
+            {paginatedTasks.length === 0 ? (
+              <div className="col-12">
+                <div className="border border-secondary-subtle border-dashed rounded p-5 text-center bg-light">
+                  <p className="fw-medium mb-1">No tasks yet.</p>
+                  <p className="text-muted mb-0">
+                    Create a task by clicking on the &quot;Add A New Task&quot;
+                    button and then using the form on the left.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              paginatedTasks.map((task) => (
+                <div
+                  key={task.id}
+                  className={`${formVisible ? "col-md-6" : "col-lg-4 col-md-6"}`}
+                >
+                  <div className="card shadow-sm h-100">
+                    <div className="card-body d-flex flex-column">
+                      <Link
+                        href={`/tasks/${task.id}`}
+                        className="h5 text-decoration-none card-title-link"
+                      >
+                        {task.name}
+                      </Link>
+                      <p className="text-muted">
+                        <i className="bi bi-calendar me-2"></i>
+                        {task?.created?.human}
+                      </p>
+
+                      <p className="text-muted mt-2 mb-4">{task.description}</p>
+
+                      <div className="d-flex gap-2 mt-auto">
+                        <Link
+                          href={`/tasks/${task.id}`}
+                          className="btn btn-outline-secondary btn-sm"
+                        >
+                          Edit
+                        </Link>
+
+                        <button
+                          onClick={() => handleDelete(task.id)}
+                          className="btn btn-danger btn-sm"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Pagination Buttons */}
+      <div className="mt-3">
+        <p>
+          Page {page} of {totalPages}
+        </p>
+        <nav aria-label="Users table pagination buttons">
+          <ul className="pagination">
+            <li className="page-item">
+              <button
+                className="page-link"
+                onClick={() => goToPage(page - 1)}
+                disabled={page === 1}
+              >
+                Previous
+              </button>
+            </li>
+            <li className="page-item">
+              <button
+                className="page-link"
+                onClick={() => goToPage(page + 1)}
+                disabled={page === totalPages}
+              >
+                Next
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </section>
   );
 }
