@@ -57,6 +57,15 @@ export default function Navbar() {
           </li>
           <li className="nav-item mb-2">
             <Link
+              className={`nav-link ${pathname.includes("/comments/") ? "active" : ""}`}
+              href="/comments"
+              onClick={handleNavigationToggler}
+            >
+              <i className="bi bi-chat me-2"></i>Comments
+            </Link>
+          </li>
+          <li className="nav-item mb-2">
+            <Link
               className={`nav-link ${pathname.includes("/tasks/") ? "active" : ""}`}
               href="/tasks"
               onClick={handleNavigationToggler}
