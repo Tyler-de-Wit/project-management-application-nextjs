@@ -57,20 +57,29 @@ export default function Navbar() {
           </li>
           <li className="nav-item mb-2">
             <Link
+              className={`nav-link ${pathname.includes("/tasks/") && !pathname.includes("/checklist-items") ? "active" : ""}`}
+              href="/tasks"
+              onClick={handleNavigationToggler}
+            >
+              <i className="bi bi-clipboard-check me-2"></i>Tasks
+            </Link>
+          </li>
+          <li className="nav-item mb-2">
+            <Link
+              className={`nav-link ${pathname.includes("/checklist-items/") ? "active" : ""}`}
+              href="/tasks/checklist-items"
+              onClick={handleNavigationToggler}
+            >
+              <i className="bi bi-list-check me-2"></i>Checklist Items
+            </Link>
+          </li>
+          <li className="nav-item mb-2">
+            <Link
               className={`nav-link ${pathname.includes("/comments/") ? "active" : ""}`}
               href="/comments"
               onClick={handleNavigationToggler}
             >
               <i className="bi bi-chat me-2"></i>Comments
-            </Link>
-          </li>
-          <li className="nav-item mb-2">
-            <Link
-              className={`nav-link ${pathname.includes("/tasks/") ? "active" : ""}`}
-              href="/tasks"
-              onClick={handleNavigationToggler}
-            >
-              <i className="bi bi-list-check me-2"></i>Tasks
             </Link>
           </li>
           <li className="nav-item mb-2">
