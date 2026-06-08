@@ -7,12 +7,16 @@ export default function LoadStatusComponent({ error, message }) {
 
   // (If there wasn't an error) Once component is rendered wait 3 seconds then change state to unrender it
   useEffect(() => {
-    if (!error) {
-      setTimeout(() => {
-        setVisible(false);
-      }, 3000);
+    if (error) {
+      return;
     }
-  }, [visible]);
+
+    const timer = setTimeout(() => {
+      setVisible(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [error]);
 
   return (
     visible && (
