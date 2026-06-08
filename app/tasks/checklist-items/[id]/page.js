@@ -9,7 +9,10 @@ export default async function ChecklistItemPage({ params }) {
     <>
       <IndividualChecklistItem checklistItemId={id} />
 
-      <Link href="/projects/milestones" className="btn btn-primary w-100 mt-4">
+      <Link
+        href="/tasks/checklist-items"
+        className="btn btn-primary w-100 mt-4"
+      >
         Go Back
       </Link>
     </>
