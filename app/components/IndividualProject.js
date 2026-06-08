@@ -193,7 +193,12 @@ export default function IndividualProject({
                             >
                               <div className="card p-2 h-100">
                                 <p className="card-title fw-semibold">
-                                  {milestone.title}
+                                  <Link
+                                    href={`/projects/milestones/${milestone?.id}`}
+                                    className="text-decoration-none card-title-link"
+                                  >
+                                    {milestone.title}
+                                  </Link>
                                 </p>
                                 <p className="m-0">
                                   Due Date: {milestone.due_date}
@@ -201,7 +206,6 @@ export default function IndividualProject({
                                 <p className="text-muted mt-2">
                                   {milestone.description}
                                 </p>
-                                {/* <p className="text-muted mt-2 mb-4">COMPLETED_AT: {milestone.completed_at}</p> */}
                               </div>
                             </div>
                           ))}
