@@ -51,14 +51,11 @@ export default function TasksPage() {
   }, []);
 
   // API call get all projects
-  const fetchProjects = (message = "") => {
+  const fetchProjects = () => {
     return api
       .get("/projects")
       .then((res) => {
         setProjects(res.data.data || res.data);
-        if (message) {
-          setSuccess(message);
-        }
         setError(null);
       })
       .catch((err) => {
@@ -70,18 +67,15 @@ export default function TasksPage() {
 
   // Fetch projects on page load
   useEffect(() => {
-    fetchProjects("Projects loaded successfully.");
+    fetchProjects();
   }, []);
 
   // API call get all users
-  const fetchUsers = (message = "") => {
+  const fetchUsers = () => {
     return api
       .get("/users")
       .then((res) => {
         setUsers(res.data.data || res.data);
-        if (message) {
-          setSuccess(message);
-        }
         setError(null);
       })
       .catch((err) => {
@@ -93,7 +87,7 @@ export default function TasksPage() {
 
   // Fetch users on page load
   useEffect(() => {
-    fetchUsers("Users loaded successfully.");
+    fetchUsers();
   }, []);
 
   // Handle the add task form submission to post to API

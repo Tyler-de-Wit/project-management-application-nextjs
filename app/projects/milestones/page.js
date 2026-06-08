@@ -50,14 +50,11 @@ export default function MilestonesPage() {
   }, []);
 
   // API call get all projects
-  const fetchProjects = (message = "") => {
+  const fetchProjects = () => {
     return api
       .get("/projects")
       .then((res) => {
         setProjects(res.data.data || res.data);
-        if (message) {
-          setSuccess(message);
-        }
         setError(null);
       })
       .catch((err) => {
@@ -69,7 +66,7 @@ export default function MilestonesPage() {
 
   // Fetch projects on page load
   useEffect(() => {
-    fetchProjects("Projects loaded successfully.");
+    fetchProjects();
   }, []);
 
   // Handle the add milestone form submission to post to API
