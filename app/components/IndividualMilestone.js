@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import api from "@/lib/api";
+import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 
 export default function IndividualMilestone({ milestoneId }) {
@@ -180,9 +181,18 @@ export default function IndividualMilestone({ milestoneId }) {
           <div className="row g-3">
             <div className="card shadow-sm h-100" key={milestone.id}>
               <div className="card-body d-flex flex-column">
-                <h5 className="h5 text-decoration-none card-title-link">
-                  {milestone.title}
-                </h5>
+                <h5 className="h5 text-decoration-none">{milestone.title}</h5>
+
+                <p className="text-muted">
+                  Belongs To Project:{" "}
+                  <Link
+                    href={`/projects/${milestone?.project?.id}`}
+                    className="text-decoration-none card-title-link"
+                  >
+                    {milestone?.project?.name}
+                  </Link>
+                </p>
+
                 {milestone?.completed_at && (
                   <p className="text-muted m-0">
                     Date Completed: {milestone.completed_at.slice(0, 10)}
