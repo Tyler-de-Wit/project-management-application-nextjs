@@ -90,6 +90,7 @@ export default function MilestonesPage() {
           due_date: "",
           completed_at: "",
         });
+        handleFormVisible();
       })
       .catch((err) => {
         setError(err.message);

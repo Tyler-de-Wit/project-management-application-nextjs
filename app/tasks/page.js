@@ -114,6 +114,7 @@ export default function TasksPage() {
           due_date: "",
           assigned_to: "",
         });
+        handleFormVisible();
       })
       .catch((err) => {
         setError(err.message);

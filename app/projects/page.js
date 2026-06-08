@@ -52,6 +52,7 @@ export default function ProjectsPage() {
       })
       .then(() => {
         setForm({ name: "", description: "" });
+        handleFormVisible();
       })
       .catch((err) => {
         setError(err.message);
