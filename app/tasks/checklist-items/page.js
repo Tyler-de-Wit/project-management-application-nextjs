@@ -286,7 +286,7 @@ export default function ChecklistItemsPage() {
 
                       <div className="d-flex gap-2 mt-auto">
                         <Link
-                          href={`/checklistItems/${checklistItem.id}`}
+                          href={`/tasks/checklist-items/${checklistItem.id}`}
                           className="btn btn-primary btn-sm"
                         >
                           View
