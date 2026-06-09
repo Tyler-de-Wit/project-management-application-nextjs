@@ -122,7 +122,7 @@ export default function ChecklistItemsPage() {
 
   // Loading Screen While Waiting For API
   if (loading) {
-    return <LoadingComponent message="Loading checklistItems..." />;
+    return <LoadingComponent message="Loading Checklist Items..." />;
   }
 
   return (
