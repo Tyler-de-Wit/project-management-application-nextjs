@@ -65,16 +65,6 @@ export default function IndividualMilestone({ milestoneId }) {
     getMilestone(milestoneId);
   }, [milestoneId]);
 
-  const formatCompletedDate = () => {
-    if (milestone.id) {
-      const formattedCompletedDate = milestone.completed_at.slice(0, 10);
-      setMilestone((prev) => ({
-        ...prev,
-        completed_at: formattedCompletedDate,
-      }));
-    }
-  };
-
   // After milestone has been fetched update form state
   useEffect(() => {
     if (milestone.id) {
