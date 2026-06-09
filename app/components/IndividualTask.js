@@ -1,5 +1,215 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import api from "@/lib/api";
+import Link from "next/link";
+import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+
 export default function IndividualTask({ taskId }) {
-  return <h1>Individual Task</h1>;
+  const [task, setTask] = useState({});
+  const [error, setError] = useState(null);
+  const [form, setForm] = useState({
+    project_id: "",
+    name: "",
+    description: "",
+    status: "",
+    due_date: "",
+    assigned_to: "",
+  });
+  const router = useRouter();
+
+  // API Call to get current task
+  function getTask(id) {
+    return api
+      .get(`/tasks/${id}`)
+      .then((res) => {
+        setTask(res.data.data || res.data);
+      })
+      .catch((err) => {
+        setError(err.message);
+      });
+  }
+
+  // Delete a task from API
+  const handleDelete = async (id) => {
+    if (!confirm("Are you sure you want to delete this task?")) return;
+    try {
+      await api.delete(`/tasks/${id}`);
+      alert("Task deleted successfully");
+      router.push("/tasks");
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  // API call to put task
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    api
+      .put(`/tasks/${task.id}`, form)
+      .then(() => {
+        return getTask(taskId);
+      })
+      .then(() => {
+        alert("Task updated successfully");
+      })
+      .catch((err) => {
+        setError(err.message);
+      });
+  };
+
+  // Fetch current task on page load
+  useEffect(() => {
+    getTask(taskId);
+  }, [taskId]);
+
+  // After task has been fetched update form state
+  useEffect(() => {
+    if (task.id) {
+      setForm({
+        project_id: task?.project?.id || "",
+        name: task.name || "",
+        description: task.description || "",
+        status: task.status || "",
+        due_date: task.due_date || "",
+        assigned_to: task?.assigned_to?.id || "",
+      });
+    }
+  }, [task]);
+
+  return (
+    <>
+      {/* Error Message */}
+      {error && (
+        <LoadStatusComponent key={error} error={true} message={error} />
+      )}
+
+      <div className="row g-4">
+        {/* Edit task Form */}
+        <div className="col-lg-4">
+          <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
+            <div className="mb-4">
+              <h5 className="fw-semibold mb-1">Edit ({task.name})</h5>
+              <p className="text-muted mb-0">
+                Change the task&apos;s name, description, status or due date.
+              </p>
+            </div>
+
+            <div className="mb-3">
+              <label className="form-label fw-medium">Task Name</label>
+              <input
+                type="text"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="form-control"
+                required
+              />
+            </div>
+
+            <div className="mb-4">
+              <label className="form-label fw-medium">Description</label>
+              <textarea
+                value={form.description}
+                onChange={(e) =>
+                  setForm({ ...form, description: e.target.value })
+                }
+                className="form-control"
+                rows={5}
+                required
+              />
+            </div>
+
+            <div className="mb-4">
+              <label className="form-label fw-medium">
+                Select The Task&apos;s Status
+              </label>
+              <select
+                className="form-select text-muted"
+                value={form.status}
+                onChange={(e) => setForm({ ...form, status: e.target.value })}
+                required
+              >
+                <option value="" disabled>
+                  Select A Project
+                </option>
+                <option value="todo">todo</option>
+                <option value="in_progress">in_progress</option>
+                <option value="done">done</option>
+              </select>
+            </div>
+
+            <div className="mb-4">
+              <label className="form-label fw-medium">Due Date</label>
+              <input
+                type="date"
+                value={form.due_date}
+                onChange={(e) => setForm({ ...form, due_date: e.target.value })}
+                className="form-control"
+                required
+              />
+            </div>
+
+            <div className="d-flex flex-wrap gap-2">
+              <button type="submit" className="btn btn-primary">
+                Update task
+              </button>
+              <span
+                onClick={() => handleDelete(task.id)}
+                className="btn btn-danger"
+              >
+                Delete task
+              </span>
+            </div>
+          </form>
+        </div>
+
+        {/* Current task */}
+        <div className="col-lg-8">
+          <div className="row g-3">
+            <div className="card shadow-sm h-100" key={task.id}>
+              <div className="card-body d-flex flex-column">
+                <h5
+                  className={`h5 text-decoration-none ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                >
+                  {task.name}
+                </h5>
+
+                <p className="text-muted m-0">
+                  Belongs To Project:{" "}
+                  <Link
+                    href={`/projects/${task?.project?.id}`}
+                    className="text-decoration-none card-title-link"
+                  >
+                    {task?.project?.name}
+                  </Link>
+                </p>
+                <p className="text-muted">
+                  Assigned To:{" "}
+                  {task?.assigned_to?.id ? (
+                    <Link
+                      href={`/users/${task?.assigned_to?.id}`}
+                      className="text-decoration-none card-title-link"
+                    >
+                      {task?.assigned_to?.name}
+                    </Link>
+                  ) : (
+                    "No One"
+                  )}
+                </p>
+
+                <p className="text-muted m-0">Status: {task.status}</p>
+                {task.due_date && (
+                  <p className="text-muted">Due Date: {task.due_date}</p>
+                )}
+
+                <p className="text-muted mt-3 mb-4">{task.description}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }
