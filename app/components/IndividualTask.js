@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import api from "@/lib/api";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import Accordion from "react-bootstrap/Accordion";
 
 export default function IndividualTask({ taskId }) {
   const [task, setTask] = useState({});
@@ -204,6 +205,47 @@ export default function IndividualTask({ taskId }) {
                 )}
 
                 <p className="text-muted mt-3 mb-4">{task.description}</p>
+
+                <Accordion flush alwaysOpen>
+                  <Accordion.Item eventKey="0">
+                    <Accordion.Header>Checklist Items</Accordion.Header>
+                    <Accordion.Body>
+                      <div className="container-fluid">
+                        <div className="row">
+                          {task?.checklist_items?.length === 0 ? (
+                            <p className="text-muted">
+                              {task.name} does not have any checklist items
+                            </p>
+                          ) : (
+                            task?.checklist_items.map((checklistItem) => (
+                              <div
+                                className="col-12 col-md-6 mb-4"
+                                key={checklistItem.id}
+                              >
+                                <div
+                                  className={`card p-2 h-100 ${checklistItem.completed ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                                >
+                                  <p className="card-title fw-semibold">
+                                    <Link
+                                      href={`/tasks/checklist-items/${checklistItem.id}`}
+                                      className="text-decoration-none card-title-link"
+                                    >
+                                      {checklistItem.label}
+                                    </Link>
+                                  </p>
+                                  <p className="text-muted">
+                                    Completed:{" "}
+                                    {checklistItem.completed ? "Yes" : "No"}
+                                  </p>
+                                </div>
+                              </div>
+                            ))
+                          )}
+                        </div>
+                      </div>
+                    </Accordion.Body>
+                  </Accordion.Item>
+                </Accordion>
               </div>
             </div>
           </div>
