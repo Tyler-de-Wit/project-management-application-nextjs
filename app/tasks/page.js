@@ -329,7 +329,9 @@ export default function TasksPage() {
                   key={task.id}
                   className={`${formVisible ? "col-md-6" : "col-lg-4 col-md-6"}`}
                 >
-                  <div className="card shadow-sm h-100">
+                  <div
+                    className={`card shadow-sm h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                  >
                     <div className="card-body d-flex flex-column">
                       <Link
                         href={`/tasks/${task.id}`}
