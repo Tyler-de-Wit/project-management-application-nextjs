@@ -265,7 +265,7 @@ export default function TasksPage() {
                   required
                 >
                   <option value="" disabled>
-                    Select A Project
+                    Select The Task&apos;s Status
                   </option>
                   <option value="todo">todo</option>
                   <option value="in_progress">in_progress</option>
