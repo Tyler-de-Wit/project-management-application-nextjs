@@ -168,13 +168,12 @@ export default function IndividualTask({ taskId }) {
         {/* Current task */}
         <div className="col-lg-8">
           <div className="row g-3">
-            <div className="card shadow-sm h-100" key={task.id}>
+            <div
+              className={`card shadow-sm h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+              key={task.id}
+            >
               <div className="card-body d-flex flex-column">
-                <h5
-                  className={`h5 text-decoration-none ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
-                >
-                  {task.name}
-                </h5>
+                <h5 className="h5 text-decoration-none">{task.name}</h5>
 
                 <p className="text-muted m-0">
                   Belongs To Project:{" "}
