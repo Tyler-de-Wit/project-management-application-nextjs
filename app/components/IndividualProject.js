@@ -150,38 +150,49 @@ export default function IndividualProject({
                     <Accordion.Body>
                       <div className="container-fluid">
                         <div className="row">
-                          {projectTasks.map((task) => (
-                            <div className="col-12 col-md-6 mb-4" key={task.id}>
+                          {projectTasks.length === 0 ? (
+                            <p className="text-muted">
+                              {project.name} does not have any tasks
+                            </p>
+                          ) : (
+                            projectTasks.map((task) => (
                               <div
-                                className={`card p-2 h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                                className="col-12 col-md-6 mb-4"
+                                key={task.id}
                               >
-                                <p className="card-title fw-semibold">
-                                  <Link
-                                    href={`/tasks/${task.id}`}
-                                    className="text-decoration-none card-title-link"
-                                  >
-                                    {task.name}
-                                  </Link>
-                                </p>
-                                <p>
-                                  Assigned To:{" "}
-                                  {task?.assigned_to?.name ? (
+                                <div
+                                  className={`card p-2 h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                                >
+                                  <p className="card-title fw-semibold">
                                     <Link
-                                      href={`/users/${task?.assigned_to?.id}`}
+                                      href={`/tasks/${task.id}`}
                                       className="text-decoration-none card-title-link"
                                     >
-                                      {task?.assigned_to?.name}
+                                      {task.name}
                                     </Link>
-                                  ) : (
-                                    "No one"
-                                  )}
-                                </p>
-                                <p className="m-0">Status: {task.status}</p>
-                                <p>Created: {task.created.human}</p>
-                                <p className="text-muted">{task.description}</p>
+                                  </p>
+                                  <p>
+                                    Assigned To:{" "}
+                                    {task?.assigned_to?.name ? (
+                                      <Link
+                                        href={`/users/${task?.assigned_to?.id}`}
+                                        className="text-decoration-none card-title-link"
+                                      >
+                                        {task?.assigned_to?.name}
+                                      </Link>
+                                    ) : (
+                                      "No one"
+                                    )}
+                                  </p>
+                                  <p className="m-0">Status: {task.status}</p>
+                                  <p>Created: {task.created.human}</p>
+                                  <p className="text-muted">
+                                    {task.description}
+                                  </p>
+                                </div>
                               </div>
-                            </div>
-                          ))}
+                            ))
+                          )}
                         </div>
                       </div>
                     </Accordion.Body>
@@ -191,29 +202,35 @@ export default function IndividualProject({
                     <Accordion.Body>
                       <div className="container-fluid">
                         <div className="row">
-                          {projectMilestones.map((milestone) => (
-                            <div
-                              className="col-12 col-md-6 mb-4"
-                              key={milestone.id}
-                            >
-                              <div className="card p-2 h-100">
-                                <p className="card-title fw-semibold">
-                                  <Link
-                                    href={`/projects/milestones/${milestone?.id}`}
-                                    className="text-decoration-none card-title-link"
-                                  >
-                                    {milestone.title}
-                                  </Link>
-                                </p>
-                                <p className="m-0">
-                                  Due Date: {milestone.due_date}
-                                </p>
-                                <p className="text-muted mt-2">
-                                  {milestone.description}
-                                </p>
+                          {projectMilestones.length === 0 ? (
+                            <p className="text-muted">
+                              {project.name} does not have any milestones
+                            </p>
+                          ) : (
+                            projectMilestones.map((milestone) => (
+                              <div
+                                className="col-12 col-md-6 mb-4"
+                                key={milestone.id}
+                              >
+                                <div className="card p-2 h-100">
+                                  <p className="card-title fw-semibold">
+                                    <Link
+                                      href={`/projects/milestones/${milestone?.id}`}
+                                      className="text-decoration-none card-title-link"
+                                    >
+                                      {milestone.title}
+                                    </Link>
+                                  </p>
+                                  <p className="m-0">
+                                    Due Date: {milestone.due_date}
+                                  </p>
+                                  <p className="text-muted mt-2">
+                                    {milestone.description}
+                                  </p>
+                                </div>
                               </div>
-                            </div>
-                          ))}
+                            ))
+                          )}
                         </div>
                       </div>
                     </Accordion.Body>
@@ -223,21 +240,27 @@ export default function IndividualProject({
                     <Accordion.Body>
                       <div className="container-fluid">
                         <div className="row">
-                          {projectComments.map((comment) => (
-                            <div
-                              className="col-12 col-md-6 mb-4"
-                              key={comment.id}
-                            >
-                              <div className="card p-2 h-100">
-                                <p className="card-title fw-semibold">
-                                  User: {comment.user.name}
-                                </p>
-                                <p className="text-muted mt-2">
-                                  {comment.content}
-                                </p>
+                          {projectComments.length === 0 ? (
+                            <p className="text-muted">
+                              {project.name} does not have any comments
+                            </p>
+                          ) : (
+                            projectComments.map((comment) => (
+                              <div
+                                className="col-12 col-md-6 mb-4"
+                                key={comment.id}
+                              >
+                                <div className="card p-2 h-100">
+                                  <p className="card-title fw-semibold">
+                                    User: {comment.user.name}
+                                  </p>
+                                  <p className="text-muted mt-2">
+                                    {comment.content}
+                                  </p>
+                                </div>
                               </div>
-                            </div>
-                          ))}
+                            ))
+                          )}
                         </div>
                       </div>
                     </Accordion.Body>
