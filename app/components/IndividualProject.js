@@ -152,11 +152,16 @@ export default function IndividualProject({
                         <div className="row">
                           {projectTasks.map((task) => (
                             <div className="col-12 col-md-6 mb-4" key={task.id}>
-                              <div className="card p-2 h-100">
-                                <p
-                                  className={`card-title fw-semibold ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
-                                >
-                                  {task.name}
+                              <div
+                                className={`card p-2 h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                              >
+                                <p className="card-title fw-semibold">
+                                  <Link
+                                    href={`/tasks/${task.id}`}
+                                    className="text-decoration-none card-title-link"
+                                  >
+                                    {task.name}
+                                  </Link>
                                 </p>
                                 <p>
                                   Assigned To:{" "}
