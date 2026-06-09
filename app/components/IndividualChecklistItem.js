@@ -3,10 +3,12 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import api from "@/lib/api";
+import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 
 export default function IndividualChecklistItem({ checklistItemId }) {
   const [checklistItem, setChecklistItem] = useState({});
+  const [checklistItemsTask, setChecklistItemsTask] = useState({});
   const [error, setError] = useState(null);
   const [form, setForm] = useState({
     task_id: "",
@@ -21,6 +23,18 @@ export default function IndividualChecklistItem({ checklistItemId }) {
       .get(`/checklist-items/${id}`)
       .then((res) => {
         setChecklistItem(res.data.data || res.data);
+      })
+      .catch((err) => {
+        setError(err.message);
+      });
+  }
+
+  // API Call to get current checklist item's task
+  function getChecklistItemsTask(id) {
+    return api
+      .get(`/tasks/${id}`)
+      .then((res) => {
+        setChecklistItemsTask(res.data.data || res.data);
       })
       .catch((err) => {
         setError(err.message);
@@ -61,6 +75,13 @@ export default function IndividualChecklistItem({ checklistItemId }) {
   useEffect(() => {
     getChecklistItem(checklistItemId);
   }, [checklistItemId]);
+
+  // Fetch current checklist item's task on page load
+  useEffect(() => {
+    if (checklistItem.task_id) {
+      getChecklistItemsTask(checklistItem?.task_id);
+    }
+  }, [checklistItem]);
 
   // After checklist item has been fetched update form state
   useEffect(() => {
@@ -165,20 +186,18 @@ export default function IndividualChecklistItem({ checklistItemId }) {
                 </h5>
 
                 <p className="text-muted">
-                  Completed: {checklistItem.completed ? "Yes" : "No"}
+                  Belongs To Task:{" "}
+                  <Link
+                    href={`/tasks/${checklistItem.task_id}`}
+                    className="text-decoration-none card-title-link"
+                  >
+                    {checklistItemsTask.name}
+                  </Link>
                 </p>
 
-                {/* {checklistItem?.checklistItemable?.type === "Task" && (
-                  <p className="text-muted">
-                    Belongs To Task:{" "}
-                    <Link
-                      href={`/tasks/${checklistItem?.checklistItemable?.id}`}
-                      className="text-decoration-none card-title-link"
-                    >
-                      {checklistItemsTask.name}
-                    </Link>
-                  </p>
-                )} */}
+                <p className="text-muted">
+                  Completed: {checklistItem.completed ? "Yes" : "No"}
+                </p>
               </div>
             </div>
           </div>
