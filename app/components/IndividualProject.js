@@ -255,8 +255,16 @@ export default function IndividualProject({
                                     User: {comment.user.name}
                                   </p>
                                   <p className="text-muted mt-2">
-                                    {comment.content}
+                                    {comment.content.slice(0, 80)}...
                                   </p>
+                                  <div className="d-flex flex-wrap mt-auto gap-2">
+                                    <Link
+                                      href={`/comments/${comment.id}`}
+                                      className="btn btn-primary"
+                                    >
+                                      View Comment
+                                    </Link>
+                                  </div>
                                 </div>
                               </div>
                             ))
