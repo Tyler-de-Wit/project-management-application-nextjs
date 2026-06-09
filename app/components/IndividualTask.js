@@ -9,6 +9,7 @@ import Accordion from "react-bootstrap/Accordion";
 
 export default function IndividualTask({ taskId }) {
   const [task, setTask] = useState({});
+  const [taskComments, setTaskComments] = useState([]);
   const [error, setError] = useState(null);
   const [form, setForm] = useState({
     project_id: "",
@@ -26,6 +27,18 @@ export default function IndividualTask({ taskId }) {
       .get(`/tasks/${id}`)
       .then((res) => {
         setTask(res.data.data || res.data);
+      })
+      .catch((err) => {
+        setError(err.message);
+      });
+  }
+
+  // API Call to get current task comments
+  function getTaskComments(id) {
+    return api
+      .get(`/comments/tasks/${id}`)
+      .then((res) => {
+        setTaskComments(res.data.data || res.data);
       })
       .catch((err) => {
         setError(err.message);
@@ -64,6 +77,11 @@ export default function IndividualTask({ taskId }) {
   // Fetch current task on page load
   useEffect(() => {
     getTask(taskId);
+  }, [taskId]);
+
+  // Fetch current task comments on page load
+  useEffect(() => {
+    getTaskComments(taskId);
   }, [taskId]);
 
   // After task has been fetched update form state
@@ -206,14 +224,14 @@ export default function IndividualTask({ taskId }) {
 
                 <p className="text-muted mt-3 mb-4">{task.description}</p>
 
-                {task?.checklist_items && (
-                  <Accordion flush alwaysOpen>
-                    <Accordion.Item eventKey="0">
-                      <Accordion.Header>Checklist Items</Accordion.Header>
-                      <Accordion.Body>
-                        <div className="container-fluid">
-                          <div className="row">
-                            {task?.checklist_items?.length === 0 ? (
+                <Accordion flush alwaysOpen>
+                  <Accordion.Item eventKey="0">
+                    <Accordion.Header>Checklist Items</Accordion.Header>
+                    <Accordion.Body>
+                      <div className="container-fluid">
+                        <div className="row">
+                          {task?.checklist_items &&
+                            (task?.checklist_items?.length === 0 ? (
                               <p className="text-muted">
                                 {task.name} does not have any checklist items
                               </p>
@@ -241,13 +259,51 @@ export default function IndividualTask({ taskId }) {
                                   </div>
                                 </div>
                               ))
-                            )}
-                          </div>
+                            ))}
                         </div>
-                      </Accordion.Body>
-                    </Accordion.Item>
-                  </Accordion>
-                )}
+                      </div>
+                    </Accordion.Body>
+                  </Accordion.Item>
+                  <Accordion.Item eventKey="1">
+                    <Accordion.Header>Comments</Accordion.Header>
+                    <Accordion.Body>
+                      <div className="container-fluid">
+                        <div className="row">
+                          {taskComments &&
+                            (taskComments.length === 0 ? (
+                              <p className="text-muted">
+                                {task.name} does not have any comments
+                              </p>
+                            ) : (
+                              taskComments.map((taskComment) => (
+                                <div
+                                  className="col-12 col-md-6 mb-4"
+                                  key={taskComment.id}
+                                >
+                                  <div className="card p-2 h-100">
+                                    <p className="card-title fw-semibold">
+                                      {taskComment?.user?.name}
+                                    </p>
+                                    <p className="text-muted">
+                                      {taskComment.content.slice(0, 70)}...
+                                    </p>
+                                    <div className="d-flex flex-wrap mt-auto gap-2">
+                                      <Link
+                                        href={`/comments/${taskComment.id}`}
+                                        className="btn btn-primary"
+                                      >
+                                        View Comment
+                                      </Link>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))
+                            ))}
+                        </div>
+                      </div>
+                    </Accordion.Body>
+                  </Accordion.Item>
+                </Accordion>
               </div>
             </div>
           </div>
