@@ -172,20 +172,59 @@ export default function CommentsPage() {
 
               <div className="mb-4">
                 <label className="form-label fw-semibold">
-                  Select The Comment&apos;s Project Or Task
+                  Does The Comment Belong To A Project Or Task
                 </label>
-                <select
-                  className="form-select text-muted"
-                  value={form.commentable_id}
-                  onChange={(e) =>
-                    setForm({ ...form, commentable_id: e.target.value })
-                  }
-                  required
-                >
-                  <option value="" disabled>
-                    Select A Project Or Task
-                  </option>
-                  <optgroup label="Projects">
+                <br />
+                <div className="form-check">
+                  <input
+                    type="radio"
+                    id="Project"
+                    name="commentable_type"
+                    value="Project"
+                    onChange={(e) =>
+                      setForm({ ...form, commentable_type: e.target.value })
+                    }
+                    className="form-check-input"
+                  />
+                  <label className="form-check-label" htmlFor="Project">
+                    Project
+                  </label>
+                </div>
+
+                <div className="form-check">
+                  <input
+                    type="radio"
+                    id="Task"
+                    name="commentable_type"
+                    value="Task"
+                    onChange={(e) =>
+                      setForm({ ...form, commentable_type: e.target.value })
+                    }
+                    className="form-check-input"
+                  />
+                  <label className="form-check-label" htmlFor="Task">
+                    Task
+                  </label>
+                </div>
+              </div>
+
+              {form.commentable_type === "Project" && (
+                <div className="mb-4">
+                  <label className="form-label fw-semibold">
+                    Select The Comment&apos;s Project
+                  </label>
+                  <select
+                    className="form-select text-muted"
+                    value={form.commentable_id}
+                    onChange={(e) =>
+                      setForm({ ...form, commentable_id: e.target.value })
+                    }
+                    required
+                  >
+                    <option value="" disabled>
+                      Select A Project
+                    </option>
+
                     {projects.map((project) => (
                       <option
                         value={project.id}
@@ -195,8 +234,27 @@ export default function CommentsPage() {
                         {project.name}
                       </option>
                     ))}
-                  </optgroup>
-                  <optgroup label="Tasks">
+                  </select>
+                </div>
+              )}
+
+              {form.commentable_type === "Task" && (
+                <div className="mb-4">
+                  <label className="form-label fw-semibold">
+                    Select The Comment&apos;s Task
+                  </label>
+                  <select
+                    className="form-select text-muted"
+                    value={form.commentable_id}
+                    onChange={(e) =>
+                      setForm({ ...form, commentable_id: e.target.value })
+                    }
+                    required
+                  >
+                    <option value="" disabled>
+                      Select A Task
+                    </option>
+
                     {tasks.map((task) => (
                       <option
                         value={task.id}
@@ -206,9 +264,9 @@ export default function CommentsPage() {
                         {task.name}
                       </option>
                     ))}
-                  </optgroup>
-                </select>
-              </div>
+                  </select>
+                </div>
+              )}
 
               <div className="mb-4">
                 <label className="form-label fw-medium">Content</label>
@@ -226,7 +284,7 @@ export default function CommentsPage() {
 
               <div className="d-flex flex-wrap gap-2">
                 <button type="submit" className="btn btn-primary">
-                  Add Task
+                  Add Comment
                 </button>
               </div>
             </form>
