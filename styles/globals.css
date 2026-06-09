@@ -115,3 +115,12 @@ footer {
 .card-title-link:hover {
   text-decoration: underline !important;
 }
+
+/* Load Status Component */
+.load-status-alert {
+  z-index: 1021;
+  position: fixed;
+  top: 5px;
+  left: 50%;
+  transform: translate(-50%);
+}

@@ -20,7 +20,9 @@ export default function LoadStatusComponent({ error, message }) {
 
   return (
     visible && (
-      <div className={`alert ${error ? "alert-danger" : "alert-success"}`}>
+      <div
+        className={`load-status-alert alert border border-2 ${error ? "alert-danger border-danger" : "alert-success border-success"}`}
+      >
         <p className="m-0 text-center">{message}</p>
         {message.includes("429") && (
           <p className="m-0 text-center">
