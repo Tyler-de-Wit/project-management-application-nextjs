@@ -342,7 +342,9 @@ export default function TasksPage() {
                         {task?.created?.human}
                       </p>
 
-                      <p className="text-muted mt-2 mb-4">{task.description}</p>
+                      <p className="text-muted mt-2 mb-4">
+                        {task.description.slice(0, 80)}...
+                      </p>
 
                       <div className="d-flex gap-2 mt-auto">
                         <Link

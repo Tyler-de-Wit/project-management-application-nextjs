@@ -290,10 +290,11 @@ export default function MilestonesPage() {
                       <p className="text-muted">
                         Due Date: {milestone?.due_date}
                       </p>
-
-                      <p className="text-muted mt-2 mb-4">
-                        {milestone.description}
-                      </p>
+                      {milestone.description && (
+                        <p className="text-muted mt-2 mb-4">
+                          {milestone.description.slice(0, 80)}...
+                        </p>
+                      )}
 
                       <div className="d-flex gap-2 mt-auto">
                         <Link

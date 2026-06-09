@@ -204,7 +204,7 @@ export default function ProjectsPage() {
                       </p>
 
                       <p className="text-muted mt-2 mb-4">
-                        {project.description}
+                        {project.description.slice(0, 80)}...
                       </p>
 
                       <div className="d-flex gap-2 mt-auto">
