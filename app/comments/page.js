@@ -327,12 +327,7 @@ export default function CommentsPage() {
                 >
                   <div className="card shadow-sm h-100">
                     <div className="card-body d-flex flex-column">
-                      <Link
-                        href={`/comments/${comment.id}`}
-                        className="h5 text-decoration-none card-title-link"
-                      >
-                        {comment?.user?.name}
-                      </Link>
+                      <h5 className="h5">{comment?.user?.name}:</h5>
 
                       <p className="text-muted mt-2 mb-4">
                         {comment.content.slice(0, 50)}...
@@ -341,9 +336,9 @@ export default function CommentsPage() {
                       <div className="d-flex gap-2 mt-auto">
                         <Link
                           href={`/comments/${comment.id}`}
-                          className="btn btn-outline-secondary btn-sm"
+                          className="btn btn-primary btn-sm"
                         >
-                          Edit
+                          View
                         </Link>
 
                         <button
