@@ -163,7 +163,12 @@ export default function IndividualComment({ commentId }) {
             <div className="card shadow-sm h-100" key={comment.id}>
               <div className="card-body d-flex flex-column">
                 <h5 className="h5 text-decoration-none">
-                  {comment?.user?.name}
+                  <Link
+                    href={`/users/${comment?.user?.id}`}
+                    className="text-decoration-none card-title-link"
+                  >
+                    {comment?.user?.name}
+                  </Link>
                 </h5>
 
                 {comment?.commentable?.type === "Project" && (
