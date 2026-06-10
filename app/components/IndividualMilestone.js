@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import api from "@/lib/api";
+import formatDateString from "@/lib/formatDateString";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 
@@ -185,10 +186,13 @@ export default function IndividualMilestone({ milestoneId }) {
 
                 {milestone?.completed_at && (
                   <p className="text-muted m-0">
-                    Date Completed: {milestone.completed_at.slice(0, 10)}
+                    Date Completed:{" "}
+                    {formatDateString(milestone.completed_at.slice(0, 10))}
                   </p>
                 )}
-                <p className="text-muted">Due Date: {milestone.due_date}</p>
+                <p className="text-muted">
+                  Due Date: {formatDateString(milestone.due_date)}
+                </p>
 
                 <p className="text-muted mt-2 mb-4">{milestone.description}</p>
               </div>

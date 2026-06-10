@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import api from "@/lib/api";
+import formatDateString from "@/lib/formatDateString";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import Accordion from "react-bootstrap/Accordion";
 
@@ -222,7 +223,8 @@ export default function IndividualProject({
                                     </Link>
                                   </p>
                                   <p className="m-0">
-                                    Due Date: {milestone.due_date}
+                                    Due Date:{" "}
+                                    {formatDateString(milestone.due_date)}
                                   </p>
                                   <p className="text-muted mt-2">
                                     {milestone.description}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import api from "@/lib/api";
+import formatDateString from "@/lib/formatDateString";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import LoadingComponent from "@/app/components/LoadingComponent";
@@ -288,7 +289,7 @@ export default function MilestonesPage() {
                         {milestone.title}
                       </Link>
                       <p className="text-muted">
-                        Due Date: {milestone?.due_date}
+                        Due Date: {formatDateString(milestone?.due_date)}
                       </p>
                       {milestone.description && (
                         <p className="text-muted mt-2 mb-4">

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import api from "@/lib/api";
+import formatDateString from "@/lib/formatDateString";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import Accordion from "react-bootstrap/Accordion";
@@ -219,7 +220,9 @@ export default function IndividualTask({ taskId }) {
 
                 <p className="text-muted m-0">Status: {task.status}</p>
                 {task.due_date && (
-                  <p className="text-muted">Due Date: {task.due_date}</p>
+                  <p className="text-muted">
+                    Due Date: {formatDateString(task.due_date)}
+                  </p>
                 )}
 
                 <p className="text-muted mt-3 mb-4">{task.description}</p>
