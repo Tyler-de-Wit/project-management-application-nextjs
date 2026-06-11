@@ -23,6 +23,7 @@ export default function MilestonesPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [milestoneSearch, setMilestoneSearch] = useState("");
 
   // Amount of users shown on each pagination
   const PAGE_SIZE = 6;
@@ -114,12 +115,27 @@ export default function MilestonesPage() {
     setFormVisible(!formVisible);
   };
 
+  // Filter milestones
+  const filteredMilestones = useMemo(() => {
+    return milestones.filter((milestone) =>
+      milestone.title.toLowerCase().includes(milestoneSearch.toLowerCase()),
+    );
+  }, [milestones, milestoneSearch]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredMilestones.length / PAGE_SIZE),
+  );
+
   // Pagination
-  const totalPages = Math.max(1, Math.ceil(milestones.length / PAGE_SIZE));
   const paginatedMilestones = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
-    return milestones.slice(start, start + PAGE_SIZE);
-  }, [page, milestones]);
+    return filteredMilestones.slice(start, start + PAGE_SIZE);
+  }, [page, filteredMilestones]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [milestoneSearch]);
 
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
@@ -246,21 +262,52 @@ export default function MilestonesPage() {
           </div>
         )}
 
-        {/* Current milestones */}
         <div className={`${formVisible ? "col-lg-8" : "col-lg-12"}`}>
-          <div className="card shadow-sm mb-4">
-            <div className="card-body">
-              <h5 className="fw-semibold mb-1">Current Milestones</h5>
-              <p className="text-muted mb-0">
-                Click on a milestone to view it&apos;s details or edit it.
-              </p>
+          <div className="row g-3 mb-4">
+            {/* Current Milestones */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">Current Milestones</h5>
+                  <p className="text-muted mb-0">
+                    Click on a milestone to view it&apos;s details or edit it.
+                  </p>
+                </div>
+                <button
+                  className="btn btn-primary ms-3 me-3 mb-3"
+                  onClick={handleFormVisible}
+                >
+                  {formVisible
+                    ? "Hide New Milestone Form"
+                    : "Add A New Milestone"}
+                </button>
+              </div>
             </div>
-            <button
-              className="btn btn-primary ms-3 me-3 mb-3"
-              onClick={handleFormVisible}
-            >
-              {formVisible ? "Hide New Milestone Form" : "Add A New Milestone"}
-            </button>
+
+            {/* Current Milestones Filtering */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">
+                    Filter Current Milestones
+                  </h5>
+                  <p className="text-muted mb-0">
+                    Search for a milestone&apos;s title.
+                  </p>
+                </div>
+                <input
+                  name="project-search"
+                  type="text"
+                  placeholder="Search Milestones..."
+                  value={milestoneSearch}
+                  onChange={(e) => setMilestoneSearch(e.target.value)}
+                  className="mb-3 ms-3 me-3 border border-secondary rounded"
+                  style={{
+                    padding: "6px",
+                  }}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="row g-3">
