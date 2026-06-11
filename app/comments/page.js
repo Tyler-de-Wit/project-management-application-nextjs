@@ -171,7 +171,7 @@ export default function CommentsPage() {
           <div className="col-lg-4">
             <form
               onSubmit={handleSubmit}
-              className="card shadow border-0 p-4 h-100"
+              className="card shadow border border-dark border-1 p-4 h-100"
             >
               <div className="mb-4">
                 <h5 className="fw-semibold mb-1">Create A New Comment</h5>
