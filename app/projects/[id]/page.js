@@ -10,7 +10,7 @@ export default async function ProjectPage({ params }) {
       <IndividualProject projectId={id} />
 
       <Link href="/projects" className="btn btn-primary w-100 mt-4">
-        Go Back
+        View All Projects
       </Link>
     </>
   );

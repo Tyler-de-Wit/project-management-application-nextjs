@@ -10,7 +10,7 @@ export default async function CommentPage({ params }) {
       <IndividualComment commentId={id} />
 
       <Link href="/comments" className="btn btn-primary w-100 mt-4">
-        Go Back
+        View All Comments
       </Link>
     </>
   );

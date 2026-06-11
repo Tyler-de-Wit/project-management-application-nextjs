@@ -10,7 +10,7 @@ export default async function MilestonePage({ params }) {
       <IndividualMilestone milestoneId={id} />
 
       <Link href="/projects/milestones" className="btn btn-primary w-100 mt-4">
-        Go Back
+        View All Milestones
       </Link>
     </>
   );

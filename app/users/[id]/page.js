@@ -10,7 +10,7 @@ export default async function UserPage({ params }) {
       <IndividualUser userId={id} />
 
       <Link href="/users" className="btn btn-primary w-100 mt-4">
-        Go Back
+        View All Users
       </Link>
     </>
   );

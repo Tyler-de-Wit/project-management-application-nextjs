@@ -13,7 +13,7 @@ export default async function ChecklistItemPage({ params }) {
         href="/tasks/checklist-items"
         className="btn btn-primary w-100 mt-4"
       >
-        Go Back
+        View All Checklist Items
       </Link>
     </>
   );

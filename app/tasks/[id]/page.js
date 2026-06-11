@@ -10,7 +10,7 @@ export default async function TaskPage({ params }) {
       <IndividualTask taskId={id} />
 
       <Link href="/tasks" className="btn btn-primary w-100 mt-4">
-        Go Back
+        View All Tasks
       </Link>
     </>
   );
