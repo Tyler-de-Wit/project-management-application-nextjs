@@ -20,6 +20,7 @@ export default function CommentsPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [commentSearch, setCommentSearch] = useState("");
 
   // Amount of comments shown on each pagination
   const PAGE_SIZE = 6;
@@ -126,12 +127,27 @@ export default function CommentsPage() {
     setFormVisible(!formVisible);
   };
 
+  // Filter comments
+  const filteredComments = useMemo(() => {
+    return comments.filter((comment) =>
+      comment.content.toLowerCase().includes(commentSearch.toLowerCase()),
+    );
+  }, [comments, commentSearch]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredComments.length / PAGE_SIZE),
+  );
+
   // Pagination
-  const totalPages = Math.max(1, Math.ceil(comments.length / PAGE_SIZE));
   const paginatedComments = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
-    return comments.slice(start, start + PAGE_SIZE);
-  }, [page, comments]);
+    return filteredComments.slice(start, start + PAGE_SIZE);
+  }, [page, filteredComments]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [commentSearch]);
 
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
@@ -291,21 +307,48 @@ export default function CommentsPage() {
           </div>
         )}
 
-        {/* Current comments */}
         <div className={`${formVisible ? "col-lg-8" : "col-lg-12"}`}>
-          <div className="card shadow-sm mb-4">
-            <div className="card-body">
-              <h5 className="fw-semibold mb-1">Current Comments</h5>
-              <p className="text-muted mb-0">
-                Click on a comment to view it&apos;s details or edit it.
-              </p>
+          <div className="row g-3 mb-4">
+            {/* Current Comments */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">Current Comments</h5>
+                  <p className="text-muted mb-0">
+                    Click on a comment to view it&apos;s details or edit it.
+                  </p>
+                </div>
+                <button
+                  className="btn btn-primary ms-3 me-3 mb-3"
+                  onClick={handleFormVisible}
+                >
+                  {formVisible ? "Hide New Comment Form" : "Add A New Comment"}
+                </button>
+              </div>
             </div>
-            <button
-              className="btn btn-primary ms-3 me-3 mb-3"
-              onClick={handleFormVisible}
-            >
-              {formVisible ? "Hide New Comment Form" : "Add A New Comment"}
-            </button>
+
+            {/* Current Comments Filtering */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">Filter Current Comments</h5>
+                  <p className="text-muted mb-0">
+                    Search for a comment&apos;s name.
+                  </p>
+                </div>
+                <input
+                  name="comment-search"
+                  type="text"
+                  placeholder="Search Comments..."
+                  value={commentSearch}
+                  onChange={(e) => setCommentSearch(e.target.value)}
+                  className="mb-3 ms-3 me-3 border border-secondary rounded"
+                  style={{
+                    padding: "6px",
+                  }}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="row g-3">
