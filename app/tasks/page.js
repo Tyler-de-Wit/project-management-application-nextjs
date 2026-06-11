@@ -23,6 +23,7 @@ export default function TasksPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [taskSearch, setTaskSearch] = useState("");
 
   // Amount of users shown on each pagination
   const PAGE_SIZE = 6;
@@ -134,12 +135,24 @@ export default function TasksPage() {
     setFormVisible(!formVisible);
   };
 
+  // Filter tasks
+  const filteredTasks = useMemo(() => {
+    return tasks.filter((task) =>
+      task.name.toLowerCase().includes(taskSearch.toLowerCase()),
+    );
+  }, [tasks, taskSearch]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredTasks.length / PAGE_SIZE));
+
   // Pagination
-  const totalPages = Math.max(1, Math.ceil(tasks.length / PAGE_SIZE));
   const paginatedTasks = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
-    return tasks.slice(start, start + PAGE_SIZE);
-  }, [page, tasks]);
+    return filteredTasks.slice(start, start + PAGE_SIZE);
+  }, [page, filteredTasks]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [taskSearch]);
 
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
@@ -295,21 +308,48 @@ export default function TasksPage() {
           </div>
         )}
 
-        {/* Current tasks */}
         <div className={`${formVisible ? "col-lg-8" : "col-lg-12"}`}>
-          <div className="card shadow-sm mb-4">
-            <div className="card-body">
-              <h5 className="fw-semibold mb-1">Current Tasks</h5>
-              <p className="text-muted mb-0">
-                Click on a task to view it&apos;s details or edit it.
-              </p>
+          <div className="row g-3 mb-4">
+            {/* Current tasks */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">Current Tasks</h5>
+                  <p className="text-muted mb-0">
+                    Click on a task to view it&apos;s details or edit it.
+                  </p>
+                </div>
+                <button
+                  className="btn btn-primary ms-3 me-3 mb-3"
+                  onClick={handleFormVisible}
+                >
+                  {formVisible ? "Hide New Task Form" : "Add A New Task"}
+                </button>
+              </div>
             </div>
-            <button
-              className="btn btn-primary ms-3 me-3 mb-3"
-              onClick={handleFormVisible}
-            >
-              {formVisible ? "Hide New Task Form" : "Add A New Task"}
-            </button>
+
+            {/* Current Tasks Filtering */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">Filter Current Tasks</h5>
+                  <p className="text-muted mb-0">
+                    Search for a task&apos;s name.
+                  </p>
+                </div>
+                <input
+                  name="task-search"
+                  type="text"
+                  placeholder="Search Tasks..."
+                  value={taskSearch}
+                  onChange={(e) => setTaskSearch(e.target.value)}
+                  className="mb-3 ms-3 me-3 border border-secondary rounded"
+                  style={{
+                    padding: "6px",
+                  }}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="row g-3">
