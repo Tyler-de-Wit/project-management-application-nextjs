@@ -147,7 +147,11 @@ export default function IndividualProject({
 
                 <Accordion flush alwaysOpen>
                   <Accordion.Item eventKey="0">
-                    <Accordion.Header>Tasks</Accordion.Header>
+                    <Accordion.Header>
+                      {projectTasks.length === 1
+                        ? `${projectTasks.length} Task`
+                        : `${projectTasks.length} Tasks`}
+                    </Accordion.Header>
                     <Accordion.Body>
                       <div className="container-fluid">
                         <div className="row">
@@ -199,7 +203,11 @@ export default function IndividualProject({
                     </Accordion.Body>
                   </Accordion.Item>
                   <Accordion.Item eventKey="1">
-                    <Accordion.Header>Milestones</Accordion.Header>
+                    <Accordion.Header>
+                      {projectMilestones.length === 1
+                        ? `${projectMilestones.length} Milestone`
+                        : `${projectMilestones.length} Milestones`}
+                    </Accordion.Header>
                     <Accordion.Body>
                       <div className="container-fluid">
                         <div className="row">
@@ -238,7 +246,12 @@ export default function IndividualProject({
                     </Accordion.Body>
                   </Accordion.Item>
                   <Accordion.Item eventKey="2">
-                    <Accordion.Header>Comments</Accordion.Header>
+                    <Accordion.Header>
+                      {" "}
+                      {projectComments.length === 1
+                        ? `${projectComments.length} Comment`
+                        : `${projectComments.length} Comments`}
+                    </Accordion.Header>
                     <Accordion.Body>
                       <div className="container-fluid">
                         <div className="row">
