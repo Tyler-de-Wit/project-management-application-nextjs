@@ -14,6 +14,7 @@ export default function ProjectsPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [projectSearch, setProjectSearch] = useState("");
 
   // Amount of users shown on each pagination
   const PAGE_SIZE = 6;
@@ -78,12 +79,27 @@ export default function ProjectsPage() {
     setFormVisible(!formVisible);
   };
 
+  // Filter projects
+  const filteredProjects = useMemo(() => {
+    return projects.filter((project) =>
+      project.name.toLowerCase().includes(projectSearch.toLowerCase()),
+    );
+  }, [projects, projectSearch]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProjects.length / PAGE_SIZE),
+  );
+
   // Pagination
-  const totalPages = Math.max(1, Math.ceil(projects.length / PAGE_SIZE));
   const paginatedProjects = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
-    return projects.slice(start, start + PAGE_SIZE);
-  }, [page, projects]);
+    return filteredProjects.slice(start, start + PAGE_SIZE);
+  }, [page, filteredProjects]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [projectSearch]);
 
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
@@ -156,21 +172,48 @@ export default function ProjectsPage() {
           </div>
         )}
 
-        {/* Current Projects */}
         <div className={`${formVisible ? "col-lg-8" : "col-lg-12"}`}>
-          <div className="card shadow-sm mb-4">
-            <div className="card-body">
-              <h5 className="fw-semibold mb-1">Current Projects</h5>
-              <p className="text-muted mb-0">
-                Click on a project to view it&apos;s details or edit it.
-              </p>
+          <div className="row g-3 mb-4">
+            {/* Current Projects */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">Current Projects</h5>
+                  <p className="text-muted mb-0">
+                    Click on a project to view it&apos;s details or edit it.
+                  </p>
+                </div>
+                <button
+                  className="btn btn-primary ms-3 me-3 mb-3"
+                  onClick={handleFormVisible}
+                >
+                  {formVisible ? "Hide New Project Form" : "Add A New Project"}
+                </button>
+              </div>
             </div>
-            <button
-              className="btn btn-primary ms-3 me-3 mb-3"
-              onClick={handleFormVisible}
-            >
-              {formVisible ? "Hide New Project Form" : "Add A New Project"}
-            </button>
+
+            {/* Current Projects Filtering */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">Filter Current Projects</h5>
+                  <p className="text-muted mb-0">
+                    Search for a project&apos;s name.
+                  </p>
+                </div>
+                <input
+                  name="project-search"
+                  type="text"
+                  placeholder="Search Projects..."
+                  value={projectSearch}
+                  onChange={(e) => setProjectSearch(e.target.value)}
+                  className="mb-3 ms-3 me-3 border border-secondary rounded"
+                  style={{
+                    padding: "6px",
+                  }}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="row g-3">
