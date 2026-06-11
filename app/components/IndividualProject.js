@@ -8,13 +8,11 @@ import formatDateString from "@/lib/formatDateString";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import Accordion from "react-bootstrap/Accordion";
 
-export default function IndividualProject({
-  projectId,
-  projectTasks,
-  projectMilestones,
-  projectComments,
-}) {
+export default function IndividualProject({ projectId }) {
   const [project, setProject] = useState({});
+  const [projectTasks, setProjectTasks] = useState([]);
+  const [projectMilestones, setProjectMilestones] = useState([]);
+  const [projectComments, setProjectComments] = useState([]);
   const [error, setError] = useState(null);
   const [form, setForm] = useState({ name: "", description: "" });
   const router = useRouter();
@@ -25,6 +23,42 @@ export default function IndividualProject({
       .get(`/projects/${id}`)
       .then((res) => {
         setProject(res.data.data || res.data);
+      })
+      .catch((err) => {
+        setError(err.message);
+      });
+  }
+
+  // API Call To Get Project Tasks
+  function getProjectTasks(id) {
+    return api
+      .get(`/tasks/projects/${id}`)
+      .then((res) => {
+        setProjectTasks(res.data.data || res.data);
+      })
+      .catch((err) => {
+        setError(err.message);
+      });
+  }
+
+  // API Call To Get Project Milestones
+  function getProjectMilestones(id) {
+    return api
+      .get(`/milestones/projects/${id}`)
+      .then((res) => {
+        setProjectMilestones(res.data.data || res.data);
+      })
+      .catch((err) => {
+        setError(err.message);
+      });
+  }
+
+  // API Call To Get Project Comments
+  function getProjectComments(id) {
+    return api
+      .get(`/comments/projects/${id}`)
+      .then((res) => {
+        setProjectComments(res.data.data || res.data);
       })
       .catch((err) => {
         setError(err.message);
@@ -63,6 +97,21 @@ export default function IndividualProject({
   // Fetch current project on page load
   useEffect(() => {
     getProject(projectId);
+  }, [projectId]);
+
+  // Fetch current project's tasks on page load
+  useEffect(() => {
+    getProjectTasks(projectId);
+  }, [projectId]);
+
+  // Fetch current project's milestones on page load
+  useEffect(() => {
+    getProjectMilestones(projectId);
+  }, [projectId]);
+
+  // Fetch current project's comments on page load
+  useEffect(() => {
+    getProjectComments(projectId);
   }, [projectId]);
 
   // After project has been fetched update form state
