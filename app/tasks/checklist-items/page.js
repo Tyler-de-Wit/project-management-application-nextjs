@@ -19,6 +19,7 @@ export default function ChecklistItemsPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [checklistItemSearch, setChecklistItemSearch] = useState("");
 
   // Amount of checklist items shown on each pagination
   const PAGE_SIZE = 6;
@@ -109,12 +110,29 @@ export default function ChecklistItemsPage() {
     setFormVisible(!formVisible);
   };
 
+  // Filter checklist items
+  const filteredChecklistItems = useMemo(() => {
+    return checklistItems.filter((checklistItem) =>
+      checklistItem.label
+        .toLowerCase()
+        .includes(checklistItemSearch.toLowerCase()),
+    );
+  }, [checklistItems, checklistItemSearch]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredChecklistItems.length / PAGE_SIZE),
+  );
+
   // Pagination
-  const totalPages = Math.max(1, Math.ceil(checklistItems.length / PAGE_SIZE));
   const paginatedChecklistItems = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
-    return checklistItems.slice(start, start + PAGE_SIZE);
-  }, [page, checklistItems]);
+    return filteredChecklistItems.slice(start, start + PAGE_SIZE);
+  }, [page, filteredChecklistItems]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [checklistItemSearch]);
 
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
@@ -235,23 +253,53 @@ export default function ChecklistItemsPage() {
           </div>
         )}
 
-        {/* Current Checklist Items */}
         <div className={`${formVisible ? "col-lg-8" : "col-lg-12"}`}>
-          <div className="card shadow-sm mb-4">
-            <div className="card-body">
-              <h5 className="fw-semibold mb-1">Current Checklist Items</h5>
-              <p className="text-muted mb-0">
-                Click on a checklist item to view it&apos;s details or edit it.
-              </p>
+          <div className="row g-3 mb-4">
+            {/* Current Checklist Items */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">Current Checklist Items</h5>
+                  <p className="text-muted mb-0">
+                    Click on a checklist item to view it&apos;s details or edit
+                    it.
+                  </p>
+                </div>
+                <button
+                  className="btn btn-primary ms-3 me-3 mb-3"
+                  onClick={handleFormVisible}
+                >
+                  {formVisible
+                    ? "Hide New Checklist Item Form"
+                    : "Add A New Checklist Item"}
+                </button>
+              </div>
             </div>
-            <button
-              className="btn btn-primary ms-3 me-3 mb-3"
-              onClick={handleFormVisible}
-            >
-              {formVisible
-                ? "Hide New Checklist Item Form"
-                : "Add A New Checklist Item"}
-            </button>
+
+            {/* Current Checklist Items Filtering */}
+            <div className="col-12 col-lg-6">
+              <div className="card shadow-sm mb-4 h-100">
+                <div className="card-body">
+                  <h5 className="fw-semibold mb-1">
+                    Filter Current Checklist Items
+                  </h5>
+                  <p className="text-muted mb-0">
+                    Search for a checklist item&apos;s label.
+                  </p>
+                </div>
+                <input
+                  name="checklist-item-search"
+                  type="text"
+                  placeholder="Search Checklist Items..."
+                  value={checklistItemSearch}
+                  onChange={(e) => setChecklistItemSearch(e.target.value)}
+                  className="mb-3 ms-3 me-3 border border-secondary rounded"
+                  style={{
+                    padding: "6px",
+                  }}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="row g-3">
