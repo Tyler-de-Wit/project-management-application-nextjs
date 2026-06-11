@@ -300,9 +300,9 @@ export default function ProjectsPage() {
                       <div className="d-flex gap-2 mt-auto">
                         <Link
                           href={`/projects/${project.id}`}
-                          className="btn btn-outline-secondary btn-sm"
+                          className="btn btn-primary btn-sm"
                         >
-                          Edit
+                          View
                         </Link>
 
                         <button

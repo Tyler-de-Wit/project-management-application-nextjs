@@ -440,9 +440,9 @@ export default function TasksPage() {
                       <div className="d-flex gap-2 mt-auto">
                         <Link
                           href={`/tasks/${task.id}`}
-                          className="btn btn-outline-secondary btn-sm"
+                          className="btn btn-primary btn-sm"
                         >
-                          Edit
+                          View
                         </Link>
 
                         <button
