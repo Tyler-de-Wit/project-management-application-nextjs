@@ -23,10 +23,8 @@ export default function TasksPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(6);
   const [taskSearch, setTaskSearch] = useState("");
-
-  // Amount of users shown on each pagination
-  const PAGE_SIZE = 6;
 
   // API call get all tasks
   const fetchTasks = (message = "") => {
@@ -142,13 +140,13 @@ export default function TasksPage() {
     );
   }, [tasks, taskSearch]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredTasks.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(filteredTasks.length / pageSize));
 
   // Pagination
   const paginatedTasks = useMemo(() => {
-    const start = (page - 1) * PAGE_SIZE;
-    return filteredTasks.slice(start, start + PAGE_SIZE);
-  }, [page, filteredTasks]);
+    const start = (page - 1) * pageSize;
+    return filteredTasks.slice(start, start + pageSize);
+  }, [page, pageSize, filteredTasks]);
 
   useEffect(() => {
     setPage(1);
@@ -334,8 +332,59 @@ export default function TasksPage() {
                 <div className="card-body">
                   <h5 className="fw-semibold mb-1">Filter Current Tasks</h5>
                   <p className="text-muted mb-0">
-                    Search for a task&apos;s name.
+                    Change the tasks per page or search for a task&apos;s name.
                   </p>
+                  <div className="mt-3">
+                    <p className="m-0">Tasks Per Page</p>
+                    <input
+                      type="radio"
+                      id="3"
+                      name="Tasks-Amount"
+                      value="3"
+                      checked={pageSize === 3}
+                      onChange={() => setPageSize(3)}
+                      className="form-check-input me-1"
+                    />
+                    <label className="form-check-label me-3" htmlFor="3">
+                      3
+                    </label>
+                    <input
+                      type="radio"
+                      id="6"
+                      name="Tasks-Amount"
+                      value="6"
+                      checked={pageSize === 6}
+                      onChange={() => setPageSize(6)}
+                      className="form-check-input me-1"
+                    />
+                    <label className="form-check-label me-3" htmlFor="6">
+                      6
+                    </label>
+                    <input
+                      type="radio"
+                      id="12"
+                      name="Tasks-Amount"
+                      value="12"
+                      checked={pageSize === 12}
+                      onChange={() => setPageSize(12)}
+                      className="form-check-input me-1"
+                    />
+                    <label className="form-check-label me-3" htmlFor="12">
+                      12
+                    </label>
+                    <input
+                      type="radio"
+                      id="24"
+                      name="Tasks-Amount"
+                      value="24"
+                      checked={pageSize === 24}
+                      onChange={() => setPageSize(24)}
+                      className="form-check-input me-1"
+                    />
+                    <label className="form-check-label me-3" htmlFor="24">
+                      24
+                    </label>
+                  </div>
                 </div>
                 <input
                   name="task-search"
