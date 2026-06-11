@@ -232,7 +232,7 @@ export default function TasksPage() {
                 <label className="form-label fw-medium">Task Name</label>
                 <input
                   type="text"
-                  placeholder="Enter a project name"
+                  placeholder="Enter the task's name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="form-control"
@@ -243,7 +243,7 @@ export default function TasksPage() {
               <div className="mb-4">
                 <label className="form-label fw-medium">Description</label>
                 <textarea
-                  placeholder="Describe the project"
+                  placeholder="Describe the task"
                   value={form.description}
                   onChange={(e) =>
                     setForm({ ...form, description: e.target.value })
