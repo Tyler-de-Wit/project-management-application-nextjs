@@ -229,7 +229,11 @@ export default function IndividualTask({ taskId }) {
 
                 <Accordion flush alwaysOpen>
                   <Accordion.Item eventKey="0">
-                    <Accordion.Header>Checklist Items</Accordion.Header>
+                    <Accordion.Header>
+                      {task?.checklist_items.length === 1
+                        ? `${task?.checklist_items.length} Checklist Item`
+                        : `${task?.checklist_items.length} Checklist Items`}
+                    </Accordion.Header>
                     <Accordion.Body>
                       <div className="container-fluid">
                         <div className="row">
@@ -268,7 +272,11 @@ export default function IndividualTask({ taskId }) {
                     </Accordion.Body>
                   </Accordion.Item>
                   <Accordion.Item eventKey="1">
-                    <Accordion.Header>Comments</Accordion.Header>
+                    <Accordion.Header>
+                      {taskComments.length === 1
+                        ? `${taskComments.length} Comment`
+                        : `${taskComments.length} Comments`}
+                    </Accordion.Header>
                     <Accordion.Body>
                       <div className="container-fluid">
                         <div className="row">
