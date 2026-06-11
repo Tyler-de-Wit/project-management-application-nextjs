@@ -20,6 +20,9 @@ export default function IndividualUser({ userId }) {
       const currentUser = res.find((currentValue) => {
         return currentValue.id === id;
       });
+      if (!currentUser) {
+        throw new Error("Request failed with status code 404");
+      }
       setUser(currentUser);
     } catch (err) {
       setError(err.message);
@@ -34,6 +37,9 @@ export default function IndividualUser({ userId }) {
       const currentUsersTasks = res.filter((currentValue) => {
         return currentValue?.assigned_to?.id === id;
       });
+      if (!currentUsersTasks) {
+        throw new Error("Request failed with status code 404");
+      }
       setUsersTasks(currentUsersTasks);
     } catch (err) {
       setError(err.message);
@@ -48,6 +54,9 @@ export default function IndividualUser({ userId }) {
       const currentUsersComments = res.filter((currentValue) => {
         return currentValue?.user?.id === id;
       });
+      if (!currentUsersComments) {
+        throw new Error("Request failed with status code 404");
+      }
       setUsersComments(currentUsersComments);
     } catch (err) {
       setError(err.message);
@@ -76,120 +85,131 @@ export default function IndividualUser({ userId }) {
         <LoadStatusComponent key={error} error={true} message={error} />
       )}
 
-      <div className="row g-4">
-        {/* Current user */}
-        <div className="col-lg-4">
-          <div className="card shadow-sm h-100" key={user.id}>
-            <div className="card-body d-flex flex-column">
-              <h5 className="fw-semibold text-decoration-none">{user.name}</h5>
-              <p className="text-muted">Date created: {user?.created?.human}</p>
+      {!error && (
+        <div className="row g-4">
+          {/* Current user */}
+          <div className="col-lg-4">
+            <div className="card shadow-sm h-100" key={user.id}>
+              <div className="card-body d-flex flex-column">
+                <h5 className="fw-semibold text-decoration-none">
+                  {user.name}
+                </h5>
+                <p className="text-muted">
+                  Date created: {user?.created?.human}
+                </p>
 
-              <p className="text-muted">
-                Email: {user?.email?.address}
-                <br />
-                Verified:
-                <i
-                  className={`ms-1 bi ${user?.email?.verified ? "bi-check" : "bi-x"}`}
-                ></i>
-              </p>
+                <p className="text-muted">
+                  Email: {user?.email?.address}
+                  <br />
+                  Verified:
+                  <i
+                    className={`ms-1 bi ${user?.email?.verified ? "bi-check" : "bi-x"}`}
+                  ></i>
+                </p>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* User's tasks and comments */}
-        <div className="col-lg-8">
-          <div className="card shadow-sm h-100" key={user.id}>
-            <div className="card-body d-flex flex-column">
-              <h5 className="fw-semibold text-decoration-none">
-                {user.name}&apos;s Tasks and Comments
-              </h5>
+          {/* User's tasks and comments */}
+          <div className="col-lg-8">
+            <div className="card shadow-sm h-100" key={user.id}>
+              <div className="card-body d-flex flex-column">
+                <h5 className="fw-semibold text-decoration-none">
+                  {user.name}&apos;s Tasks and Comments
+                </h5>
 
-              <Accordion flush alwaysOpen>
-                <Accordion.Item eventKey="0">
-                  <Accordion.Header>
-                    {usersTasks.length === 1
-                      ? `${usersTasks.length} Task`
-                      : `${usersTasks.length} Tasks`}
-                  </Accordion.Header>
-                  <Accordion.Body>
-                    <div className="container-fluid">
-                      <div className="row">
-                        {usersTasks.length === 0 ? (
-                          <p className="text-muted">
-                            {user.name} does not have any tasks
-                          </p>
-                        ) : (
-                          usersTasks.map((task) => (
-                            <div className="col-12 col-md-6 mb-4" key={task.id}>
+                <Accordion flush alwaysOpen>
+                  <Accordion.Item eventKey="0">
+                    <Accordion.Header>
+                      {usersTasks.length === 1
+                        ? `${usersTasks.length} Task`
+                        : `${usersTasks.length} Tasks`}
+                    </Accordion.Header>
+                    <Accordion.Body>
+                      <div className="container-fluid">
+                        <div className="row">
+                          {usersTasks.length === 0 ? (
+                            <p className="text-muted">
+                              {user.name} does not have any tasks
+                            </p>
+                          ) : (
+                            usersTasks.map((task) => (
                               <div
-                                className={`card p-2 h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                                className="col-12 col-md-6 mb-4"
+                                key={task.id}
                               >
-                                <p className="card-title fw-semibold">
-                                  <Link
-                                    href={`/tasks/${task.id}`}
-                                    className="text-decoration-none card-title-link"
-                                  >
-                                    {task.name}
-                                  </Link>
-                                </p>
-                                <p className="m-0">Status: {task.status}</p>
-                                <p>Created: {task.created.human}</p>
-                                <p className="text-muted">{task.description}</p>
-                              </div>
-                            </div>
-                          ))
-                        )}
-                      </div>
-                    </div>
-                  </Accordion.Body>
-                </Accordion.Item>
-                <Accordion.Item eventKey="1">
-                  <Accordion.Header>
-                    {usersComments.length === 1
-                      ? `${usersComments.length} Comment`
-                      : `${usersComments.length} Comments`}
-                  </Accordion.Header>
-                  <Accordion.Body>
-                    <div className="container-fluid">
-                      <div className="row">
-                        {usersComments.length === 0 ? (
-                          <p className="text-muted">
-                            {user.name} does not have any comments
-                          </p>
-                        ) : (
-                          usersComments.map((comment) => (
-                            <div
-                              className="col-12 col-md-6 mb-4"
-                              key={comment.id}
-                            >
-                              <div className="card p-2 h-100">
-                                <p className="card-title fw-semibold">
-                                  User: {comment.user.name}
-                                </p>
-                                <p className="text-muted mt-2">
-                                  {comment.content}
-                                </p>
-                                <div className="d-flex flex-wrap mt-auto gap-2">
-                                  <Link
-                                    href={`/comments/${comment.id}`}
-                                    className="btn btn-primary"
-                                  >
-                                    View Comment
-                                  </Link>
+                                <div
+                                  className={`card p-2 h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                                >
+                                  <p className="card-title fw-semibold">
+                                    <Link
+                                      href={`/tasks/${task.id}`}
+                                      className="text-decoration-none card-title-link"
+                                    >
+                                      {task.name}
+                                    </Link>
+                                  </p>
+                                  <p className="m-0">Status: {task.status}</p>
+                                  <p>Created: {task.created.human}</p>
+                                  <p className="text-muted">
+                                    {task.description}
+                                  </p>
                                 </div>
                               </div>
-                            </div>
-                          ))
-                        )}
+                            ))
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </Accordion.Body>
-                </Accordion.Item>
-              </Accordion>
+                    </Accordion.Body>
+                  </Accordion.Item>
+                  <Accordion.Item eventKey="1">
+                    <Accordion.Header>
+                      {usersComments.length === 1
+                        ? `${usersComments.length} Comment`
+                        : `${usersComments.length} Comments`}
+                    </Accordion.Header>
+                    <Accordion.Body>
+                      <div className="container-fluid">
+                        <div className="row">
+                          {usersComments.length === 0 ? (
+                            <p className="text-muted">
+                              {user.name} does not have any comments
+                            </p>
+                          ) : (
+                            usersComments.map((comment) => (
+                              <div
+                                className="col-12 col-md-6 mb-4"
+                                key={comment.id}
+                              >
+                                <div className="card p-2 h-100">
+                                  <p className="card-title fw-semibold">
+                                    User: {comment.user.name}
+                                  </p>
+                                  <p className="text-muted mt-2">
+                                    {comment.content}
+                                  </p>
+                                  <div className="d-flex flex-wrap mt-auto gap-2">
+                                    <Link
+                                      href={`/comments/${comment.id}`}
+                                      className="btn btn-primary"
+                                    >
+                                      View Comment
+                                    </Link>
+                                  </div>
+                                </div>
+                              </div>
+                            ))
+                          )}
+                        </div>
+                      </div>
+                    </Accordion.Body>
+                  </Accordion.Item>
+                </Accordion>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

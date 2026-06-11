@@ -94,114 +94,120 @@ export default function IndividualMilestone({ milestoneId }) {
         <LoadStatusComponent key={error} error={true} message={error} />
       )}
 
-      <div className="row g-4">
-        {/* Edit milestone Form */}
-        <div className="col-lg-4">
-          <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
-            <div className="mb-4">
-              <h5 className="fw-semibold mb-1">Edit ({milestone.title})</h5>
-              <p className="text-muted mb-0">
-                Change the milestone&apos;s title, description, due date or set
-                the date that it was completed.
-              </p>
-            </div>
-
-            <div className="mb-3">
-              <label className="form-label fw-medium">Milestone Title</label>
-              <input
-                type="text"
-                value={form.title}
-                onChange={(e) => setForm({ ...form, title: e.target.value })}
-                className="form-control"
-                required
-              />
-            </div>
-
-            <div className="mb-4">
-              <label className="form-label fw-medium">Description</label>
-              <textarea
-                value={form.description}
-                onChange={(e) =>
-                  setForm({ ...form, description: e.target.value })
-                }
-                className="form-control"
-                rows={5}
-                required
-              />
-            </div>
-
-            <div className="mb-4">
-              <label className="form-label fw-medium">Due Date</label>
-              <input
-                type="date"
-                value={form.due_date}
-                onChange={(e) => setForm({ ...form, due_date: e.target.value })}
-                className="form-control"
-                required
-              />
-            </div>
-
-            <div className="mb-4">
-              <label className="form-label fw-medium">Date Completed</label>
-              <input
-                type="date"
-                value={form.completed_at}
-                onChange={(e) =>
-                  setForm({ ...form, completed_at: e.target.value })
-                }
-                className="form-control"
-              />
-            </div>
-
-            <div className="d-flex flex-wrap gap-2">
-              <button type="submit" className="btn btn-primary">
-                Update milestone
-              </button>
-              <span
-                onClick={() => handleDelete(milestone.id)}
-                className="btn btn-danger"
-              >
-                Delete milestone
-              </span>
-            </div>
-          </form>
-        </div>
-
-        {/* Current milestone */}
-        <div className="col-lg-8">
-          <div className="row g-3">
-            <div className="card shadow-sm h-100" key={milestone.id}>
-              <div className="card-body d-flex flex-column">
-                <h5 className="h5 text-decoration-none">{milestone.title}</h5>
-
-                <p className="text-muted">
-                  Belongs To Project:{" "}
-                  <Link
-                    href={`/projects/${milestone?.project?.id}`}
-                    className="text-decoration-none card-title-link"
-                  >
-                    {milestone?.project?.name}
-                  </Link>
+      {!error && (
+        <div className="row g-4">
+          {/* Edit milestone Form */}
+          <div className="col-lg-4">
+            <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
+              <div className="mb-4">
+                <h5 className="fw-semibold mb-1">Edit ({milestone.title})</h5>
+                <p className="text-muted mb-0">
+                  Change the milestone&apos;s title, description, due date or
+                  set the date that it was completed.
                 </p>
+              </div>
 
-                {milestone?.completed_at && (
-                  <p className="text-muted m-0">
-                    Date Completed:{" "}
-                    {formatDateString(milestone.completed_at.slice(0, 10))}
-                  </p>
-                )}
-                {milestone?.due_date && (
+              <div className="mb-3">
+                <label className="form-label fw-medium">Milestone Title</label>
+                <input
+                  type="text"
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  className="form-control"
+                  required
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-medium">Description</label>
+                <textarea
+                  value={form.description}
+                  onChange={(e) =>
+                    setForm({ ...form, description: e.target.value })
+                  }
+                  className="form-control"
+                  rows={5}
+                  required
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-medium">Due Date</label>
+                <input
+                  type="date"
+                  value={form.due_date}
+                  onChange={(e) =>
+                    setForm({ ...form, due_date: e.target.value })
+                  }
+                  className="form-control"
+                  required
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-medium">Date Completed</label>
+                <input
+                  type="date"
+                  value={form.completed_at}
+                  onChange={(e) =>
+                    setForm({ ...form, completed_at: e.target.value })
+                  }
+                  className="form-control"
+                />
+              </div>
+
+              <div className="d-flex flex-wrap gap-2">
+                <button type="submit" className="btn btn-primary">
+                  Update milestone
+                </button>
+                <span
+                  onClick={() => handleDelete(milestone.id)}
+                  className="btn btn-danger"
+                >
+                  Delete milestone
+                </span>
+              </div>
+            </form>
+          </div>
+
+          {/* Current milestone */}
+          <div className="col-lg-8">
+            <div className="row g-3">
+              <div className="card shadow-sm h-100" key={milestone.id}>
+                <div className="card-body d-flex flex-column">
+                  <h5 className="h5 text-decoration-none">{milestone.title}</h5>
+
                   <p className="text-muted">
-                    Due Date: {formatDateString(milestone?.due_date)}
+                    Belongs To Project:{" "}
+                    <Link
+                      href={`/projects/${milestone?.project?.id}`}
+                      className="text-decoration-none card-title-link"
+                    >
+                      {milestone?.project?.name}
+                    </Link>
                   </p>
-                )}
 
-                <p className="text-muted mt-2 mb-4">{milestone.description}</p>
+                  {milestone?.completed_at && (
+                    <p className="text-muted m-0">
+                      Date Completed:{" "}
+                      {formatDateString(milestone.completed_at.slice(0, 10))}
+                    </p>
+                  )}
+                  {milestone?.due_date && (
+                    <p className="text-muted">
+                      Due Date: {formatDateString(milestone?.due_date)}
+                    </p>
+                  )}
+
+                  <p className="text-muted mt-2 mb-4">
+                    {milestone.description}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

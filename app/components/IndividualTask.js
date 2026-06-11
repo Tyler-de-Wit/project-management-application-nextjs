@@ -106,220 +106,224 @@ export default function IndividualTask({ taskId }) {
         <LoadStatusComponent key={error} error={true} message={error} />
       )}
 
-      <div className="row g-4">
-        {/* Edit task Form */}
-        <div className="col-lg-4">
-          <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
-            <div className="mb-4">
-              <h5 className="fw-semibold mb-1">Edit ({task.name})</h5>
-              <p className="text-muted mb-0">
-                Change the task&apos;s name, description, status or due date.
-              </p>
-            </div>
-
-            <div className="mb-3">
-              <label className="form-label fw-medium">Task Name</label>
-              <input
-                type="text"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="form-control"
-                required
-              />
-            </div>
-
-            <div className="mb-4">
-              <label className="form-label fw-medium">Description</label>
-              <textarea
-                value={form.description}
-                onChange={(e) =>
-                  setForm({ ...form, description: e.target.value })
-                }
-                className="form-control"
-                rows={5}
-                required
-              />
-            </div>
-
-            <div className="mb-4">
-              <label className="form-label fw-medium">
-                Select The Task&apos;s Status
-              </label>
-              <select
-                className="form-select text-muted"
-                value={form.status}
-                onChange={(e) => setForm({ ...form, status: e.target.value })}
-                required
-              >
-                <option value="" disabled>
-                  Select A Project
-                </option>
-                <option value="todo">todo</option>
-                <option value="in_progress">in_progress</option>
-                <option value="done">done</option>
-              </select>
-            </div>
-
-            <div className="mb-4">
-              <label className="form-label fw-medium">Due Date</label>
-              <input
-                type="date"
-                value={form.due_date}
-                onChange={(e) => setForm({ ...form, due_date: e.target.value })}
-                className="form-control"
-                required
-              />
-            </div>
-
-            <div className="d-flex flex-wrap gap-2">
-              <button type="submit" className="btn btn-primary">
-                Update task
-              </button>
-              <span
-                onClick={() => handleDelete(task.id)}
-                className="btn btn-danger"
-              >
-                Delete task
-              </span>
-            </div>
-          </form>
-        </div>
-
-        {/* Current task */}
-        <div className="col-lg-8">
-          <div className="row g-3">
-            <div
-              className={`card shadow-sm h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
-              key={task.id}
-            >
-              <div className="card-body d-flex flex-column">
-                <h5 className="h5 text-decoration-none">{task.name}</h5>
-
-                <p className="text-muted m-0">
-                  Belongs To Project:{" "}
-                  <Link
-                    href={`/projects/${task?.project?.id}`}
-                    className="text-decoration-none card-title-link"
-                  >
-                    {task?.project?.name}
-                  </Link>
+      {!error && (
+        <div className="row g-4">
+          {/* Edit task Form */}
+          <div className="col-lg-4">
+            <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
+              <div className="mb-4">
+                <h5 className="fw-semibold mb-1">Edit ({task.name})</h5>
+                <p className="text-muted mb-0">
+                  Change the task&apos;s name, description, status or due date.
                 </p>
-                <p className="text-muted">
-                  Assigned To:{" "}
-                  {task?.assigned_to?.id ? (
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label fw-medium">Task Name</label>
+                <input
+                  type="text"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="form-control"
+                  required
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-medium">Description</label>
+                <textarea
+                  value={form.description}
+                  onChange={(e) =>
+                    setForm({ ...form, description: e.target.value })
+                  }
+                  className="form-control"
+                  rows={5}
+                  required
+                />
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-medium">
+                  Select The Task&apos;s Status
+                </label>
+                <select
+                  className="form-select text-muted"
+                  value={form.status}
+                  onChange={(e) => setForm({ ...form, status: e.target.value })}
+                  required
+                >
+                  <option value="" disabled>
+                    Select A Project
+                  </option>
+                  <option value="todo">todo</option>
+                  <option value="in_progress">in_progress</option>
+                  <option value="done">done</option>
+                </select>
+              </div>
+
+              <div className="mb-4">
+                <label className="form-label fw-medium">Due Date</label>
+                <input
+                  type="date"
+                  value={form.due_date}
+                  onChange={(e) =>
+                    setForm({ ...form, due_date: e.target.value })
+                  }
+                  className="form-control"
+                  required
+                />
+              </div>
+
+              <div className="d-flex flex-wrap gap-2">
+                <button type="submit" className="btn btn-primary">
+                  Update task
+                </button>
+                <span
+                  onClick={() => handleDelete(task.id)}
+                  className="btn btn-danger"
+                >
+                  Delete task
+                </span>
+              </div>
+            </form>
+          </div>
+
+          {/* Current task */}
+          <div className="col-lg-8">
+            <div className="row g-3">
+              <div
+                className={`card shadow-sm h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                key={task.id}
+              >
+                <div className="card-body d-flex flex-column">
+                  <h5 className="h5 text-decoration-none">{task.name}</h5>
+
+                  <p className="text-muted m-0">
+                    Belongs To Project:{" "}
                     <Link
-                      href={`/users/${task?.assigned_to?.id}`}
+                      href={`/projects/${task?.project?.id}`}
                       className="text-decoration-none card-title-link"
                     >
-                      {task?.assigned_to?.name}
+                      {task?.project?.name}
                     </Link>
-                  ) : (
-                    "No One"
-                  )}
-                </p>
-
-                <p className="text-muted m-0">Status: {task.status}</p>
-                {task.due_date && (
-                  <p className="text-muted">
-                    Due Date: {formatDateString(task.due_date)}
                   </p>
-                )}
+                  <p className="text-muted">
+                    Assigned To:{" "}
+                    {task?.assigned_to?.id ? (
+                      <Link
+                        href={`/users/${task?.assigned_to?.id}`}
+                        className="text-decoration-none card-title-link"
+                      >
+                        {task?.assigned_to?.name}
+                      </Link>
+                    ) : (
+                      "No One"
+                    )}
+                  </p>
 
-                <p className="text-muted mt-3 mb-4">{task.description}</p>
+                  <p className="text-muted m-0">Status: {task.status}</p>
+                  {task.due_date && (
+                    <p className="text-muted">
+                      Due Date: {formatDateString(task.due_date)}
+                    </p>
+                  )}
 
-                <Accordion flush alwaysOpen>
-                  <Accordion.Item eventKey="0">
-                    <Accordion.Header>
-                      {task?.checklist_items?.length === 1
-                        ? `${task?.checklist_items?.length} Checklist Item`
-                        : `${task?.checklist_items?.length} Checklist Items`}
-                    </Accordion.Header>
-                    <Accordion.Body>
-                      <div className="container-fluid">
-                        <div className="row">
-                          {task?.checklist_items &&
-                            (task?.checklist_items?.length === 0 ? (
-                              <p className="text-muted">
-                                {task.name} does not have any checklist items
-                              </p>
-                            ) : (
-                              task?.checklist_items.map((checklistItem) => (
-                                <div
-                                  className="col-12 col-md-6 mb-4"
-                                  key={checklistItem.id}
-                                >
+                  <p className="text-muted mt-3 mb-4">{task.description}</p>
+
+                  <Accordion flush alwaysOpen>
+                    <Accordion.Item eventKey="0">
+                      <Accordion.Header>
+                        {task?.checklist_items?.length === 1
+                          ? `${task?.checklist_items?.length} Checklist Item`
+                          : `${task?.checklist_items?.length} Checklist Items`}
+                      </Accordion.Header>
+                      <Accordion.Body>
+                        <div className="container-fluid">
+                          <div className="row">
+                            {task?.checklist_items &&
+                              (task?.checklist_items?.length === 0 ? (
+                                <p className="text-muted">
+                                  {task.name} does not have any checklist items
+                                </p>
+                              ) : (
+                                task?.checklist_items.map((checklistItem) => (
                                   <div
-                                    className={`card p-2 h-100 ${checklistItem.completed ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                                    className="col-12 col-md-6 mb-4"
+                                    key={checklistItem.id}
                                   >
-                                    <p className="card-title fw-semibold">
-                                      <Link
-                                        href={`/tasks/checklist-items/${checklistItem.id}`}
-                                        className="text-decoration-none card-title-link"
-                                      >
-                                        {checklistItem.label}
-                                      </Link>
-                                    </p>
-                                    <p className="text-muted">
-                                      Completed:{" "}
-                                      {checklistItem.completed ? "Yes" : "No"}
-                                    </p>
-                                  </div>
-                                </div>
-                              ))
-                            ))}
-                        </div>
-                      </div>
-                    </Accordion.Body>
-                  </Accordion.Item>
-                  <Accordion.Item eventKey="1">
-                    <Accordion.Header>
-                      {taskComments.length === 1
-                        ? `${taskComments.length} Comment`
-                        : `${taskComments.length} Comments`}
-                    </Accordion.Header>
-                    <Accordion.Body>
-                      <div className="container-fluid">
-                        <div className="row">
-                          {taskComments &&
-                            (taskComments.length === 0 ? (
-                              <p className="text-muted">
-                                {task.name} does not have any comments
-                              </p>
-                            ) : (
-                              taskComments.map((taskComment) => (
-                                <div
-                                  className="col-12 col-md-6 mb-4"
-                                  key={taskComment.id}
-                                >
-                                  <div className="card p-2 h-100">
-                                    <p className="card-title fw-semibold">
-                                      {taskComment?.user?.name}
-                                    </p>
-                                    <p className="text-muted">
-                                      {taskComment.content.slice(0, 70)}...
-                                    </p>
-                                    <div className="d-flex flex-wrap mt-auto gap-2">
-                                      <Link
-                                        href={`/comments/${taskComment.id}`}
-                                        className="btn btn-primary"
-                                      >
-                                        View Comment
-                                      </Link>
+                                    <div
+                                      className={`card p-2 h-100 ${checklistItem.completed ? "bg-success-subtle" : "bg-warning-subtle"}`}
+                                    >
+                                      <p className="card-title fw-semibold">
+                                        <Link
+                                          href={`/tasks/checklist-items/${checklistItem.id}`}
+                                          className="text-decoration-none card-title-link"
+                                        >
+                                          {checklistItem.label}
+                                        </Link>
+                                      </p>
+                                      <p className="text-muted">
+                                        Completed:{" "}
+                                        {checklistItem.completed ? "Yes" : "No"}
+                                      </p>
                                     </div>
                                   </div>
-                                </div>
-                              ))
-                            ))}
+                                ))
+                              ))}
+                          </div>
                         </div>
-                      </div>
-                    </Accordion.Body>
-                  </Accordion.Item>
-                </Accordion>
+                      </Accordion.Body>
+                    </Accordion.Item>
+                    <Accordion.Item eventKey="1">
+                      <Accordion.Header>
+                        {taskComments.length === 1
+                          ? `${taskComments.length} Comment`
+                          : `${taskComments.length} Comments`}
+                      </Accordion.Header>
+                      <Accordion.Body>
+                        <div className="container-fluid">
+                          <div className="row">
+                            {taskComments &&
+                              (taskComments.length === 0 ? (
+                                <p className="text-muted">
+                                  {task.name} does not have any comments
+                                </p>
+                              ) : (
+                                taskComments.map((taskComment) => (
+                                  <div
+                                    className="col-12 col-md-6 mb-4"
+                                    key={taskComment.id}
+                                  >
+                                    <div className="card p-2 h-100">
+                                      <p className="card-title fw-semibold">
+                                        {taskComment?.user?.name}
+                                      </p>
+                                      <p className="text-muted">
+                                        {taskComment.content.slice(0, 70)}...
+                                      </p>
+                                      <div className="d-flex flex-wrap mt-auto gap-2">
+                                        <Link
+                                          href={`/comments/${taskComment.id}`}
+                                          className="btn btn-primary"
+                                        >
+                                          View Comment
+                                        </Link>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))
+                              ))}
+                          </div>
+                        </div>
+                      </Accordion.Body>
+                    </Accordion.Item>
+                  </Accordion>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

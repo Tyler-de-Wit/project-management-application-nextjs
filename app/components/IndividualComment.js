@@ -120,87 +120,91 @@ export default function IndividualComment({ commentId }) {
         <LoadStatusComponent key={error} error={true} message={error} />
       )}
 
-      <div className="row g-4">
-        {/* Edit Comment Form */}
-        <div className="col-lg-4">
-          <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
-            <div className="mb-4">
-              <h5 className="fw-semibold mb-1">Edit Current Comment</h5>
-              <p className="text-muted mb-0">
-                Change the comment&apos;s content.
-              </p>
-            </div>
+      {!error && (
+        <div className="row g-4">
+          {/* Edit Comment Form */}
+          <div className="col-lg-4">
+            <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
+              <div className="mb-4">
+                <h5 className="fw-semibold mb-1">Edit Current Comment</h5>
+                <p className="text-muted mb-0">
+                  Change the comment&apos;s content.
+                </p>
+              </div>
 
-            <div className="mb-4">
-              <label className="form-label fw-medium">Content</label>
-              <textarea
-                placeholder="Write the comment"
-                value={form.content}
-                onChange={(e) => setForm({ ...form, content: e.target.value })}
-                className="form-control"
-                rows={5}
-                required
-              />
-            </div>
+              <div className="mb-4">
+                <label className="form-label fw-medium">Content</label>
+                <textarea
+                  placeholder="Write the comment"
+                  value={form.content}
+                  onChange={(e) =>
+                    setForm({ ...form, content: e.target.value })
+                  }
+                  className="form-control"
+                  rows={5}
+                  required
+                />
+              </div>
 
-            <div className="d-flex flex-wrap gap-2">
-              <button type="submit" className="btn btn-primary">
-                Update comment
-              </button>
-              <span
-                onClick={() => handleDelete(comment.id)}
-                className="btn btn-danger"
-              >
-                Delete comment
-              </span>
-            </div>
-          </form>
-        </div>
+              <div className="d-flex flex-wrap gap-2">
+                <button type="submit" className="btn btn-primary">
+                  Update comment
+                </button>
+                <span
+                  onClick={() => handleDelete(comment.id)}
+                  className="btn btn-danger"
+                >
+                  Delete comment
+                </span>
+              </div>
+            </form>
+          </div>
 
-        {/* Current comment */}
-        <div className="col-lg-8">
-          <div className="row g-3">
-            <div className="card shadow-sm h-100" key={comment.id}>
-              <div className="card-body d-flex flex-column">
-                <h5 className="h5 text-decoration-none">
-                  <Link
-                    href={`/users/${comment?.user?.id}`}
-                    className="text-decoration-none card-title-link"
-                  >
-                    {comment?.user?.name}
-                  </Link>
-                </h5>
-
-                {comment?.commentable?.type === "Project" && (
-                  <p className="text-muted">
-                    Belongs To Project:{" "}
+          {/* Current comment */}
+          <div className="col-lg-8">
+            <div className="row g-3">
+              <div className="card shadow-sm h-100" key={comment.id}>
+                <div className="card-body d-flex flex-column">
+                  <h5 className="h5 text-decoration-none">
                     <Link
-                      href={`/projects/${comment?.commentable?.id}`}
+                      href={`/users/${comment?.user?.id}`}
                       className="text-decoration-none card-title-link"
                     >
-                      {commentsProject.name}
+                      {comment?.user?.name}
                     </Link>
-                  </p>
-                )}
+                  </h5>
 
-                {comment?.commentable?.type === "Task" && (
-                  <p className="text-muted">
-                    Belongs To Task:{" "}
-                    <Link
-                      href={`/tasks/${comment?.commentable?.id}`}
-                      className="text-decoration-none card-title-link"
-                    >
-                      {commentsTask.name}
-                    </Link>
-                  </p>
-                )}
+                  {comment?.commentable?.type === "Project" && (
+                    <p className="text-muted">
+                      Belongs To Project:{" "}
+                      <Link
+                        href={`/projects/${comment?.commentable?.id}`}
+                        className="text-decoration-none card-title-link"
+                      >
+                        {commentsProject.name}
+                      </Link>
+                    </p>
+                  )}
 
-                <p className="text-muted mt-2 mb-4">{comment.content}</p>
+                  {comment?.commentable?.type === "Task" && (
+                    <p className="text-muted">
+                      Belongs To Task:{" "}
+                      <Link
+                        href={`/tasks/${comment?.commentable?.id}`}
+                        className="text-decoration-none card-title-link"
+                      >
+                        {commentsTask.name}
+                      </Link>
+                    </p>
+                  )}
+
+                  <p className="text-muted mt-2 mb-4">{comment.content}</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }
