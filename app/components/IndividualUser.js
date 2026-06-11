@@ -106,7 +106,11 @@ export default function IndividualUser({ userId }) {
 
               <Accordion flush alwaysOpen>
                 <Accordion.Item eventKey="0">
-                  <Accordion.Header>Tasks</Accordion.Header>
+                  <Accordion.Header>
+                    {usersTasks.length === 1
+                      ? `${usersTasks.length} Task`
+                      : `${usersTasks.length} Tasks`}
+                  </Accordion.Header>
                   <Accordion.Body>
                     <div className="container-fluid">
                       <div className="row">
@@ -140,7 +144,11 @@ export default function IndividualUser({ userId }) {
                   </Accordion.Body>
                 </Accordion.Item>
                 <Accordion.Item eventKey="1">
-                  <Accordion.Header>Comments</Accordion.Header>
+                  <Accordion.Header>
+                    {usersComments.length === 1
+                      ? `${usersComments.length} Comment`
+                      : `${usersComments.length} Comments`}
+                  </Accordion.Header>
                   <Accordion.Body>
                     <div className="container-fluid">
                       <div className="row">
