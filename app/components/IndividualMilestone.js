@@ -190,9 +190,11 @@ export default function IndividualMilestone({ milestoneId }) {
                     {formatDateString(milestone.completed_at.slice(0, 10))}
                   </p>
                 )}
-                <p className="text-muted">
-                  Due Date: {formatDateString(milestone.due_date)}
-                </p>
+                {milestone?.due_date && (
+                  <p className="text-muted">
+                    Due Date: {formatDateString(milestone?.due_date)}
+                  </p>
+                )}
 
                 <p className="text-muted mt-2 mb-4">{milestone.description}</p>
               </div>
