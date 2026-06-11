@@ -29,6 +29,11 @@ export default function LoadStatusComponent({ error, message }) {
             Too many requests. Wait a second then try again.
           </p>
         )}
+        {message.includes("404") && (
+          <p className="m-0 text-center">
+            Your requested page or data could not be found.
+          </p>
+        )}
       </div>
     )
   );
