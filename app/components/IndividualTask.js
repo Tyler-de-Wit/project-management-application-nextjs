@@ -230,9 +230,9 @@ export default function IndividualTask({ taskId }) {
                 <Accordion flush alwaysOpen>
                   <Accordion.Item eventKey="0">
                     <Accordion.Header>
-                      {task?.checklist_items.length === 1
-                        ? `${task?.checklist_items.length} Checklist Item`
-                        : `${task?.checklist_items.length} Checklist Items`}
+                      {task?.checklist_items?.length === 1
+                        ? `${task?.checklist_items?.length} Checklist Item`
+                        : `${task?.checklist_items?.length} Checklist Items`}
                     </Accordion.Header>
                     <Accordion.Body>
                       <div className="container-fluid">
