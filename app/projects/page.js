@@ -14,10 +14,8 @@ export default function ProjectsPage() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(6);
   const [projectSearch, setProjectSearch] = useState("");
-
-  // Amount of users shown on each pagination
-  const PAGE_SIZE = 6;
 
   // API call get all projects
   const fetchProjects = (message = "") => {
@@ -86,16 +84,13 @@ export default function ProjectsPage() {
     );
   }, [projects, projectSearch]);
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredProjects.length / PAGE_SIZE),
-  );
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / pageSize));
 
   // Pagination
   const paginatedProjects = useMemo(() => {
-    const start = (page - 1) * PAGE_SIZE;
-    return filteredProjects.slice(start, start + PAGE_SIZE);
-  }, [page, filteredProjects]);
+    const start = (page - 1) * pageSize;
+    return filteredProjects.slice(start, start + pageSize);
+  }, [page, pageSize, filteredProjects]);
 
   useEffect(() => {
     setPage(1);
@@ -198,8 +193,60 @@ export default function ProjectsPage() {
                 <div className="card-body">
                   <h5 className="fw-semibold mb-1">Filter Current Projects</h5>
                   <p className="text-muted mb-0">
-                    Search for a project&apos;s name.
+                    Change the projects per page or search for a project&apos;s
+                    name.
                   </p>
+                  <div className="mt-3">
+                    <p className="m-0">Projects Per Page</p>
+                    <input
+                      type="radio"
+                      id="3"
+                      name="Projects-Amount"
+                      value="3"
+                      checked={pageSize === 3}
+                      onChange={() => setPageSize(3)}
+                      className="form-check-input me-1"
+                    />
+                    <label className="form-check-label me-3" htmlFor="3">
+                      3
+                    </label>
+                    <input
+                      type="radio"
+                      id="6"
+                      name="Projects-Amount"
+                      value="6"
+                      checked={pageSize === 6}
+                      onChange={() => setPageSize(6)}
+                      className="form-check-input me-1"
+                    />
+                    <label className="form-check-label me-3" htmlFor="6">
+                      6
+                    </label>
+                    <input
+                      type="radio"
+                      id="12"
+                      name="Projects-Amount"
+                      value="12"
+                      checked={pageSize === 12}
+                      onChange={() => setPageSize(12)}
+                      className="form-check-input me-1"
+                    />
+                    <label className="form-check-label me-3" htmlFor="12">
+                      12
+                    </label>
+                    <input
+                      type="radio"
+                      id="24"
+                      name="Projects-Amount"
+                      value="24"
+                      checked={pageSize === 24}
+                      onChange={() => setPageSize(24)}
+                      className="form-check-input me-1"
+                    />
+                    <label className="form-check-label me-3" htmlFor="24">
+                      24
+                    </label>
+                  </div>
                 </div>
                 <input
                   name="project-search"
