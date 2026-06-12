@@ -255,17 +255,20 @@ export default function IndividualTask({ taskId }) {
                                       className={`card p-2 h-100 ${checklistItem.completed ? "bg-success-subtle" : "bg-warning-subtle"}`}
                                     >
                                       <p className="card-title fw-semibold">
-                                        <Link
-                                          href={`/tasks/checklist-items/${checklistItem.id}`}
-                                          className="text-decoration-none card-title-link"
-                                        >
-                                          {checklistItem.label}
-                                        </Link>
+                                        {checklistItem.label}
                                       </p>
                                       <p className="text-muted">
                                         Completed:{" "}
                                         {checklistItem.completed ? "Yes" : "No"}
                                       </p>
+                                      <div className="d-flex flex-wrap mt-auto gap-2">
+                                        <Link
+                                          href={`/tasks/checklist-items/${checklistItem.id}`}
+                                          className="btn btn-primary"
+                                        >
+                                          View Checklist Item
+                                        </Link>
+                                      </div>
                                     </div>
                                   </div>
                                 ))
