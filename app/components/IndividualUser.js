@@ -142,18 +142,21 @@ export default function IndividualUser({ userId }) {
                                   className={`card p-2 h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
                                 >
                                   <p className="card-title fw-semibold">
-                                    <Link
-                                      href={`/tasks/${task.id}`}
-                                      className="text-decoration-none card-title-link"
-                                    >
-                                      {task.name}
-                                    </Link>
+                                    {task.name}
                                   </p>
                                   <p className="m-0">Status: {task.status}</p>
                                   <p>Created: {task.created.human}</p>
                                   <p className="text-muted">
                                     {task.description}
                                   </p>
+                                  <div className="d-flex flex-wrap mt-auto gap-2">
+                                    <Link
+                                      href={`/tasks/${task.id}`}
+                                      className="btn btn-primary"
+                                    >
+                                      View Task
+                                    </Link>
+                                  </div>
                                 </div>
                               </div>
                             ))
