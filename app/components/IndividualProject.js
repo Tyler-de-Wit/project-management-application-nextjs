@@ -219,12 +219,7 @@ export default function IndividualProject({ projectId }) {
                                     className={`card p-2 h-100 ${task.status === "done" ? "bg-success-subtle" : "bg-warning-subtle"}`}
                                   >
                                     <p className="card-title fw-semibold">
-                                      <Link
-                                        href={`/tasks/${task.id}`}
-                                        className="text-decoration-none card-title-link"
-                                      >
-                                        {task.name}
-                                      </Link>
+                                      {task.name}
                                     </p>
                                     <p>
                                       Assigned To:{" "}
@@ -244,6 +239,14 @@ export default function IndividualProject({ projectId }) {
                                     <p className="text-muted">
                                       {task.description}
                                     </p>
+                                    <div className="d-flex flex-wrap mt-auto gap-2">
+                                      <Link
+                                        href={`/tasks/${task.id}`}
+                                        className="btn btn-primary"
+                                      >
+                                        View Task
+                                      </Link>
+                                    </div>
                                   </div>
                                 </div>
                               ))
@@ -273,12 +276,7 @@ export default function IndividualProject({ projectId }) {
                                 >
                                   <div className="card p-2 h-100">
                                     <p className="card-title fw-semibold">
-                                      <Link
-                                        href={`/projects/milestones/${milestone?.id}`}
-                                        className="text-decoration-none card-title-link"
-                                      >
-                                        {milestone.title}
-                                      </Link>
+                                      {milestone.title}
                                     </p>
                                     <p className="m-0">
                                       Due Date:{" "}
@@ -287,6 +285,14 @@ export default function IndividualProject({ projectId }) {
                                     <p className="text-muted mt-2">
                                       {milestone.description}
                                     </p>
+                                    <div className="d-flex flex-wrap mt-auto gap-2">
+                                      <Link
+                                        href={`/projects/milestones/${milestone.id}`}
+                                        className="btn btn-primary"
+                                      >
+                                        View Milestone
+                                      </Link>
+                                    </div>
                                   </div>
                                 </div>
                               ))
