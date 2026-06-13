@@ -124,3 +124,8 @@ footer {
   left: 50%;
   transform: translate(-50%);
 }
+
+/* Hover Darken */
+.hover-darken:hover {
+  filter: brightness(0.9);
+}
