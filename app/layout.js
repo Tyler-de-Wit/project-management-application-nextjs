@@ -1,4 +1,5 @@
 import "../styles/globals.css";
+import { AppProvider } from "@/app/contexts/AppContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -39,7 +40,9 @@ export default function RootLayout({ children }) {
             {/* Main */}
             <main className="col-md-9 col-lg-10">
               {/* page.js */}
-              <div className="main-children">{children}</div>
+              <div className="main-children">
+                <AppProvider>{children}</AppProvider>
+              </div>
 
               {/* Footer */}
               <Footer />

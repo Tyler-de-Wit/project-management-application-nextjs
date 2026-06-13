@@ -1,99 +1,24 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
-import api from "@/lib/api";
+import { useAppContext } from "@/app/contexts/AppContext";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 
 export default function HomePage() {
-  const [projects, setProjects] = useState([]);
-  const [milestones, setMilestones] = useState([]);
-  const [tasks, setTasks] = useState([]);
-  const [checklistItems, setChecklistItems] = useState([]);
-  const [comments, setComments] = useState([]);
-  const [users, setUsers] = useState([]);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const {
+    projects,
+    milestones,
+    tasks,
+    checklistItems,
+    comments,
+    users,
+    loading,
+    error,
+  } = useAppContext();
+
   const [taskSearch, setTaskSearch] = useState("");
   const [checklistItemSearch, setChecklistItemSearch] = useState("");
-
-  // API call get all projects
-  const fetchProjects = () => {
-    return api
-      .get("/projects")
-      .then((res) => {
-        setProjects(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all milestones
-  const fetchMilestones = () => {
-    return api
-      .get("/milestones")
-      .then((res) => {
-        setMilestones(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all tasks
-  const fetchTasks = () => {
-    return api
-      .get("/tasks")
-      .then((res) => {
-        setTasks(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all checklist items
-  const fetchChecklistItems = () => {
-    return api
-      .get("/checklist-items")
-      .then((res) => {
-        setChecklistItems(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all comments
-  const fetchComments = () => {
-    return api
-      .get("/comments")
-      .then((res) => {
-        setComments(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all users
-  const fetchUsers = () => {
-    return api
-      .get("/users")
-      .then((res) => {
-        setUsers(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
 
   // Filter tasks
   const filteredTasks = useMemo(() => {
@@ -111,17 +36,6 @@ export default function HomePage() {
         String(checklistItem.completed) === checklistItemSearch,
     );
   }, [checklistItems, checklistItemSearch]);
-
-  // Fetch data on page load
-  useEffect(() => {
-    fetchProjects();
-    fetchMilestones();
-    fetchTasks();
-    fetchChecklistItems();
-    fetchComments();
-    fetchUsers();
-    setLoading(false);
-  }, []);
 
   return (
     <>
