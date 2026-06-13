@@ -12,120 +12,248 @@ export function AppProvider({ children }) {
   const [checklistItems, setChecklistItems] = useState([]);
   const [comments, setComments] = useState([]);
   const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [success, setSuccess] = useState("");
 
+  // -------------------- Projects -------------------- //
   // API call get all projects
-  const fetchProjects = () => {
-    return api
-      .get("/projects")
-      .then((res) => {
-        setProjects(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all milestones
-  const fetchMilestones = () => {
-    return api
-      .get("/milestones")
-      .then((res) => {
-        setMilestones(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all tasks
-  const fetchTasks = () => {
-    return api
-      .get("/tasks")
-      .then((res) => {
-        setTasks(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all checklist items
-  const fetchChecklistItems = () => {
-    return api
-      .get("/checklist-items")
-      .then((res) => {
-        setChecklistItems(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all comments
-  const fetchComments = () => {
-    return api
-      .get("/comments")
-      .then((res) => {
-        setComments(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // API call get all users
-  const fetchUsers = () => {
-    return api
-      .get("/users")
-      .then((res) => {
-        setUsers(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  };
-
-  // Fetch data
-  useEffect(() => {
-    async function loadData() {
-      setLoading(true);
-
-      try {
-        await Promise.all([
-          fetchProjects(),
-          fetchMilestones(),
-          fetchTasks(),
-          fetchChecklistItems(),
-          fetchComments(),
-          fetchUsers(),
-        ]);
-      } finally {
-        setLoading(false);
+  const fetchProjects = async (message = "") => {
+    try {
+      const res = await api.get("/projects");
+      setProjects(res.data.data || res.data);
+      if (message) {
+        setSuccess(message);
       }
+      setError(null);
+    } catch (err) {
+      setError(err.message);
     }
+  };
 
-    loadData();
-  }, []);
+  // API call create new project
+  const createProject = async (form) => {
+    try {
+      await api.post("/projects", form);
+      return await fetchProjects("Project created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call delete a project
+  const deleteProject = async (id) => {
+    if (!confirm("Are you sure you want to delete this project?")) return;
+    try {
+      await api.delete(`/projects/${id}`);
+      setProjects((prev) => prev.filter((project) => project.id !== id));
+      await fetchProjects("Project deleted successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // -------------------- Milestones -------------------- //
+  // API call get all milestones
+  const fetchMilestones = async (message = "") => {
+    try {
+      const res = await api.get("/milestones");
+      setMilestones(res.data.data || res.data);
+      if (message) {
+        setSuccess(message);
+      }
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  // API call create new milestone
+  const createMilestone = async (form) => {
+    try {
+      await api.post("/milestones", form);
+      return await fetchMilestones("Milestone created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call delete a milestone
+  const deleteMilestone = async (id) => {
+    if (!confirm("Are you sure you want to delete this milestone?")) return;
+    try {
+      await api.delete(`/milestones/${id}`);
+      setMilestones((prev) => prev.filter((milestone) => milestone.id !== id));
+      await fetchMilestones("Milestone deleted successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // -------------------- Tasks -------------------- //
+  // API call get all tasks
+  const fetchTasks = async (message = "") => {
+    try {
+      const res = await api.get("/tasks");
+      setTasks(res.data.data || res.data);
+      if (message) {
+        setSuccess(message);
+      }
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  // API call create new task
+  const createTask = async (form) => {
+    try {
+      await api.post("/tasks", form);
+      return await fetchTasks("Task created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call delete a task
+  const deleteTask = async (id) => {
+    if (!confirm("Are you sure you want to delete this task?")) return;
+    try {
+      await api.delete(`/tasks/${id}`);
+      setTasks((prev) => prev.filter((task) => task.id !== id));
+      await fetchTasks("Task deleted successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // -------------------- Checklist Items -------------------- //
+  // API call get all checklist items
+  const fetchChecklistItems = async (message = "") => {
+    try {
+      const res = await api.get("/checklist-items");
+      setChecklistItems(res.data.data || res.data);
+      if (message) {
+        setSuccess(message);
+      }
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+  // API call create new checklist item
+  const createChecklistItem = async (form) => {
+    try {
+      await api.post("/checklist-items", form);
+      return await fetchChecklistItems("Checklist Item created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call delete a checklist item
+  const deleteChecklistItem = async (id) => {
+    if (!confirm("Are you sure you want to delete this checklist item?"))
+      return;
+    try {
+      await api.delete(`/checklist-items/${id}`);
+      setChecklistItems((prev) =>
+        prev.filter((checklistItem) => checklistItem.id !== id),
+      );
+      await fetchChecklistItems("Checklist Item deleted successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // -------------------- Comments -------------------- //
+  // API call get all comments
+  const fetchComments = async (message = "") => {
+    try {
+      const res = await api.get("/comments");
+      setComments(res.data.data || res.data);
+      if (message) {
+        setSuccess(message);
+      }
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  // API call create new comment
+  const createComment = async (form) => {
+    try {
+      await api.post("/comments", form);
+      return await fetchComments("Comment created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call delete a comment
+  const deleteComment = async (id) => {
+    if (!confirm("Are you sure you want to delete this comment?")) return;
+    try {
+      await api.delete(`/comments/${id}`);
+      setComments((prev) => prev.filter((comment) => comment.id !== id));
+      await fetchComments("Comment deleted successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // -------------------- Users -------------------- //
+  // API call get all users
+  const fetchUsers = async (message = "") => {
+    try {
+      const res = await api.get("/users");
+      setUsers(res.data.data || res.data);
+      if (message) {
+        setSuccess(message);
+      }
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     <AppContext.Provider
       value={{
         projects,
+        fetchProjects,
+        createProject,
+        deleteProject,
         milestones,
+        fetchMilestones,
+        createMilestone,
+        deleteMilestone,
         tasks,
+        fetchTasks,
+        createTask,
+        deleteTask,
         checklistItems,
+        fetchChecklistItems,
+        createChecklistItem,
+        deleteChecklistItem,
         comments,
+        fetchComments,
+        createComment,
+        deleteComment,
         users,
-        loading,
+        fetchUsers,
         error,
+        success,
       }}
     >
       {children}
