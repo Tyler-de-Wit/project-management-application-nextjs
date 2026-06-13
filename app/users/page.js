@@ -1,36 +1,19 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useEffect, useState, useMemo } from "react";
-import api from "@/lib/api";
 import LoadingComponent from "@/app/components/LoadingComponent";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import Link from "next/link";
 
 export default function UsersPage() {
-  const [users, setUsers] = useState([]);
+  const { users, fetchUsers, error, success } = useAppContext();
+
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState("");
   const [page, setPage] = useState(1);
 
   // Amount of users shown on each pagination
   const PAGE_SIZE = 6;
-
-  // API Call
-  useEffect(() => {
-    api
-      .get("/users")
-      .then((res) => {
-        setUsers(res.data.data || res.data);
-        setSuccess("Users loaded successfully.");
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      })
-      .finally(() => setLoading(false));
-  }, []);
 
   // Pagination
   const totalPages = Math.max(1, Math.ceil(users.length / PAGE_SIZE));
@@ -42,6 +25,21 @@ export default function UsersPage() {
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
   };
+
+  // Fetch data
+  useEffect(() => {
+    async function loadData() {
+      setLoading(true);
+
+      try {
+        await Promise.all([fetchUsers("Users loaded successfully.")]);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, []);
 
   // Loading Screen While Waiting For API
   if (loading) {
