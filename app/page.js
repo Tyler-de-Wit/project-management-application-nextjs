@@ -4,6 +4,7 @@ import { useAppContext } from "@/app/contexts/AppContext";
 import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import LoadingComponent from "@/app/components/LoadingComponent";
 
 export default function HomePage() {
   const {
@@ -64,6 +65,11 @@ export default function HomePage() {
 
     loadData();
   }, []);
+
+  // Loading Screen While Waiting For API
+  if (loading) {
+    return <LoadingComponent message="Loading dashboard..." />;
+  }
 
   return (
     <>

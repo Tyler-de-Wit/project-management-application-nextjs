@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import api from "@/lib/api";
 
 const AppContext = createContext();
@@ -15,9 +15,13 @@ export function AppProvider({ children }) {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState("");
 
+  // Delay function to try and prevent timeout of API
+  const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
   // -------------------- Projects -------------------- //
   // API call get all projects
   const fetchProjects = async (message = "") => {
+    await delay(1000);
     try {
       const res = await api.get("/projects");
       setProjects(res.data.data || res.data);
@@ -57,6 +61,7 @@ export function AppProvider({ children }) {
   // -------------------- Milestones -------------------- //
   // API call get all milestones
   const fetchMilestones = async (message = "") => {
+    await delay(1000);
     try {
       const res = await api.get("/milestones");
       setMilestones(res.data.data || res.data);
@@ -96,6 +101,7 @@ export function AppProvider({ children }) {
   // -------------------- Tasks -------------------- //
   // API call get all tasks
   const fetchTasks = async (message = "") => {
+    await delay(1000);
     try {
       const res = await api.get("/tasks");
       setTasks(res.data.data || res.data);
@@ -135,6 +141,7 @@ export function AppProvider({ children }) {
   // -------------------- Checklist Items -------------------- //
   // API call get all checklist items
   const fetchChecklistItems = async (message = "") => {
+    await delay(1000);
     try {
       const res = await api.get("/checklist-items");
       setChecklistItems(res.data.data || res.data);
@@ -176,6 +183,7 @@ export function AppProvider({ children }) {
   // -------------------- Comments -------------------- //
   // API call get all comments
   const fetchComments = async (message = "") => {
+    await delay(1000);
     try {
       const res = await api.get("/comments");
       setComments(res.data.data || res.data);
@@ -215,6 +223,7 @@ export function AppProvider({ children }) {
   // -------------------- Users -------------------- //
   // API call get all users
   const fetchUsers = async (message = "") => {
+    await delay(1000);
     try {
       const res = await api.get("/users");
       setUsers(res.data.data || res.data);
