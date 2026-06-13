@@ -1,75 +1,41 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useEffect, useState, useMemo } from "react";
-import api from "@/lib/api";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import LoadingComponent from "@/app/components/LoadingComponent";
 
 export default function ProjectsPage() {
-  const [projects, setProjects] = useState([]);
+  const {
+    projects,
+    fetchProjects,
+    createProject,
+    deleteProject,
+    error,
+    success,
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({ name: "", description: "" });
   const [formVisible, setFormVisible] = useState(false);
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState("");
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(6);
   const [projectSearch, setProjectSearch] = useState("");
 
-  // API call get all projects
-  const fetchProjects = (message = "") => {
-    return api
-      .get("/projects")
-      .then((res) => {
-        setProjects(res.data.data || res.data);
-        if (message) {
-          setSuccess(message);
-        }
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      })
-      .finally(() => setLoading(false));
-  };
-
-  // Fetch projects on page load
-  useEffect(() => {
-    fetchProjects("Projects loaded successfully.");
-  }, []);
-
-  // Handle the add project form submission to post to API
+  // Handle the add project form submission
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    api
-      .post("/projects", form)
-      .then(() => {
-        return fetchProjects(`Project created successfully.`);
-      })
-      .then(() => {
-        setForm({ name: "", description: "" });
-        handleFormVisible();
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      });
+    createProject(form);
+
+    setForm({ name: "", description: "" });
+    handleFormVisible();
   };
 
-  // Delete a project from API
+  // Handle the delete project button
   const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this project?")) return;
-    try {
-      await api.delete(`/projects/${id}`);
-      setProjects((prev) => prev.filter((project) => project.id !== id));
-      await fetchProjects("Project deleted successfully.");
-    } catch (err) {
-      setError(err.message);
-      setSuccess("");
-    }
+    deleteProject(id);
   };
 
   // Toggle create a new project form visability
@@ -99,6 +65,21 @@ export default function ProjectsPage() {
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
   };
+
+  // Fetch data
+  useEffect(() => {
+    async function loadData() {
+      setLoading(true);
+
+      try {
+        await Promise.all([fetchProjects("Projects loaded successfully.")]);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, []);
 
   // Loading Screen While Waiting For API
   if (loading) {
