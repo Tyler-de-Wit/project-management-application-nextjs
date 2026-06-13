@@ -1,15 +1,25 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useEffect, useState, useMemo } from "react";
-import api from "@/lib/api";
 import formatDateString from "@/lib/formatDateString";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import LoadingComponent from "@/app/components/LoadingComponent";
 
 export default function MilestonesPage() {
-  const [milestones, setMilestones] = useState([]);
-  const [projects, setProjects] = useState([]);
+  const {
+    milestones,
+    fetchMilestones,
+    createMilestone,
+    deleteMilestone,
+    projects,
+    fetchProjects,
+    error,
+    success,
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     project_id: "",
     workspace_id: "01k3gattbz496kdbw7t6rxprjw", // Hardcode workspace id as it never changes
@@ -19,93 +29,30 @@ export default function MilestonesPage() {
     completed_at: "",
   });
   const [formVisible, setFormVisible] = useState(false);
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState("");
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(6);
   const [milestoneSearch, setMilestoneSearch] = useState("");
-
-  // API call get all milestones
-  const fetchMilestones = (message = "") => {
-    return api
-      .get("/milestones")
-      .then((res) => {
-        setMilestones(res.data.data || res.data);
-        if (message) {
-          setSuccess(message);
-        }
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      })
-      .finally(() => setLoading(false));
-  };
-
-  // Fetch milestones on page load
-  useEffect(() => {
-    fetchMilestones("Milestones loaded successfully.");
-  }, []);
-
-  // API call get all projects
-  const fetchProjects = () => {
-    return api
-      .get("/projects")
-      .then((res) => {
-        setProjects(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      })
-      .finally(() => setLoading(false));
-  };
-
-  // Fetch projects on page load
-  useEffect(() => {
-    fetchProjects();
-  }, []);
 
   // Handle the add milestone form submission to post to API
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    api
-      .post("/milestones", form)
-      .then(() => {
-        return fetchMilestones(`Milestone created successfully.`);
-      })
-      .then(() => {
-        setForm({
-          project_id: "",
-          workspace_id: "01k3gattbz496kdbw7t6rxprjw",
-          title: "",
-          description: "",
-          due_date: "",
-          completed_at: "",
-        });
-        handleFormVisible();
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      });
+    createMilestone(form);
+
+    setForm({
+      project_id: "",
+      workspace_id: "01k3gattbz496kdbw7t6rxprjw",
+      title: "",
+      description: "",
+      due_date: "",
+      completed_at: "",
+    });
+    handleFormVisible();
   };
 
   // Delete a milestone from API
   const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this milestone?")) return;
-    try {
-      await api.delete(`/milestones/${id}`);
-      setMilestones((prev) => prev.filter((milestone) => milestone.id !== id));
-      await fetchMilestones("Milestone deleted successfully.");
-    } catch (err) {
-      setError(err.message);
-      setSuccess("");
-    }
+    deleteMilestone(id);
   };
 
   // Toggle create a new milestone form visability
@@ -138,6 +85,24 @@ export default function MilestonesPage() {
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
   };
+
+  // Fetch data
+  useEffect(() => {
+    async function loadData() {
+      setLoading(true);
+
+      try {
+        await Promise.all([
+          fetchMilestones("Milestones loaded successfully."),
+          fetchProjects(),
+        ]);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, []);
 
   // Loading Screen While Waiting For API
   if (loading) {
