@@ -1,15 +1,26 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useEffect, useState, useMemo } from "react";
-import api from "@/lib/api";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import LoadingComponent from "@/app/components/LoadingComponent";
 
 export default function TasksPage() {
-  const [tasks, setTasks] = useState([]);
-  const [projects, setProjects] = useState([]);
-  const [users, setUsers] = useState([]);
+  const {
+    tasks,
+    fetchTasks,
+    createTask,
+    deleteTask,
+    projects,
+    fetchProjects,
+    users,
+    fetchUsers,
+    error,
+    success,
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     project_id: "",
     name: "",
@@ -19,113 +30,30 @@ export default function TasksPage() {
     assigned_to: "",
   });
   const [formVisible, setFormVisible] = useState(false);
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState("");
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(6);
   const [taskSearch, setTaskSearch] = useState("");
-
-  // API call get all tasks
-  const fetchTasks = (message = "") => {
-    return api
-      .get("/tasks")
-      .then((res) => {
-        setTasks(res.data.data || res.data);
-        if (message) {
-          setSuccess(message);
-        }
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      })
-      .finally(() => setLoading(false));
-  };
-
-  // Fetch tasks on page load
-  useEffect(() => {
-    fetchTasks("Tasks loaded successfully.");
-  }, []);
-
-  // API call get all projects
-  const fetchProjects = () => {
-    return api
-      .get("/projects")
-      .then((res) => {
-        setProjects(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      })
-      .finally(() => setLoading(false));
-  };
-
-  // Fetch projects on page load
-  useEffect(() => {
-    fetchProjects();
-  }, []);
-
-  // API call get all users
-  const fetchUsers = () => {
-    return api
-      .get("/users")
-      .then((res) => {
-        setUsers(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      })
-      .finally(() => setLoading(false));
-  };
-
-  // Fetch users on page load
-  useEffect(() => {
-    fetchUsers();
-  }, []);
 
   // Handle the add task form submission to post to API
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    api
-      .post("/tasks", form)
-      .then(() => {
-        return fetchTasks(`Task created successfully.`);
-      })
-      .then(() => {
-        setForm({
-          project_id: "",
-          name: "",
-          description: "",
-          status: "",
-          due_date: "",
-          assigned_to: "",
-        });
-        handleFormVisible();
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      });
+    createTask(form);
+
+    setForm({
+      project_id: "",
+      name: "",
+      description: "",
+      status: "",
+      due_date: "",
+      assigned_to: "",
+    });
+    handleFormVisible();
   };
 
   // Delete a task from API
   const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this task?")) return;
-    try {
-      await api.delete(`/tasks/${id}`);
-      setTasks((prev) => prev.filter((task) => task.id !== id));
-      await fetchTasks("Task deleted successfully.");
-    } catch (err) {
-      setError(err.message);
-      setSuccess("");
-    }
+    deleteTask(id);
   };
 
   // Toggle create a new task form visability
@@ -155,6 +83,25 @@ export default function TasksPage() {
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
   };
+
+  // Fetch data
+  useEffect(() => {
+    async function loadData() {
+      setLoading(true);
+
+      try {
+        await Promise.all([
+          fetchTasks("Tasks loaded successfully."),
+          fetchProjects(),
+          fetchUsers(),
+        ]);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, []);
 
   // Loading Screen While Waiting For API
   if (loading) {
