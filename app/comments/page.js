@@ -1,123 +1,53 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useEffect, useState, useMemo } from "react";
-import api from "@/lib/api";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 import LoadingComponent from "@/app/components/LoadingComponent";
 
 export default function CommentsPage() {
-  const [comments, setComments] = useState([]);
-  const [projects, setProjects] = useState([]);
-  const [tasks, setTasks] = useState([]);
+  const {
+    comments,
+    fetchComments,
+    createComment,
+    deleteComment,
+    projects,
+    fetchProjects,
+    tasks,
+    fetchTasks,
+    error,
+    success,
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     commentable_id: "",
     commentable_type: "",
     content: "",
   });
   const [formVisible, setFormVisible] = useState(false);
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState("");
-  const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(6);
   const [commentSearch, setCommentSearch] = useState("");
-
-  // API call get all comments
-  const fetchComments = (message = "") => {
-    return api
-      .get("/comments")
-      .then((res) => {
-        setComments(res.data.data || res.data);
-        if (message) {
-          setSuccess(message);
-        }
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      })
-      .finally(() => setLoading(false));
-  };
-
-  // Fetch comments on page load
-  useEffect(() => {
-    fetchComments("Comments loaded successfully.");
-  }, []);
-
-  // API call get all projects
-  const fetchProjects = () => {
-    return api
-      .get("/projects")
-      .then((res) => {
-        setProjects(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      })
-      .finally(() => setLoading(false));
-  };
-
-  // Fetch projects on page load
-  useEffect(() => {
-    fetchProjects();
-  }, []);
-
-  // API call get all tasks
-  const fetchTasks = () => {
-    return api
-      .get("/tasks")
-      .then((res) => {
-        setTasks(res.data.data || res.data);
-        setError(null);
-      })
-      .catch((err) => {
-        setError(err.message);
-      })
-      .finally(() => setLoading(false));
-  };
-
-  // Fetch tasks on page load
-  useEffect(() => {
-    fetchTasks();
-  }, []);
 
   // Handle the add comment form submission to post to API
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    api
-      .post("/comments", form)
-      .then(() => {
-        return fetchComments(`Comment created successfully.`);
-      })
-      .then(() => {
-        setForm({
-          commentable_id: "",
-          commentable_type: "",
-          content: "",
-        });
-        handleFormVisible();
-      })
-      .catch((err) => {
-        setError(err.message);
-        setSuccess("");
-      });
+    createComment(form);
+
+    setForm({
+      commentable_id: "",
+      commentable_type: "",
+      content: "",
+    });
+    handleFormVisible();
   };
 
   // Delete a comment from API
   const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this comment?")) return;
-    try {
-      await api.delete(`/comments/${id}`);
-      setComments((prev) => prev.filter((comment) => comment.id !== id));
-      await fetchComments("Comment deleted successfully.");
-    } catch (err) {
-      setError(err.message);
-      setSuccess("");
-    }
+    deleteComment(id);
   };
 
   // Toggle create a new comment form visability
@@ -147,6 +77,25 @@ export default function CommentsPage() {
   const goToPage = (page) => {
     setPage(Math.min(Math.max(page, 1), totalPages));
   };
+
+  // Fetch data
+  useEffect(() => {
+    async function loadData() {
+      setLoading(true);
+
+      try {
+        await Promise.all([
+          fetchComments("Comments loaded successfully."),
+          fetchProjects(),
+          fetchTasks(),
+        ]);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, []);
 
   // Loading Screen While Waiting For API
   if (loading) {
