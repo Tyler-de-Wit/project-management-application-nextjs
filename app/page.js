@@ -1,22 +1,28 @@
 "use client";
 
 import { useAppContext } from "@/app/contexts/AppContext";
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
 
 export default function HomePage() {
   const {
     projects,
+    fetchProjects,
     milestones,
+    fetchMilestones,
     tasks,
+    fetchTasks,
     checklistItems,
+    fetchChecklistItems,
     comments,
+    fetchComments,
     users,
-    loading,
+    fetchUsers,
     error,
   } = useAppContext();
 
+  const [loading, setLoading] = useState(true);
   const [taskSearch, setTaskSearch] = useState("");
   const [checklistItemSearch, setChecklistItemSearch] = useState("");
 
@@ -36,6 +42,28 @@ export default function HomePage() {
         String(checklistItem.completed) === checklistItemSearch,
     );
   }, [checklistItems, checklistItemSearch]);
+
+  // Fetch data
+  useEffect(() => {
+    async function loadData() {
+      setLoading(true);
+
+      try {
+        await Promise.all([
+          fetchProjects(),
+          fetchMilestones(),
+          fetchTasks(),
+          fetchChecklistItems(),
+          fetchComments(),
+          fetchUsers(),
+        ]);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadData();
+  }, []);
 
   return (
     <>
