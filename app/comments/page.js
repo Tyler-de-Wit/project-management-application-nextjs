@@ -95,7 +95,7 @@ export default function CommentsPage() {
     }
 
     loadData();
-  }, []);
+  }, [fetchComments, fetchProjects, fetchTasks]);
 
   // Loading Screen While Waiting For API
   if (loading) {

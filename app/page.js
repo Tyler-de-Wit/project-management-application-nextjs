@@ -64,7 +64,14 @@ export default function HomePage() {
     }
 
     loadData();
-  }, []);
+  }, [
+    fetchProjects,
+    fetchMilestones,
+    fetchTasks,
+    fetchChecklistItems,
+    fetchComments,
+    fetchUsers,
+  ]);
 
   // Loading Screen While Waiting For API
   if (loading) {

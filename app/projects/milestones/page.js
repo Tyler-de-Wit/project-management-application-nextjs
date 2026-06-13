@@ -102,7 +102,7 @@ export default function MilestonesPage() {
     }
 
     loadData();
-  }, []);
+  }, [fetchMilestones, fetchProjects]);
 
   // Loading Screen While Waiting For API
   if (loading) {

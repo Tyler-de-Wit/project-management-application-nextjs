@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useCallback } from "react";
 import api from "@/lib/api";
 
 const AppContext = createContext();
@@ -20,7 +20,7 @@ export function AppProvider({ children }) {
 
   // -------------------- Projects -------------------- //
   // API call get all projects
-  const fetchProjects = async (message = "") => {
+  const fetchProjects = useCallback(async (message = "") => {
     await delay(1000);
     try {
       const res = await api.get("/projects");
@@ -32,7 +32,7 @@ export function AppProvider({ children }) {
     } catch (err) {
       setError(err.message);
     }
-  };
+  }, []);
 
   // API call create new project
   const createProject = async (form) => {
@@ -60,7 +60,7 @@ export function AppProvider({ children }) {
 
   // -------------------- Milestones -------------------- //
   // API call get all milestones
-  const fetchMilestones = async (message = "") => {
+  const fetchMilestones = useCallback(async (message = "") => {
     await delay(1000);
     try {
       const res = await api.get("/milestones");
@@ -72,7 +72,7 @@ export function AppProvider({ children }) {
     } catch (err) {
       setError(err.message);
     }
-  };
+  }, []);
 
   // API call create new milestone
   const createMilestone = async (form) => {
@@ -100,7 +100,7 @@ export function AppProvider({ children }) {
 
   // -------------------- Tasks -------------------- //
   // API call get all tasks
-  const fetchTasks = async (message = "") => {
+  const fetchTasks = useCallback(async (message = "") => {
     await delay(1000);
     try {
       const res = await api.get("/tasks");
@@ -112,7 +112,7 @@ export function AppProvider({ children }) {
     } catch (err) {
       setError(err.message);
     }
-  };
+  }, []);
 
   // API call create new task
   const createTask = async (form) => {
@@ -140,7 +140,7 @@ export function AppProvider({ children }) {
 
   // -------------------- Checklist Items -------------------- //
   // API call get all checklist items
-  const fetchChecklistItems = async (message = "") => {
+  const fetchChecklistItems = useCallback(async (message = "") => {
     await delay(1000);
     try {
       const res = await api.get("/checklist-items");
@@ -152,7 +152,7 @@ export function AppProvider({ children }) {
     } catch (err) {
       setError(err.message);
     }
-  };
+  }, []);
   // API call create new checklist item
   const createChecklistItem = async (form) => {
     try {
@@ -182,7 +182,7 @@ export function AppProvider({ children }) {
 
   // -------------------- Comments -------------------- //
   // API call get all comments
-  const fetchComments = async (message = "") => {
+  const fetchComments = useCallback(async (message = "") => {
     await delay(1000);
     try {
       const res = await api.get("/comments");
@@ -194,7 +194,7 @@ export function AppProvider({ children }) {
     } catch (err) {
       setError(err.message);
     }
-  };
+  }, []);
 
   // API call create new comment
   const createComment = async (form) => {
@@ -222,7 +222,7 @@ export function AppProvider({ children }) {
 
   // -------------------- Users -------------------- //
   // API call get all users
-  const fetchUsers = async (message = "") => {
+  const fetchUsers = useCallback(async (message = "") => {
     await delay(1000);
     try {
       const res = await api.get("/users");
@@ -234,7 +234,7 @@ export function AppProvider({ children }) {
     } catch (err) {
       setError(err.message);
     }
-  };
+  }, []);
 
   return (
     <AppContext.Provider

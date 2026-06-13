@@ -79,7 +79,7 @@ export default function ProjectsPage() {
     }
 
     loadData();
-  }, []);
+  }, [fetchProjects]);
 
   // Loading Screen While Waiting For API
   if (loading) {
