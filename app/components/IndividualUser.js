@@ -91,9 +91,9 @@ export default function IndividualUser({ userId }) {
           <div className="col-lg-4">
             <div className="card shadow-sm h-100" key={user.id}>
               <div className="card-body d-flex flex-column">
-                <h5 className="fw-semibold text-decoration-none">
+                <h1 className="fw-semibold fs-5 text-decoration-none">
                   {user.name}
-                </h5>
+                </h1>
                 <p className="text-muted">
                   Date created: {user?.created?.human}
                 </p>
@@ -114,9 +114,9 @@ export default function IndividualUser({ userId }) {
           <div className="col-lg-8">
             <div className="card shadow-sm h-100" key={user.id}>
               <div className="card-body d-flex flex-column">
-                <h5 className="fw-semibold text-decoration-none">
+                <h2 className="fw-semibold fs-5 text-decoration-none">
                   {user.name}&apos;s Tasks and Comments
-                </h5>
+                </h2>
 
                 <Accordion flush alwaysOpen>
                   <Accordion.Item eventKey="0">

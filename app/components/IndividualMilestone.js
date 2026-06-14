@@ -100,7 +100,9 @@ export default function IndividualMilestone({ milestoneId }) {
           <div className="col-lg-4">
             <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
               <div className="mb-4">
-                <h5 className="fw-semibold mb-1">Edit ({milestone.title})</h5>
+                <h1 className="fw-semibold fs-5 mb-1">
+                  Edit ({milestone.title})
+                </h1>
                 <p className="text-muted mb-0">
                   Change the milestone&apos;s title, description, due date or
                   set the date that it was completed.
@@ -175,7 +177,9 @@ export default function IndividualMilestone({ milestoneId }) {
             <div className="row g-3">
               <div className="card shadow-sm h-100" key={milestone.id}>
                 <div className="card-body d-flex flex-column">
-                  <h5 className="h5 text-decoration-none">{milestone.title}</h5>
+                  <h2 className="h5 fs-5 fw-semibold text-decoration-none">
+                    {milestone.title}
+                  </h2>
 
                   <p className="text-muted">
                     Belongs To Project:{" "}

@@ -107,9 +107,9 @@ export default function IndividualChecklistItem({ checklistItemId }) {
           <div className="col-lg-4">
             <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
               <div className="mb-4">
-                <h5 className="fw-semibold mb-1">
+                <h1 className="fw-semibold fs-5 mb-1">
                   Edit Current Checklist Item
-                </h5>
+                </h1>
                 <p className="text-muted mb-0">
                   Change the checklistItem&apos;s description and completed
                   status.
@@ -184,9 +184,9 @@ export default function IndividualChecklistItem({ checklistItemId }) {
                 key={checklistItem.id}
               >
                 <div className="card-body d-flex flex-column">
-                  <h5 className="h5 text-decoration-none">
+                  <h2 className="h5 fs-5 fw-semibold text-decoration-none">
                     {checklistItem.label}
-                  </h5>
+                  </h2>
 
                   <p className="text-muted">
                     Belongs To Task:{" "}

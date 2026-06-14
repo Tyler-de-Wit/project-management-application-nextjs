@@ -126,7 +126,7 @@ export default function IndividualComment({ commentId }) {
           <div className="col-lg-4">
             <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
               <div className="mb-4">
-                <h5 className="fw-semibold mb-1">Edit Current Comment</h5>
+                <h1 className="fw-semibold fs-5 mb-1">Edit Current Comment</h1>
                 <p className="text-muted mb-0">
                   Change the comment&apos;s content.
                 </p>
@@ -165,14 +165,14 @@ export default function IndividualComment({ commentId }) {
             <div className="row g-3">
               <div className="card shadow-sm h-100" key={comment.id}>
                 <div className="card-body d-flex flex-column">
-                  <h5 className="h5 text-decoration-none">
+                  <h2 className="h5 fs-5 fw-semibold text-decoration-none">
                     <Link
                       href={`/users/${comment?.user?.id}`}
                       className="text-decoration-none card-title-link"
                     >
                       {comment?.user?.name}
                     </Link>
-                  </h5>
+                  </h2>
 
                   {comment?.commentable?.type === "Project" && (
                     <p className="text-muted">

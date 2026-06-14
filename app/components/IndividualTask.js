@@ -112,7 +112,7 @@ export default function IndividualTask({ taskId }) {
           <div className="col-lg-4">
             <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
               <div className="mb-4">
-                <h5 className="fw-semibold mb-1">Edit ({task.name})</h5>
+                <h1 className="fw-semibold fs-5 mb-1">Edit ({task.name})</h1>
                 <p className="text-muted mb-0">
                   Change the task&apos;s name, description, status or due date.
                 </p>
@@ -196,7 +196,9 @@ export default function IndividualTask({ taskId }) {
                 key={task.id}
               >
                 <div className="card-body d-flex flex-column">
-                  <h5 className="h5 text-decoration-none">{task.name}</h5>
+                  <h2 className="h5 fs-5 fw-semibold text-decoration-none">
+                    {task.name}
+                  </h2>
 
                   <p className="text-muted m-0">
                     Belongs To Project:{" "}

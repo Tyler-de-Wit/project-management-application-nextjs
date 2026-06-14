@@ -137,7 +137,7 @@ export default function IndividualProject({ projectId }) {
           <div className="col-lg-4">
             <form onSubmit={handleSubmit} className="card shadow-sm p-4 h-100">
               <div className="mb-4">
-                <h5 className="fw-semibold mb-1">Edit ({project.name})</h5>
+                <h1 className="fw-semibold mb-1 fs-5">Edit ({project.name})</h1>
                 <p className="text-muted mb-0">
                   Change the project&apos;s name and description.
                 </p>
@@ -186,9 +186,9 @@ export default function IndividualProject({ projectId }) {
             <div className="row g-3">
               <div className="card shadow-sm h-100" key={project.id}>
                 <div className="card-body d-flex flex-column">
-                  <h5 className="fw-semibold text-decoration-none mb-0">
-                    {project.name}
-                  </h5>
+                  <h2 className="fw-semibold fs-5 text-decoration-none mb-0">
+                    {project?.name}
+                  </h2>
                   <p className="text-muted">
                     <i className="bi bi-calendar me-2"></i>
                     {project?.created?.human}
