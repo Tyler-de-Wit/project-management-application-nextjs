@@ -26,7 +26,7 @@ export default function LoadStatusComponent({ error, message }) {
         <p className="m-0 text-center">{message}</p>
         {message.includes("429") && (
           <p className="m-0 text-center">
-            Too many requests. Wait a second then try again.
+            Too many requests. Wait a minute then try again.
           </p>
         )}
         {message.includes("404") && (
