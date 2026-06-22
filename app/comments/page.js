@@ -18,6 +18,7 @@ export default function CommentsPage() {
     fetchTasks,
     error,
     success,
+    createDelay,
   } = useAppContext();
 
   const [loading, setLoading] = useState(true);
@@ -83,15 +84,44 @@ export default function CommentsPage() {
     async function loadData() {
       setLoading(true);
 
-      try {
-        await Promise.all([
-          fetchComments("Comments loaded successfully."),
-          fetchProjects(),
-          fetchTasks(),
-        ]);
-      } finally {
-        setLoading(false);
+      const fetchFunctions = [fetchComments, fetchProjects, fetchTasks];
+
+      let restartFetches = true;
+
+      while (restartFetches) {
+        restartFetches = false;
+
+        for (let i = 0; i < fetchFunctions.length; i++) {
+          let retries = 0;
+          let success = false;
+
+          while (retries < 15) {
+            const result = await fetchFunctions[i]();
+
+            if (result === "success") {
+              success = true;
+              break;
+            }
+
+            retries++;
+            await createDelay(6000);
+          }
+
+          if (!success) {
+            console.log(`Fetch ${i} failed after 10 attempts`);
+            setLoading(false);
+            return;
+          }
+
+          // If a fetch failed then after some retries it succeeded restart all fetches so all data is loaded
+          if (retries > 0) {
+            restartFetches = true;
+            break;
+          }
+        }
       }
+
+      setLoading(false);
     }
 
     loadData();
