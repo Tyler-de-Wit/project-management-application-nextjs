@@ -105,6 +105,7 @@ export default function HomePage() {
     fetchChecklistItems,
     fetchComments,
     fetchUsers,
+    createDelay,
   ]);
 
   // Loading Screen While Waiting For API

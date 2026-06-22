@@ -16,7 +16,10 @@ export function AppProvider({ children }) {
   const [success, setSuccess] = useState("");
 
   // Delay function to try and prevent timeout of API
-  const createDelay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const createDelay = useCallback(
+    (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    [],
+  );
 
   // -------------------- Projects -------------------- //
   // API call get all projects
