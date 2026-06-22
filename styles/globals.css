@@ -129,3 +129,21 @@ footer {
 .hover-darken:hover {
   filter: brightness(0.9);
 }
+
+/* Loading Spinner */
+.loading-spinner {
+  margin: 0 auto;
+  height: 80px;
+  width: 80px;
+  border: 5px solid;
+  border-color: var(--colour-accent) transparent var(--colour-accent)
+    transparent;
+  border-radius: 50%;
+  animation: spin 1.5s ease infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
