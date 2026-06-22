@@ -7,6 +7,10 @@ const AppContext = createContext();
 
 export function AppProvider({ children }) {
   const [projects, setProjects] = useState([]);
+  const [project, setProject] = useState({});
+  const [projectTasks, setProjectTasks] = useState([]);
+  const [projectMilestones, setProjectMilestones] = useState([]);
+  const [projectComments, setProjectComments] = useState([]);
   const [milestones, setMilestones] = useState([]);
   const [tasks, setTasks] = useState([]);
   const [checklistItems, setChecklistItems] = useState([]);
@@ -37,11 +41,70 @@ export function AppProvider({ children }) {
     }
   }, []);
 
+  // API call get current project
+  const fetchProject = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/projects/${id}`);
+      setProject(res.data.data || res.data);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  // API call get current project's tasks
+  const fetchProjectTasks = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/tasks/projects/${id}`);
+      setProjectTasks(res.data.data || res.data);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  // API call get current project's milestones
+  const fetchProjectMilestones = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/milestones/projects/${id}`);
+      setProjectMilestones(res.data.data || res.data);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  // API call get current project's comments
+  const fetchProjectComments = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/comments/projects/${id}`);
+      setProjectComments(res.data.data || res.data);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
   // API call create new project
   const createProject = async (form) => {
     try {
       await api.post("/projects", form);
       return await fetchProjects("Project created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call edit a project
+  const editProject = async (form) => {
+    try {
+      await api.put(`/projects/${project.id}`, form);
+      return await fetchProject(project.id);
     } catch (err) {
       setError(err.message);
       setSuccess("");
@@ -244,7 +307,16 @@ export function AppProvider({ children }) {
       value={{
         projects,
         fetchProjects,
+        project,
+        fetchProject,
+        projectTasks,
+        fetchProjectTasks,
+        projectMilestones,
+        fetchProjectMilestones,
+        projectComments,
+        fetchProjectComments,
         createProject,
+        editProject,
         deleteProject,
         milestones,
         fetchMilestones,

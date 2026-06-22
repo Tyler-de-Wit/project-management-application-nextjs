@@ -1,117 +1,100 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import api from "@/lib/api";
 import formatDateString from "@/lib/formatDateString";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import LoadingComponent from "@/app/components/LoadingComponent";
 import Accordion from "react-bootstrap/Accordion";
 
 export default function IndividualProject({ projectId }) {
-  const [project, setProject] = useState({});
-  const [projectTasks, setProjectTasks] = useState([]);
-  const [projectMilestones, setProjectMilestones] = useState([]);
-  const [projectComments, setProjectComments] = useState([]);
-  const [error, setError] = useState(null);
+  const {
+    project,
+    projectTasks,
+    projectMilestones,
+    projectComments,
+    fetchProject,
+    fetchProjectTasks,
+    fetchProjectMilestones,
+    fetchProjectComments,
+    editProject,
+    deleteProject,
+    error,
+    createDelay,
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({ name: "", description: "" });
   const router = useRouter();
 
-  // API Call to get current project
-  function getProject(id) {
-    return api
-      .get(`/projects/${id}`)
-      .then((res) => {
-        setProject(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // API Call To Get Project Tasks
-  function getProjectTasks(id) {
-    return api
-      .get(`/tasks/projects/${id}`)
-      .then((res) => {
-        setProjectTasks(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // API Call To Get Project Milestones
-  function getProjectMilestones(id) {
-    return api
-      .get(`/milestones/projects/${id}`)
-      .then((res) => {
-        setProjectMilestones(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // API Call To Get Project Comments
-  function getProjectComments(id) {
-    return api
-      .get(`/comments/projects/${id}`)
-      .then((res) => {
-        setProjectComments(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // Delete a project from API
+  // Handle the delete project button
   const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this project?")) return;
-    try {
-      await api.delete(`/projects/${id}`);
-      alert("Project deleted successfully");
-      router.push("/projects");
-    } catch (err) {
-      setError(err.message);
-    }
+    await deleteProject(id);
+    router.push("/projects");
   };
 
-  // API call to put project
+  // Handle the edit project form submission
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    api
-      .put(`/projects/${project.id}`, form)
-      .then(() => {
-        return getProject(projectId);
-      })
-      .then(() => {
-        alert("Project updated successfully");
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
+    editProject(form);
+
+    alert("Project updated successfully");
   };
 
-  // Fetch current project on page load
+  // Fetch data
   useEffect(() => {
-    getProject(projectId);
-  }, [projectId]);
+    async function loadData() {
+      setLoading(true);
 
-  // Fetch current project's tasks on page load
-  useEffect(() => {
-    getProjectTasks(projectId);
-  }, [projectId]);
+      const fetchFunctions = [
+        fetchProject,
+        fetchProjectTasks,
+        fetchProjectMilestones,
+        fetchProjectComments,
+      ];
 
-  // Fetch current project's milestones on page load
-  useEffect(() => {
-    getProjectMilestones(projectId);
-  }, [projectId]);
+      let restartFetches = true;
 
-  // Fetch current project's comments on page load
-  useEffect(() => {
-    getProjectComments(projectId);
+      while (restartFetches) {
+        restartFetches = false;
+
+        for (let i = 0; i < fetchFunctions.length; i++) {
+          let retries = 0;
+          let success = false;
+
+          while (retries < 15) {
+            const result = await fetchFunctions[i](projectId);
+
+            if (result === "success") {
+              success = true;
+              break;
+            }
+
+            retries++;
+            await createDelay(6000);
+          }
+
+          if (!success) {
+            console.log(`Fetch ${i} failed after 10 attempts`);
+            setLoading(false);
+            return;
+          }
+
+          // If a fetch failed then after some retries it succeeded restart all fetches so all data is loaded
+          if (retries > 0) {
+            restartFetches = true;
+            break;
+          }
+        }
+      }
+
+      setLoading(false);
+    }
+
+    loadData();
   }, [projectId]);
 
   // After project has been fetched update form state
@@ -123,6 +106,11 @@ export default function IndividualProject({ projectId }) {
       });
     }
   }, [project]);
+
+  // Loading Screen While Waiting For API
+  if (loading) {
+    return <LoadingComponent message="Loading project..." />;
+  }
 
   return (
     <>
