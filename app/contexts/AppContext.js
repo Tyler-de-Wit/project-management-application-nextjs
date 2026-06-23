@@ -12,6 +12,7 @@ export function AppProvider({ children }) {
   const [projectMilestones, setProjectMilestones] = useState([]);
   const [projectComments, setProjectComments] = useState([]);
   const [milestones, setMilestones] = useState([]);
+  const [milestone, setMilestone] = useState({});
   const [tasks, setTasks] = useState([]);
   const [checklistItems, setChecklistItems] = useState([]);
   const [comments, setComments] = useState([]);
@@ -140,11 +141,34 @@ export function AppProvider({ children }) {
     }
   }, []);
 
+  // API call get current milestone
+  const fetchMilestone = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/milestones/${id}`);
+      setMilestone(res.data.data || res.data);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
   // API call create new milestone
   const createMilestone = async (form) => {
     try {
       await api.post("/milestones", form);
       return await fetchMilestones("Milestone created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call edit a milestone
+  const editMilestone = async (form) => {
+    try {
+      await api.put(`/milestones/${milestone.id}`, form);
+      return await fetchMilestone(milestone.id);
     } catch (err) {
       setError(err.message);
       setSuccess("");
@@ -320,7 +344,10 @@ export function AppProvider({ children }) {
         deleteProject,
         milestones,
         fetchMilestones,
+        milestone,
+        fetchMilestone,
         createMilestone,
+        editMilestone,
         deleteMilestone,
         tasks,
         fetchTasks,

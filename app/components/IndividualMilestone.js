@@ -1,15 +1,24 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import api from "@/lib/api";
 import formatDateString from "@/lib/formatDateString";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import LoadingComponent from "@/app/components/LoadingComponent";
 
 export default function IndividualMilestone({ milestoneId }) {
-  const [milestone, setMilestone] = useState({});
-  const [error, setError] = useState(null);
+  const {
+    milestone,
+    fetchMilestone,
+    editMilestone,
+    deleteMilestone,
+    error,
+    createDelay,
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     project_id: "",
     workspace_id: "01k3gattbz496kdbw7t6rxprjw", // Hardcode workspace id as it never changes
@@ -20,50 +29,67 @@ export default function IndividualMilestone({ milestoneId }) {
   });
   const router = useRouter();
 
-  // API Call to get current milestone
-  function getMilestone(id) {
-    return api
-      .get(`/milestones/${id}`)
-      .then((res) => {
-        setMilestone(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // Delete a milestone from API
+  // Handle the delete project button
   const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this milestone?")) return;
-    try {
-      await api.delete(`/milestones/${id}`);
-      alert("Milestone deleted successfully");
-      router.push("/projects/milestones");
-    } catch (err) {
-      setError(err.message);
-    }
+    await deleteMilestone(id);
+    router.push("/projects/milestones");
   };
 
-  // API call to put milestone
+  // Handle the edit project form submission
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    api
-      .put(`/milestones/${milestone.id}`, form)
-      .then(() => {
-        return getMilestone(milestoneId);
-      })
-      .then(() => {
-        alert("Milestone updated successfully");
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
+    editMilestone(form);
+
+    alert("Project updated successfully");
   };
 
-  // Fetch current milestone on page load
+  // Fetch data
   useEffect(() => {
-    getMilestone(milestoneId);
+    async function loadData() {
+      setLoading(true);
+
+      const fetchFunctions = [fetchMilestone];
+
+      let restartFetches = true;
+
+      while (restartFetches) {
+        restartFetches = false;
+
+        for (let i = 0; i < fetchFunctions.length; i++) {
+          let retries = 0;
+          let success = false;
+
+          while (retries < 15) {
+            const result = await fetchFunctions[i](milestoneId);
+
+            if (result === "success") {
+              success = true;
+              break;
+            }
+
+            retries++;
+            await createDelay(6000);
+          }
+
+          if (!success) {
+            console.log(`Fetch ${i} failed after 10 attempts`);
+            setLoading(false);
+            return;
+          }
+
+          // If a fetch failed then after some retries it succeeded restart all fetches so all data is loaded
+          if (retries > 0) {
+            restartFetches = true;
+            break;
+          }
+        }
+      }
+
+      setLoading(false);
+    }
+
+    loadData();
   }, [milestoneId]);
 
   // After milestone has been fetched update form state
@@ -86,6 +112,11 @@ export default function IndividualMilestone({ milestoneId }) {
       });
     }
   }, [milestone]);
+
+  // Loading Screen While Waiting For API
+  if (loading) {
+    return <LoadingComponent message="Loading milestone..." />;
+  }
 
   return (
     <>
