@@ -1,15 +1,25 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import api from "@/lib/api";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import LoadingComponent from "@/app/components/LoadingComponent";
 
 export default function IndividualChecklistItem({ checklistItemId }) {
-  const [checklistItem, setChecklistItem] = useState({});
-  const [checklistItemsTask, setChecklistItemsTask] = useState({});
-  const [error, setError] = useState(null);
+  const {
+    checklistItem,
+    checklistItemsTask,
+    fetchChecklistItem,
+    fetchChecklistItemsTask,
+    editChecklistItem,
+    deleteChecklistItem,
+    error,
+    createDelay,
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     task_id: "",
     label: "",
@@ -17,71 +27,95 @@ export default function IndividualChecklistItem({ checklistItemId }) {
   });
   const router = useRouter();
 
-  // API Call to get current checklist item
-  function getChecklistItem(id) {
-    return api
-      .get(`/checklist-items/${id}`)
-      .then((res) => {
-        setChecklistItem(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // API Call to get current checklist item's task
-  function getChecklistItemsTask(id) {
-    return api
-      .get(`/tasks/${id}`)
-      .then((res) => {
-        setChecklistItemsTask(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // Delete a checklist item from API
+  // Handle the delete project button
   const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this checklist item?"))
-      return;
-    try {
-      await api.delete(`/checklist-items/${id}`);
-      alert("Checklist Item deleted successfully");
-      router.push("/tasks/checklist-items");
-    } catch (err) {
-      setError(err.message);
-    }
+    await deleteChecklistItem(id);
+    alert("Checklist Item deleted successfully");
   };
 
-  // API call to put checklist item
+  // Handle the edit project form submission
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    api
-      .put(`/checklist-items/${checklistItem.id}`, form)
-      .then(() => {
-        return getChecklistItem(checklistItemId);
-      })
-      .then(() => {
-        alert("Checklist Item updated successfully");
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
+    editChecklistItem(form);
+
+    alert("Checklist Item updated successfully");
   };
 
-  // Fetch current checklist item on page load
+  // Fetch data
   useEffect(() => {
-    getChecklistItem(checklistItemId);
-  }, [checklistItemId]);
+    async function loadData() {
+      setLoading(true);
 
-  // Fetch current checklist item's task on page load
-  useEffect(() => {
-    if (checklistItem.task_id) {
-      getChecklistItemsTask(checklistItem?.task_id);
+      let restartFetches = true;
+
+      while (restartFetches) {
+        restartFetches = false;
+
+        const fetchFunctions = [() => fetchChecklistItem(checklistItemId)];
+
+        for (let i = 0; i < fetchFunctions.length; i++) {
+          let retries = 0;
+          let success = false;
+
+          while (retries < 15) {
+            const result = await fetchFunctions[i]();
+
+            if (result === "success") {
+              success = true;
+              break;
+            }
+
+            retries++;
+            await createDelay(6000);
+          }
+
+          if (!success) {
+            console.log(`Fetch ${i} failed after 15 attempts`);
+            setLoading(false);
+            return;
+          }
+
+          if (retries > 0) {
+            restartFetches = true;
+            break;
+          }
+        }
+
+        // Run dependent fetch after checklist item succeeds
+        if (!restartFetches && checklistItem?.task_id) {
+          let retries = 0;
+          let success = false;
+
+          while (retries < 15) {
+            const result = await fetchChecklistItemsTask(checklistItem.task_id);
+
+            if (result === "success") {
+              success = true;
+              break;
+            }
+
+            retries++;
+            await createDelay(6000);
+          }
+
+          if (!success) {
+            console.log("Checklist item task fetch failed");
+            setLoading(false);
+            return;
+          }
+
+          if (retries > 0) {
+            restartFetches = true;
+          }
+        }
+      }
+
+      setLoading(false);
     }
-  }, [checklistItem]);
+
+    loadData();
+  }, [checklistItemId]);
 
   // After checklist item has been fetched update form state
   useEffect(() => {
@@ -93,6 +127,11 @@ export default function IndividualChecklistItem({ checklistItemId }) {
       });
     }
   }, [checklistItem]);
+
+  // Loading Screen While Waiting For API
+  if (loading) {
+    return <LoadingComponent message="Loading checklist item..." />;
+  }
 
   return (
     <>

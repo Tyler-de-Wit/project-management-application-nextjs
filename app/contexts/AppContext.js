@@ -17,6 +17,8 @@ export function AppProvider({ children }) {
   const [task, setTask] = useState({});
   const [taskComments, setTaskComments] = useState([]);
   const [checklistItems, setChecklistItems] = useState([]);
+  const [checklistItem, setChecklistItem] = useState({});
+  const [checklistItemsTask, setChecklistItemsTask] = useState({});
   const [comments, setComments] = useState([]);
   const [users, setUsers] = useState([]);
   const [error, setError] = useState(null);
@@ -280,11 +282,47 @@ export function AppProvider({ children }) {
       setError(err.message);
     }
   }, []);
+
+  // API call get current checklist item
+  const fetchChecklistItem = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/checklist-items/${id}`);
+      setChecklistItem(res.data.data || res.data);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  // API call get current checklist item's task
+  const fetchChecklistItemsTask = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/tasks/${id}`);
+      setChecklistItemsTask(res.data.data || res.data);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
   // API call create new checklist item
   const createChecklistItem = async (form) => {
     try {
       await api.post("/checklist-items", form);
       return await fetchChecklistItems("Checklist Item created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call edit a checklist item
+  const editChecklistItem = async (form) => {
+    try {
+      await api.put(`/checklist-items/${checklistItem.id}`, form);
+      return await fetchChecklistItem(checklistItem.id);
     } catch (err) {
       setError(err.message);
       setSuccess("");
@@ -397,7 +435,12 @@ export function AppProvider({ children }) {
         deleteTask,
         checklistItems,
         fetchChecklistItems,
+        checklistItem,
+        fetchChecklistItem,
+        checklistItemsTask,
+        fetchChecklistItemsTask,
         createChecklistItem,
+        editChecklistItem,
         deleteChecklistItem,
         comments,
         fetchComments,
