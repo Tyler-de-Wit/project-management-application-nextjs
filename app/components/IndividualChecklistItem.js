@@ -115,7 +115,13 @@ export default function IndividualChecklistItem({ checklistItemId }) {
     }
 
     loadData();
-  }, [checklistItemId]);
+  }, [
+    checklistItemId,
+    checklistItem.task_id,
+    createDelay,
+    fetchChecklistItem,
+    fetchChecklistItemsTask,
+  ]);
 
   // After checklist item has been fetched update form state
   useEffect(() => {
@@ -126,13 +132,7 @@ export default function IndividualChecklistItem({ checklistItemId }) {
         completed: checklistItem.completed ? true : false || false,
       });
     }
-  }, [
-    checklistItem,
-    checklistItem.task_id,
-    createDelay,
-    fetchChecklistItem,
-    fetchChecklistItemsTask,
-  ]);
+  }, [checklistItem]);
 
   // Loading Screen While Waiting For API
   if (loading) {
