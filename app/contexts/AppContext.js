@@ -24,6 +24,9 @@ export function AppProvider({ children }) {
   const [commentsProject, setCommentsProject] = useState({});
   const [commentsTask, setCommentsTask] = useState({});
   const [users, setUsers] = useState([]);
+  const [user, setUser] = useState({});
+  const [usersTasks, setUsersTasks] = useState([]);
+  const [usersComments, setUsersComments] = useState([]);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState("");
 
@@ -454,6 +457,54 @@ export function AppProvider({ children }) {
     }
   }, []);
 
+  // API call get current user
+  const fetchUser = useCallback(async (id) => {
+    try {
+      let res = await api.get("users");
+      res = res.data.data || res.data;
+      const currentUser = res.find((currentValue) => {
+        return currentValue.id === id;
+      });
+      setUser(currentUser);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  // API call get current user's tasks
+  const fetchUsersTasks = useCallback(async (id) => {
+    try {
+      let res = await api.get("tasks");
+      res = res.data.data || res.data;
+      const currentUsersTasks = res.filter((currentValue) => {
+        return currentValue?.assigned_to?.id === id;
+      });
+      setUsersTasks(currentUsersTasks);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  // API call get current user's comments
+  const fetchUsersComments = useCallback(async (id) => {
+    try {
+      let res = await api.get("comments");
+      res = res.data.data || res.data;
+      const currentUsersComments = res.filter((currentValue) => {
+        return currentValue?.user?.id === id;
+      });
+      setUsersComments(currentUsersComments);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
   return (
     <AppContext.Provider
       value={{
@@ -508,6 +559,12 @@ export function AppProvider({ children }) {
         deleteComment,
         users,
         fetchUsers,
+        user,
+        fetchUser,
+        usersTasks,
+        fetchUsersTasks,
+        usersComments,
+        fetchUsersComments,
         error,
         success,
         createDelay,

@@ -1,82 +1,78 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useState, useEffect } from "react";
-import api from "@/lib/api";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import LoadingComponent from "@/app/components/LoadingComponent";
 import Accordion from "react-bootstrap/Accordion";
 
 export default function IndividualUser({ userId }) {
-  const [user, setUser] = useState({});
-  const [usersTasks, setUsersTasks] = useState([]);
-  const [usersComments, setUsersComments] = useState([]);
-  const [error, setError] = useState(null);
+  const {
+    user,
+    usersTasks,
+    usersComments,
+    fetchUser,
+    fetchUsersTasks,
+    fetchUsersComments,
+    error,
+    createDelay,
+  } = useAppContext();
 
-  // API Call to get current user
-  async function getUser(id) {
-    try {
-      let res = await api.get("/users");
-      res = res.data.data || res.data;
-      const currentUser = res.find((currentValue) => {
-        return currentValue.id === id;
-      });
-      if (!currentUser) {
-        throw new Error("Request failed with status code 404");
-      }
-      setUser(currentUser);
-    } catch (err) {
-      setError(err.message);
-    }
-  }
+  const [loading, setLoading] = useState(true);
 
-  // API Call To Get current user's tasks
-  async function getUsersTasks(id) {
-    try {
-      let res = await api.get("/tasks");
-      res = res.data.data || res.data;
-      const currentUsersTasks = res.filter((currentValue) => {
-        return currentValue?.assigned_to?.id === id;
-      });
-      if (!currentUsersTasks) {
-        throw new Error("Request failed with status code 404");
-      }
-      setUsersTasks(currentUsersTasks);
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-  // API Call To Get current user's comments
-  async function getUsersComments(id) {
-    try {
-      let res = await api.get("/comments");
-      res = res.data.data || res.data;
-      const currentUsersComments = res.filter((currentValue) => {
-        return currentValue?.user?.id === id;
-      });
-      if (!currentUsersComments) {
-        throw new Error("Request failed with status code 404");
-      }
-      setUsersComments(currentUsersComments);
-    } catch (err) {
-      setError(err.message);
-    }
-  }
-
-  // Fetch current user on page load
+  // Fetch data
   useEffect(() => {
-    getUser(userId);
+    async function loadData() {
+      setLoading(true);
+
+      const fetchFunctions = [fetchUser, fetchUsersTasks, fetchUsersComments];
+
+      let restartFetches = true;
+
+      while (restartFetches) {
+        restartFetches = false;
+
+        for (let i = 0; i < fetchFunctions.length; i++) {
+          let retries = 0;
+          let success = false;
+
+          while (retries < 15) {
+            const result = await fetchFunctions[i](userId);
+
+            if (result === "success") {
+              success = true;
+              break;
+            }
+
+            retries++;
+            await createDelay(6000);
+          }
+
+          if (!success) {
+            console.log(`Fetch ${i} failed after 10 attempts`);
+            setLoading(false);
+            return;
+          }
+
+          // If a fetch failed then after some retries it succeeded restart all fetches so all data is loaded
+          if (retries > 0) {
+            restartFetches = true;
+            break;
+          }
+        }
+      }
+
+      setLoading(false);
+    }
+
+    loadData();
   }, [userId]);
 
-  // Fetch current user's tasks on page load
-  useEffect(() => {
-    getUsersTasks(userId);
-  }, [userId]);
-
-  // Fetch current user's comments on page load
-  useEffect(() => {
-    getUsersComments(userId);
-  }, [userId]);
+  // Loading Screen While Waiting For API
+  if (loading) {
+    return <LoadingComponent message="Loading user..." />;
+  }
 
   return (
     <>
