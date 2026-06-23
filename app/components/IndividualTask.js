@@ -1,17 +1,27 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import api from "@/lib/api";
 import formatDateString from "@/lib/formatDateString";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import LoadingComponent from "@/app/components/LoadingComponent";
 import Accordion from "react-bootstrap/Accordion";
 
 export default function IndividualTask({ taskId }) {
-  const [task, setTask] = useState({});
-  const [taskComments, setTaskComments] = useState([]);
-  const [error, setError] = useState(null);
+  const {
+    task,
+    fetchTask,
+    taskComments,
+    fetchTaskComments,
+    editTask,
+    deleteTask,
+    error,
+    createDelay,
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     project_id: "",
     name: "",
@@ -22,67 +32,67 @@ export default function IndividualTask({ taskId }) {
   });
   const router = useRouter();
 
-  // API Call to get current task
-  function getTask(id) {
-    return api
-      .get(`/tasks/${id}`)
-      .then((res) => {
-        setTask(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // API Call to get current task comments
-  function getTaskComments(id) {
-    return api
-      .get(`/comments/tasks/${id}`)
-      .then((res) => {
-        setTaskComments(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // Delete a task from API
+  // Handle the delete project button
   const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this task?")) return;
-    try {
-      await api.delete(`/tasks/${id}`);
-      alert("Task deleted successfully");
-      router.push("/tasks");
-    } catch (err) {
-      setError(err.message);
-    }
+    await deleteTask(id);
+    router.push("/tasks");
   };
 
-  // API call to put task
+  // Handle the edit project form submission
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    api
-      .put(`/tasks/${task.id}`, form)
-      .then(() => {
-        return getTask(taskId);
-      })
-      .then(() => {
-        alert("Task updated successfully");
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
+    editTask(form);
+
+    alert("Task updated successfully");
   };
 
-  // Fetch current task on page load
+  // Fetch data
   useEffect(() => {
-    getTask(taskId);
-  }, [taskId]);
+    async function loadData() {
+      setLoading(true);
 
-  // Fetch current task comments on page load
-  useEffect(() => {
-    getTaskComments(taskId);
+      const fetchFunctions = [fetchTask, fetchTaskComments];
+
+      let restartFetches = true;
+
+      while (restartFetches) {
+        restartFetches = false;
+
+        for (let i = 0; i < fetchFunctions.length; i++) {
+          let retries = 0;
+          let success = false;
+
+          while (retries < 15) {
+            const result = await fetchFunctions[i](taskId);
+
+            if (result === "success") {
+              success = true;
+              break;
+            }
+
+            retries++;
+            await createDelay(6000);
+          }
+
+          if (!success) {
+            console.log(`Fetch ${i} failed after 10 attempts`);
+            setLoading(false);
+            return;
+          }
+
+          // If a fetch failed then after some retries it succeeded restart all fetches so all data is loaded
+          if (retries > 0) {
+            restartFetches = true;
+            break;
+          }
+        }
+      }
+
+      setLoading(false);
+    }
+
+    loadData();
   }, [taskId]);
 
   // After task has been fetched update form state
@@ -98,6 +108,11 @@ export default function IndividualTask({ taskId }) {
       });
     }
   }, [task]);
+
+  // Loading Screen While Waiting For API
+  if (loading) {
+    return <LoadingComponent message="Loading task..." />;
+  }
 
   return (
     <>

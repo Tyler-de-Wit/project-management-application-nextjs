@@ -14,6 +14,8 @@ export function AppProvider({ children }) {
   const [milestones, setMilestones] = useState([]);
   const [milestone, setMilestone] = useState({});
   const [tasks, setTasks] = useState([]);
+  const [task, setTask] = useState({});
+  const [taskComments, setTaskComments] = useState([]);
   const [checklistItems, setChecklistItems] = useState([]);
   const [comments, setComments] = useState([]);
   const [users, setUsers] = useState([]);
@@ -204,11 +206,46 @@ export function AppProvider({ children }) {
     }
   }, []);
 
+  // API call get current task
+  const fetchTask = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/tasks/${id}`);
+      setTask(res.data.data || res.data);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  // API call get current task's comments
+  const fetchTaskComments = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/comments/tasks/${id}`);
+      setTaskComments(res.data.data || res.data);
+      setError(null);
+      return "success";
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
   // API call create new task
   const createTask = async (form) => {
     try {
       await api.post("/tasks", form);
       return await fetchTasks("Task created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call edit a task
+  const editTask = async (form) => {
+    try {
+      await api.put(`/tasks/${task.id}`, form);
+      return await fetchTask(task.id);
     } catch (err) {
       setError(err.message);
       setSuccess("");
@@ -351,7 +388,12 @@ export function AppProvider({ children }) {
         deleteMilestone,
         tasks,
         fetchTasks,
+        task,
+        fetchTask,
+        taskComments,
+        fetchTaskComments,
         createTask,
+        editTask,
         deleteTask,
         checklistItems,
         fetchChecklistItems,
