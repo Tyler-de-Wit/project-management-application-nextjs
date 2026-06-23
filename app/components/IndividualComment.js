@@ -1,16 +1,27 @@
 "use client";
 
+import { useAppContext } from "@/app/contexts/AppContext";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import api from "@/lib/api";
 import Link from "next/link";
 import LoadStatusComponent from "@/app/components/LoadStatusComponent";
+import LoadingComponent from "@/app/components/LoadingComponent";
 
 export default function IndividualComment({ commentId }) {
-  const [comment, setComment] = useState({});
-  const [commentsProject, setCommentsProject] = useState({});
-  const [commentsTask, setCommentsTask] = useState({});
-  const [error, setError] = useState(null);
+  const {
+    comment,
+    commentsProject,
+    commentsTask,
+    fetchComment,
+    fetchCommentsTask,
+    fetchCommentsProject,
+    editComment,
+    deleteComment,
+    error,
+    createDelay,
+  } = useAppContext();
+
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({
     commentable_id: "",
     commentable_type: "",
@@ -18,89 +29,119 @@ export default function IndividualComment({ commentId }) {
   });
   const router = useRouter();
 
-  // API Call to get current comment
-  function getComment(id) {
-    return api
-      .get(`/comments/${id}`)
-      .then((res) => {
-        setComment(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // API Call to get project that current comment belongs to
-  function getCommentsProject(id) {
-    return api
-      .get(`/projects/${id}`)
-      .then((res) => {
-        setCommentsProject(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // API Call to get task that current comment belongs to
-  function getCommentsTask(id) {
-    return api
-      .get(`/tasks/${id}`)
-      .then((res) => {
-        setCommentsTask(res.data.data || res.data);
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
-  }
-
-  // Delete a comment from API
+  // Handle the delete project button
   const handleDelete = async (id) => {
-    if (!confirm("Are you sure you want to delete this comment?")) return;
-    try {
-      await api.delete(`/comments/${id}`);
-      alert("Comment deleted successfully");
-      router.push("/comments");
-    } catch (err) {
-      setError(err.message);
-    }
+    await deleteComment(id);
+    router.push("/comments");
   };
 
-  // API call to put comment
+  // Handle the edit project form submission
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    api
-      .put(`/comments/${comment.id}`, form)
-      .then(() => {
-        return getComment(commentId);
-      })
-      .then(() => {
-        alert("Comment updated successfully");
-      })
-      .catch((err) => {
-        setError(err.message);
-      });
+    editComment(form);
+
+    alert("Comment updated successfully");
   };
 
-  // Fetch current comment on page load
+  // Fetch data
   useEffect(() => {
-    getComment(commentId);
+    async function loadData() {
+      setLoading(true);
+
+      let restartFetches = true;
+
+      while (restartFetches) {
+        restartFetches = false;
+
+        let retries = 0;
+        let commentData = null;
+
+        // Fetch comment
+        while (retries < 15) {
+          commentData = await fetchComment(commentId);
+
+          if (commentData) {
+            break;
+          }
+
+          retries++;
+          await createDelay(6000);
+        }
+
+        if (!commentData) {
+          console.log("Comment fetch failed after 15 attempts");
+          setLoading(false);
+          return;
+        }
+
+        // If retries were needed, restart all fetches
+        if (retries > 0) {
+          restartFetches = true;
+          continue;
+        }
+
+        // Fetch associated project or task
+        if (commentData?.commentable?.type === "Project") {
+          retries = 0;
+          let projectData = null;
+
+          while (retries < 15) {
+            projectData = await fetchCommentsProject(
+              commentData.commentable.id,
+            );
+
+            if (projectData) {
+              break;
+            }
+
+            retries++;
+            await createDelay(6000);
+          }
+
+          if (!projectData) {
+            console.log("Project fetch failed after 15 attempts");
+            setLoading(false);
+            return;
+          }
+
+          if (retries > 0) {
+            restartFetches = true;
+          }
+        }
+
+        if (commentData?.commentable?.type === "Task") {
+          retries = 0;
+          let taskData = null;
+
+          while (retries < 15) {
+            taskData = await fetchCommentsTask(commentData.commentable.id);
+
+            if (taskData) {
+              break;
+            }
+
+            retries++;
+            await createDelay(6000);
+          }
+
+          if (!taskData) {
+            console.log("Task fetch failed after 15 attempts");
+            setLoading(false);
+            return;
+          }
+
+          if (retries > 0) {
+            restartFetches = true;
+          }
+        }
+      }
+
+      setLoading(false);
+    }
+
+    loadData();
   }, [commentId]);
-
-  // Fetch the current comments project once comment has been fetched only if it belongs to a project
-  useEffect(() => {
-    if (comment?.commentable?.type === "Project") {
-      getCommentsProject(comment?.commentable?.id);
-    }
-  }, [comment]);
-
-  // Fetch the current comments task once comment has been fetched only if it belongs to a task
-  useEffect(() => {
-    if (comment?.commentable?.type === "Task") {
-      getCommentsTask(comment?.commentable?.id);
-    }
-  }, [comment]);
 
   // After comment has been fetched update form state
   useEffect(() => {
@@ -112,6 +153,11 @@ export default function IndividualComment({ commentId }) {
       });
     }
   }, [comment]);
+
+  // Loading Screen While Waiting For API
+  if (loading) {
+    return <LoadingComponent message="Loading comment..." />;
+  }
 
   return (
     <>

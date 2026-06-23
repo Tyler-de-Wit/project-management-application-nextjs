@@ -20,6 +20,9 @@ export function AppProvider({ children }) {
   const [checklistItem, setChecklistItem] = useState({});
   const [checklistItemsTask, setChecklistItemsTask] = useState({});
   const [comments, setComments] = useState([]);
+  const [comment, setComment] = useState({});
+  const [commentsProject, setCommentsProject] = useState({});
+  const [commentsTask, setCommentsTask] = useState({});
   const [users, setUsers] = useState([]);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState("");
@@ -361,11 +364,61 @@ export function AppProvider({ children }) {
     }
   }, []);
 
+  // API call get current comment
+  const fetchComment = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/comments/${id}`);
+      const commentData = res.data.data || res.data;
+      setComment(commentData);
+      setError(null);
+      return commentData;
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  // API call get current comment's task
+  const fetchCommentsTask = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/tasks/${id}`);
+      const commentsTaskData = res.data.data || res.data;
+      setCommentsTask(commentsTaskData);
+      setError(null);
+      return commentsTaskData;
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
+  // API call get current comment's project
+  const fetchCommentsProject = useCallback(async (id) => {
+    try {
+      const res = await api.get(`/projects/${id}`);
+      const commentsProjectData = res.data.data || res.data;
+      setCommentsProject(commentsProjectData);
+      setError(null);
+      return commentsProjectData;
+    } catch (err) {
+      setError(err.message);
+    }
+  }, []);
+
   // API call create new comment
   const createComment = async (form) => {
     try {
       await api.post("/comments", form);
       return await fetchComments("Comment created successfully.");
+    } catch (err) {
+      setError(err.message);
+      setSuccess("");
+    }
+  };
+
+  // API call edit a comment
+  const editComment = async (form) => {
+    try {
+      await api.put(`/comments/${comment.id}`, form);
+      return await fetchComment(comment.id);
     } catch (err) {
       setError(err.message);
       setSuccess("");
@@ -444,7 +497,14 @@ export function AppProvider({ children }) {
         deleteChecklistItem,
         comments,
         fetchComments,
+        comment,
+        fetchComment,
+        commentsTask,
+        fetchCommentsTask,
+        commentsProject,
+        fetchCommentsProject,
         createComment,
+        editComment,
         deleteComment,
         users,
         fetchUsers,
