@@ -30,7 +30,7 @@ export default function IndividualChecklistItem({ checklistItemId }) {
   // Handle the delete project button
   const handleDelete = async (id) => {
     await deleteChecklistItem(id);
-    alert("Checklist Item deleted successfully");
+    router.push("/tasks/checklist-items");
   };
 
   // Handle the edit project form submission
