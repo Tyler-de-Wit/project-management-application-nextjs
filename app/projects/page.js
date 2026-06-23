@@ -113,7 +113,7 @@ export default function ProjectsPage() {
     }
 
     loadData();
-  }, [fetchProjects]);
+  }, [fetchProjects, createDelay]);
 
   // Loading Screen While Waiting For API
   if (loading) {

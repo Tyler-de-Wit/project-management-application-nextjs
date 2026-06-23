@@ -95,7 +95,14 @@ export default function IndividualProject({ projectId }) {
     }
 
     loadData();
-  }, [projectId]);
+  }, [
+    projectId,
+    createDelay,
+    fetchProject,
+    fetchProjectComments,
+    fetchProjectMilestones,
+    fetchProjectTasks,
+  ]);
 
   // After project has been fetched update form state
   useEffect(() => {

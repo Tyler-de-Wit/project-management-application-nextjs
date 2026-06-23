@@ -126,7 +126,13 @@ export default function IndividualChecklistItem({ checklistItemId }) {
         completed: checklistItem.completed ? true : false || false,
       });
     }
-  }, [checklistItem]);
+  }, [
+    checklistItem,
+    checklistItem.task_id,
+    createDelay,
+    fetchChecklistItem,
+    fetchChecklistItemsTask,
+  ]);
 
   // Loading Screen While Waiting For API
   if (loading) {

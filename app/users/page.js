@@ -72,7 +72,7 @@ export default function UsersPage() {
     }
 
     loadData();
-  }, [fetchUsers]);
+  }, [fetchUsers, createDelay]);
 
   // Loading Screen While Waiting For API
   if (loading) {

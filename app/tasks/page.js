@@ -131,7 +131,7 @@ export default function TasksPage() {
     }
 
     loadData();
-  }, [fetchTasks, fetchProjects, fetchUsers]);
+  }, [fetchTasks, fetchProjects, fetchUsers, createDelay]);
 
   // Loading Screen While Waiting For API
   if (loading) {

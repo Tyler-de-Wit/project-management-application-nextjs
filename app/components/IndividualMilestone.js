@@ -90,7 +90,7 @@ export default function IndividualMilestone({ milestoneId }) {
     }
 
     loadData();
-  }, [milestoneId]);
+  }, [milestoneId, createDelay, fetchMilestone]);
 
   // After milestone has been fetched update form state
   useEffect(() => {

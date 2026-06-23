@@ -128,7 +128,7 @@ export default function ChecklistItemsPage() {
     }
 
     loadData();
-  }, [fetchChecklistItems, fetchTasks]);
+  }, [fetchChecklistItems, fetchTasks, createDelay]);
 
   // Loading Screen While Waiting For API
   if (loading) {

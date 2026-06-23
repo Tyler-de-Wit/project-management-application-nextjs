@@ -93,7 +93,7 @@ export default function IndividualTask({ taskId }) {
     }
 
     loadData();
-  }, [taskId]);
+  }, [taskId, createDelay, fetchTask, fetchTaskComments]);
 
   // After task has been fetched update form state
   useEffect(() => {

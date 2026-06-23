@@ -141,7 +141,13 @@ export default function IndividualComment({ commentId }) {
     }
 
     loadData();
-  }, [commentId]);
+  }, [
+    commentId,
+    createDelay,
+    fetchComment,
+    fetchCommentsProject,
+    fetchCommentsTask,
+  ]);
 
   // After comment has been fetched update form state
   useEffect(() => {

@@ -67,7 +67,7 @@ export default function IndividualUser({ userId }) {
     }
 
     loadData();
-  }, [userId]);
+  }, [userId, createDelay, fetchUser, fetchUsersComments, fetchUsersTasks]);
 
   // Loading Screen While Waiting For API
   if (loading) {

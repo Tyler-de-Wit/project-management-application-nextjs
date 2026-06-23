@@ -133,7 +133,7 @@ export default function MilestonesPage() {
     }
 
     loadData();
-  }, [fetchMilestones, fetchProjects]);
+  }, [fetchMilestones, fetchProjects, createDelay]);
 
   // Loading Screen While Waiting For API
   if (loading) {
